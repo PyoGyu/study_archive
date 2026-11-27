@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="리소스 파일">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="이전수업">
+      <UniqueIdentifier>{98faa961-c47a-493e-a053-c075f40c59dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261118">
+      <UniqueIdentifier>{fbad42f1-250e-43a2-9dab-d982ced2688b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261109">
+      <UniqueIdentifier>{aecf062b-1432-4fb8-bbb7-a4c5c081aeba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261110">
+      <UniqueIdentifier>{2f60ba84-9da8-4ee5-9cfb-d1a171641de5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261111">
+      <UniqueIdentifier>{367ab63d-0ad2-44e0-8485-ee311277da06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261112">
+      <UniqueIdentifier>{d6abb446-8a00-4989-9e99-c9c4e29f51bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261116">
+      <UniqueIdentifier>{b4b49f45-807f-46c3-930a-c0419b3de99c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261117">
+      <UniqueIdentifier>{b77acda2-2d63-487d-a1e7-b832e31e252d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DataStructure">
+      <UniqueIdentifier>{d320760c-a94f-4da5-bc1d-db2dee36a6f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DataStructure\DynamicArray">
+      <UniqueIdentifier>{5d86db3e-3741-4115-ad7e-a5e30fa35bc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DataStructure\LinkedList">
+      <UniqueIdentifier>{2bebb2ac-3611-46da-bb78-f5184dad0dd5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261119">
+      <UniqueIdentifier>{b781f8a7-bbca-4740-87a7-87905989fb01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="261125">
+      <UniqueIdentifier>{d3face42-c0e4-4cd5-a08c-6fbcfbfa3d6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NewFilter1">
+      <UniqueIdentifier>{0af62ab6-9737-4998-b677-06cfa25d5b69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="261127">
+      <UniqueIdentifier>{8b7c48df-f0ff-46d8-98d9-ea4b4ad9606a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261124">
+      <UniqueIdentifier>{00526f00-c5f4-41db-bd29-c82b2b12ad69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261120, 1123">
+      <UniqueIdentifier>{f1f40c99-ea3c-4917-8629-6b6d4e437c2e}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main_261109_01.cpp">
+      <Filter>이전수업\261109</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261109_02.cpp">
+      <Filter>이전수업\261109</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261110_01.cpp">
+      <Filter>이전수업\261110</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261110_02.cpp">
+      <Filter>이전수업\261110</Filter>
+    </ClCompile>
+    <ClCompile Include="Example_261110_01.cpp">
+      <Filter>이전수업\261110</Filter>
+    </ClCompile>
+    <ClCompile Include="memo.cpp" />
+    <ClCompile Include="main_261111_01.cpp">
+      <Filter>이전수업\261111</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261111_02.cpp">
+      <Filter>이전수업\261111</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261111_03.cpp">
+      <Filter>이전수업\261111</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261111_04.cpp">
+      <Filter>이전수업\261111</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261112_함수문법.cpp">
+      <Filter>이전수업\261112</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261112_전방선언.cpp">
+      <Filter>이전수업\261112</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261112_재귀함수.cpp">
+      <Filter>이전수업\261112</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261112_구조체.cpp">
+      <Filter>이전수업\261112</Filter>
+    </ClCompile>
+    <ClCompile Include="main_261112_파일 분할 구현.cpp">
+      <Filter>이전수업\261112</Filter>
+    </ClCompile>
+    <ClCompile Include="Func.cpp">
+      <Filter>이전수업\261112</Filter>
+    </ClCompile>
+    <ClCompile Include="main_정적변수.cpp">
+      <Filter>이전수업\261116</Filter>
+    </ClCompile>
+    <ClCompile Include="test.cpp">
+      <Filter>이전수업\261116</Filter>
+    </ClCompile>
+    <ClCompile Include="main_exturn.cpp">
+      <Filter>이전수업\261116</Filter>
+    </ClCompile>
+    <ClCompile Include="main_exturn_test.cpp">
+      <Filter>이전수업\261116</Filter>
+    </ClCompile>
+    <ClCompile Include="main_포인터.cpp">
+      <Filter>이전수업\261116</Filter>
+    </ClCompile>
+    <ClCompile Include="main_포인터테스트.cpp">
+      <Filter>이전수업\261116</Filter>
+    </ClCompile>
+    <ClCompile Include="main_포인터연산.cpp">
+      <Filter>이전수업\261116</Filter>
+    </ClCompile>
+    <ClCompile Include="main_포인터 문제.cpp">
+      <Filter>이전수업\261117</Filter>
+    </ClCompile>
+    <ClCompile Include="main_포인터와 문자열.cpp">
+      <Filter>이전수업\261117</Filter>
+    </ClCompile>
+    <ClCompile Include="문자열 비교과제.cpp">
+      <Filter>이전수업\261117</Filter>
+    </ClCompile>
+    <ClCompile Include="포인터 문법 추가.cpp">
+      <Filter>이전수업\261117</Filter>
+    </ClCompile>
+    <ClCompile Include="main_const.cpp">
+      <Filter>이전수업\261118</Filter>
+    </ClCompile>
+    <ClCompile Include="main_const 포인터.cpp">
+      <Filter>이전수업\261118</Filter>
+    </ClCompile>
+    <ClCompile Include="main_strcmp.cpp">
+      <Filter>이전수업\261118</Filter>
+    </ClCompile>
+    <ClCompile Include="문자열 주의사항.cpp">
+      <Filter>이전수업\261118</Filter>
+    </ClCompile>
+    <ClCompile Include="정렬.cpp">
+      <Filter>이전수업\261118</Filter>
+    </ClCompile>
+    <ClCompile Include="정렬문제풀이.cpp">
+      <Filter>이전수업\261119</Filter>
+    </ClCompile>
+    <ClCompile Include="동적할당.cpp">
+      <Filter>이전수업\261119</Filter>
+    </ClCompile>
+    <ClCompile Include="동적할당2.cpp">
+      <Filter>이전수업\261119</Filter>
+    </ClCompile>
+    <ClCompile Include="DArr.cpp">
+      <Filter>DataStructure\DynamicArray</Filter>
+    </ClCompile>
+    <ClCompile Include="LinkedList.cpp">
+      <Filter>DataStructure\LinkedList</Filter>
+    </ClCompile>
+    <ClCompile Include="연결형 리스트.cpp">
+      <Filter>이전수업\261120, 1123</Filter>
+    </ClCompile>
+    <ClCompile Include="클래스.cpp">
+      <Filter>이전수업\261120, 1123</Filter>
+    </ClCompile>
+    <ClCompile Include="main_클래스.cpp">
+      <Filter>이전수업\261120, 1123</Filter>
+    </ClCompile>
+    <ClCompile Include="main_클래스 문법.cpp">
+      <Filter>이전수업\261120, 1123</Filter>
+    </ClCompile>
+    <ClCompile Include="main_new,delete.cpp">
+      <Filter>이전수업\261120, 1123</Filter>
+    </ClCompile>
+    <ClCompile Include="연산자 오버로딩.cpp">
+      <Filter>이전수업\261120, 1123</Filter>
+    </ClCompile>
+    <ClCompile Include="main_연산자 오버로딩2.cpp">
+      <Filter>이전수업\261124</Filter>
+    </ClCompile>
+    <ClCompile Include="main_CArray.cpp">
+      <Filter>이전수업\261124</Filter>
+    </ClCompile>
+    <ClCompile Include="main_LinkedList.cpp">
+      <Filter>261125</Filter>
+    </ClCompile>
+    <ClCompile Include="vector, list.cpp">
+      <Filter>261125</Filter>
+    </ClCompile>
+    <ClCompile Include="CArray.cpp">
+      <Filter>DataStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="CList.cpp">
+      <Filter>DataStructure</Filter>
+    </ClCompile>
+    <ClCompile Include="main_vector_list_iterator.cpp">
+      <Filter>261127</Filter>
+    </ClCompile>
+    <ClCompile Include="main_innerclass.cpp">
+      <Filter>261127</Filter>
+    </ClCompile>
+    <ClCompile Include="main_template.cpp">
+      <Filter>261127</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="func.h">
+      <Filter>이전수업\261112</Filter>
+    </ClInclude>
+    <ClInclude Include="DArr.h">
+      <Filter>DataStructure\DynamicArray</Filter>
+    </ClInclude>
+    <ClInclude Include="LinkedList.h">
+      <Filter>DataStructure\LinkedList</Filter>
+    </ClInclude>
+    <ClInclude Include="CArray.h">
+      <Filter>DataStructure</Filter>
+    </ClInclude>
+    <ClInclude Include="CList.h">
+      <Filter>DataStructure</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
