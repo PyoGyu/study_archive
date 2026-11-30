@@ -137,6 +137,17 @@ lst.remove_if([](int v) { return v % 2 == 0; });
 |`sort()`|정렬|
 - `splice` : 값의 공유가 아닌 소유권 이동. 노드는 원래 list에서 빠지고, 새 list에 붙는다. 
 
+```cpp
+// 전체:   other의 모든 원소를 옮김
+void splice(iterator pos, list& other);
+
+// 하나:   other에서 it가 가리키는 원소 하나만 옮김
+void splice(iterator pos, list& other, iterator it);
+
+// 범위:   other에서 [first, last) 구간을 옮김
+void splice(iterator pos, list& other, iterator first, iterator last);
+```
+
 ### vector 과 차이
 | 항목           | `std::vector`       | `std::list`      |
 | ------------ | ------------------- | ---------------- |
