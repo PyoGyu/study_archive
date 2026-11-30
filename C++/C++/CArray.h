@@ -47,7 +47,12 @@ public:
 
 	public:
 		T& operator*();
-		void operator++();
+		iterator& operator++(); // 반환값으로 호출자 자신을 다시 되돌림, 후속 연산자를 이어나가기 위해
+		iterator operator++(int _a);// 인자를 하나 넣으면 오버로딩으로 후위증감으로 인식함
+		// 후위증감으로 호출하면 인자는 0으로 알아서 들어감
+
+		iterator& operator--();
+		iterator operator--(int _a);
 
 		bool operator ==(const iterator& _Other);
 		bool operator !=(const iterator& _Other);
@@ -122,10 +127,8 @@ T& CArray<T>::operator[](int _Idx)
 //innerclass를 지칭할때는 반드시 앞에 typename 키워드가 필요하다
 template<typename T>
 typename CArray<T>::iterator CArray<T>::begin()
-{
-	iterator iter(this, 0);
-
-	return iter;
+{	
+	return iterator(this, 0); // 이름 없는 객체라 부름 -> 재호출이 불가;
 }
 
 template<typename T>
@@ -159,7 +162,7 @@ T& CArray<T>::iterator::operator*()
 }
 
 template<typename T>
-void CArray<T>::iterator::operator++()
+CArray<T>::iterator& CArray<T>::iterator::operator++()
 {
 	++m_Idx;
 
@@ -168,6 +171,55 @@ void CArray<T>::iterator::operator++()
 	{
 		m_Idx = -1;
 	}
+
+	return *this;
+}
+
+template<typename T>
+CArray<T>::iterator CArray<T>::iterator::operator++(int _a)
+{
+	// 후위연산자 함수가 실제로 가장 나중에 호출되는 것은 아니기 때문에
+	// 복사본 iterator를 먼저 만들어두고, 그 이후에 실제 객체 자신은 다음요소를 가리킨다.
+	iterator copyIterator;
+	copyIterator.m_Owner = m_Owner;
+	copyIterator.m_Idx = m_Idx;
+
+	++m_Idx;
+
+	if (m_Owner->m_CurCount <= m_Idx)
+	{
+		m_Idx = -1;
+	}
+
+	// 반환값은 자기 자신이 아니라 맨 처음 복사해뒀던, 아직 다음요소를 가리키지 않은 iterator를 반환시킨다. 
+	return copyIterator;
+}
+
+template<typename T>
+CArray<T>::iterator& CArray<T>::iterator::operator--()
+{
+	assert(m_Idx != 0);
+
+	if (m_Idx == -1) //end()일 경우
+	{
+		m_Idx = m_Owner->m_CurCount - 1;
+	}
+	else
+	{
+		m_Idx--;
+	}	
+
+	return *this;
+}
+
+template<typename T>
+CArray<T>::iterator CArray<T>::iterator::operator--(int _a)
+{
+	iterator copyiter(m_Owner, m_Idx);
+	
+	--(*this); //this->operator--()
+
+	return copyiter;
 }
 
 template<typename T>

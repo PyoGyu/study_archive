@@ -41,20 +41,23 @@
     <Filter Include="이전수업\261119">
       <UniqueIdentifier>{b781f8a7-bbca-4740-87a7-87905989fb01}</UniqueIdentifier>
     </Filter>
-    <Filter Include="261125">
-      <UniqueIdentifier>{d3face42-c0e4-4cd5-a08c-6fbcfbfa3d6a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="NewFilter1">
       <UniqueIdentifier>{0af62ab6-9737-4998-b677-06cfa25d5b69}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="261127">
-      <UniqueIdentifier>{8b7c48df-f0ff-46d8-98d9-ea4b4ad9606a}</UniqueIdentifier>
     </Filter>
     <Filter Include="이전수업\261124">
       <UniqueIdentifier>{00526f00-c5f4-41db-bd29-c82b2b12ad69}</UniqueIdentifier>
     </Filter>
     <Filter Include="이전수업\261120, 1123">
       <UniqueIdentifier>{f1f40c99-ea3c-4917-8629-6b6d4e437c2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="1130">
+      <UniqueIdentifier>{5942dff5-e4f1-4de2-a389-842e6527d172}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261127">
+      <UniqueIdentifier>{8b7c48df-f0ff-46d8-98d9-ea4b4ad9606a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="이전수업\261125">
+      <UniqueIdentifier>{d3face42-c0e4-4cd5-a08c-6fbcfbfa3d6a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -192,10 +195,10 @@
       <Filter>이전수업\261124</Filter>
     </ClCompile>
     <ClCompile Include="main_LinkedList.cpp">
-      <Filter>261125</Filter>
+      <Filter>이전수업\261125</Filter>
     </ClCompile>
     <ClCompile Include="vector, list.cpp">
-      <Filter>261125</Filter>
+      <Filter>이전수업\261125</Filter>
     </ClCompile>
     <ClCompile Include="CArray.cpp">
       <Filter>DataStructure</Filter>
@@ -204,13 +207,28 @@
       <Filter>DataStructure</Filter>
     </ClCompile>
     <ClCompile Include="main_vector_list_iterator.cpp">
-      <Filter>261127</Filter>
+      <Filter>이전수업\261127</Filter>
     </ClCompile>
     <ClCompile Include="main_innerclass.cpp">
-      <Filter>261127</Filter>
+      <Filter>이전수업\261127</Filter>
     </ClCompile>
     <ClCompile Include="main_template.cpp">
-      <Filter>261127</Filter>
+      <Filter>이전수업\261127</Filter>
+    </ClCompile>
+    <ClCompile Include="main_후위연산자.cpp">
+      <Filter>1130</Filter>
+    </ClCompile>
+    <ClCompile Include="main_포인터와 멤버함수.cpp">
+      <Filter>1130</Filter>
+    </ClCompile>
+    <ClCompile Include="main_상속.cpp">
+      <Filter>1130</Filter>
+    </ClCompile>
+    <ClCompile Include="main_상속2.cpp">
+      <Filter>1130</Filter>
+    </ClCompile>
+    <ClCompile Include="상속과 포인터.cpp">
+      <Filter>1130</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
