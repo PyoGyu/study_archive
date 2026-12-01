@@ -29,6 +29,8 @@ int main()
 	Parent* pParent = &p;
 	Child* cChild = &c;
 
+	// 부모 타입 포인터로, 부모 클래스를 상속받는 모근 파생(자식)클래스 들의 객체를 가리킬 수 있다. 
+
 	pParent = &c;
 	//cChild = &p;
 
