@@ -62,6 +62,9 @@
     <Filter Include="261130">
       <UniqueIdentifier>{5942dff5-e4f1-4de2-a389-842e6527d172}</UniqueIdentifier>
     </Filter>
+    <Filter Include="261202">
+      <UniqueIdentifier>{0069d8e4-46da-4770-8aa7-ceb450e5c91e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main_261109_01.cpp">
@@ -242,14 +245,22 @@
     <ClCompile Include="정적멤버변수 정적멤버함수.cpp">
       <Filter>261201</Filter>
     </ClCompile>
-    <ClCompile Include="싱글톤 패턴.cpp">
-      <Filter>261201</Filter>
-    </ClCompile>
     <ClCompile Include="가상소멸자.cpp">
       <Filter>261201</Filter>
     </ClCompile>
     <ClCompile Include="가상소멸자 문제.cpp">
       <Filter>261201</Filter>
+    </ClCompile>
+    <ClCompile Include="싱글턴 패턴.cpp">
+      <Filter>261202</Filter>
+    </ClCompile>
+    <ClCompile Include="CGameMgr.cpp" />
+    <ClCompile Include="CCore.cpp" />
+    <ClCompile Include="자료구조 이진탐색트리.cpp">
+      <Filter>261202</Filter>
+    </ClCompile>
+    <ClCompile Include="STL_Map.cpp">
+      <Filter>261202</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -268,5 +279,7 @@
     <ClInclude Include="CList.h">
       <Filter>DataStructure</Filter>
     </ClInclude>
+    <ClInclude Include="CGameMgr.h" />
+    <ClInclude Include="CCore.h" />
   </ItemGroup>
 </Project>
