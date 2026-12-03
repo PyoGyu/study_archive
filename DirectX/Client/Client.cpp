@@ -1,0 +1,204 @@
+﻿#include "pch.h"
+// Client.cpp : 애플리케이션에 대한 진입점을 정의합니다.
+//
+
+#include "framework.h"
+#include "Client.h"
+#include "Engine.h"
+
+
+// 전역 변수:
+HINSTANCE hInst;                                // 현재 인스턴스입니다.
+
+// 이 코드 모듈에 포함된 함수의 선언을 전달합니다:
+LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
+INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
+
+// 메인 함수
+int APIENTRY wWinMain(_In_ HINSTANCE    hInstance,      // 프로세스 핸들
+                     _In_opt_ HINSTANCE hPrevInstance,  // 이전 프로세스 핸들
+                     _In_ LPWSTR        lpCmdLine,      // cmd 창으로 명령어랑 같이 실행할 경우 입력되는 문자열
+                     _In_ int           nCmdShow)       // 1(true) 입력으로 들어옴
+{
+    hInst = hInstance; // 인스턴스 핸들을 전역 변수에 저장합니다.
+
+    // 생성시킬 윈도우의 설정값 세팅 (윈도우 생성할때 구성정보 등록)
+    WNDCLASSEXW wcex = {};
+    wcex.cbSize = sizeof(WNDCLASSEX);
+    wcex.style = CS_HREDRAW | CS_VREDRAW;
+    wcex.lpfnWndProc = WndProc;
+    wcex.cbClsExtra = 0;
+    wcex.cbWndExtra = 0;
+    wcex.hInstance = hInstance;
+    wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_CLIENT));
+    wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
+    wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+    wcex.lpszMenuName = nullptr; // MAKEINTRESOURCEW(IDC_CLIENT);
+    wcex.lpszClassName = L"Test";
+    wcex.hIconSm = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
+
+    // 설정 등록
+    RegisterClassExW(&wcex);
+
+   
+    // 윈도우 생성
+    // 문자열로 윈도우 구성정보 탐색 및 사용, 윈도우 생성
+    //                      (윈도우 정보 키값, 창 이름
+    HWND hWnd = CreateWindowW(L"Test", L"Game", WS_OVERLAPPEDWINDOW,
+        CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, hInstance, nullptr);
+
+    // 윈도우가 안 만들어졌으면, 바로 프로세스 종료
+    if (!hWnd)
+    {
+        return false; // 메인 함수 false
+    }
+
+    // hWnd에 해당하는(윈도우 아이디) 창을 켜달라, (nCmdShow == 1 그냥 켠다는 의미, 만약 값이 0(flase)면 창이 안 보임)
+    ShowWindow(hWnd, true); // ShowWindow(hWnd, nCmdShow);
+    UpdateWindow(hWnd);
+
+    // Engine 객체 초기화
+    if (FAILED(Engine::GetInst()->Init(hWnd, 1600, 900)))
+    {
+        return 0;
+    }
+
+    // 메세지 루프
+    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CLIENT));
+
+    MSG msg;
+
+    // 기본 메시지 루프입니다:
+    // GetMessage
+    // 메세지 큐에, 사건(이벤트) 에 해당하는 메세지 정보가 쌓이고
+    // GetMessage 함수는 메세지 큐에 쌓인 메세지를 선입선출로 꺼내옴
+    // 만약에 메세지 큐에 메세지가 없으면, 대기 
+    // true 꺼내온 메세지가  WM_Quit이 아니다.
+    // false 꺼내온 메세지가 WM_Quit 이다. 
+
+    // PeekMessage
+    // 메세지 큐에, 사건(이벤트) 에 해당하는 메세지 정보가 쌓이고
+    // PeekMessage 함수는 메세지 큐에 쌓인 메세지를 확인한다.
+    // 만약에 메세지 큐에 메세지가 없어도 함수가 종료된다. 
+    // true 메세지가 있었다. / false 메세지가 없었다.
+
+    while (1)
+    {
+        // 꺼내온 메세지가 있다. 
+        if (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
+        {
+            // 메세지가 WM_Quit 이면 반복문 종료 ==> 프로그램 종료
+            if (msg.message == WM_QUIT)
+                break;
+
+            // 메세지를 처리한다.
+            if (!TranslateAccelerator(msg.hwnd, hAccelTable, &msg))
+            {
+                TranslateMessage(&msg); // 메세지 분석
+                DispatchMessage(&msg);  // 메세지 처리
+            }
+        }
+        // 메세지 큐에 메세지가 비어있다. 
+        else
+        {
+            // 게임 실행
+        }        
+    }
+
+    return (int) msg.wParam;
+}
+
+//
+//  함수: WndProc(HWND, UINT, WPARAM, LPARAM)
+//
+//  용도: 주 창의 메시지를 처리합니다.
+//
+//  WM_COMMAND  - 애플리케이션 메뉴를 처리합니다.
+//  WM_PAINT    - 주 창을 그립니다.
+//  WM_DESTROY  - 종료 메시지를 게시하고 반환합니다.
+//
+//
+LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    switch (message)
+    {
+    case WM_LBUTTONDOWN:
+    {
+        int a = 1;
+    }
+        break;
+    case WM_MOUSEMOVE:
+    {
+        int a = 0;
+    }
+    break;
+    case WM_KEYDOWN:
+    {
+        switch (wParam)
+        {
+        case 'A':
+        {
+            int i = 1;
+        }
+        break;
+        case 'W':
+        {
+            int a = 0;
+        }
+        break;
+        }
+    }
+        break;
+    case WM_COMMAND:
+        {
+            int wmId = LOWORD(wParam);
+            // 메뉴 선택을 구문 분석합니다:
+            switch (wmId)
+            {
+            case IDM_ABOUT:
+                DialogBox(hInst, MAKEINTRESOURCE(IDD_ABOUTBOX), hWnd, About);
+                break;
+            case IDM_EXIT:
+                DestroyWindow(hWnd);
+                break;
+            default:
+                return DefWindowProc(hWnd, message, wParam, lParam);
+            }
+        }
+        break;
+    case WM_PAINT:
+        {
+            PAINTSTRUCT ps;
+            HDC hdc = BeginPaint(hWnd, &ps);
+            // TODO: 여기에 그리기 코드를 추가합니다...
+            EndPaint(hWnd, &ps);
+        }
+        break;
+    case WM_DESTROY:
+        PostQuitMessage(0);
+        break;
+    default:
+        return DefWindowProc(hWnd, message, wParam, lParam);
+    }
+    return 0;
+}
+
+// 정보 대화 상자의 메시지 처리기입니다.
+INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    UNREFERENCED_PARAMETER(lParam);
+    switch (message)
+    {
+    case WM_INITDIALOG:
+        return (INT_PTR)TRUE;
+
+    case WM_COMMAND:
+        if (LOWORD(wParam) == IDOK || LOWORD(wParam) == IDCANCEL)
+        {
+            EndDialog(hDlg, LOWORD(wParam));
+            return (INT_PTR)TRUE;
+        }
+        break;
+    }
+    return (INT_PTR)FALSE;
+}
