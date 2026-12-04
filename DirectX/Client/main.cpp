@@ -102,6 +102,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE    hInstance,      // 프로세스 핸들
         else
         {
             // 게임 실행
+            Engine::GetInst()->Progress();
         }        
     }
 

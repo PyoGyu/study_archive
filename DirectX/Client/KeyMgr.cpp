@@ -1,0 +1,107 @@
+﻿#include "pch.h"
+#include "KeyMgr.h"
+
+int KeyIndex[(int)KEY::KEY_END] = {
+	'Q',
+	'W',
+	'E',
+	'R',
+	'T',
+	'Y',
+	'U',
+	'I',
+	'O',
+	'P',
+	'A',
+	'S',
+	'D',
+	'F',
+	'G',
+	'H',
+	'J',
+	'K',
+	'L',
+	'Z',
+	'X',
+	'C',
+	'V',
+	'B',
+	'N',
+	'M',
+	'1',
+	'2',
+	'3',
+	'4',
+	'5',
+	'6',
+	'7',
+	'8',
+	'9',
+	'0',
+
+	VK_SPACE,
+	VK_RETURN,
+	VK_ESCAPE,
+	VK_LSHIFT,
+	VK_LMENU,
+	VK_LCONTROL,
+
+	VK_F1,
+	VK_F2,
+	VK_F3,
+	VK_F4
+};
+
+
+KeyMgr::KeyMgr()
+{
+	m_vecKeyInfo.resize((int)KEY::KEY_END);
+}
+
+KeyMgr::~KeyMgr()
+{
+
+}
+
+void KeyMgr::Tick()
+{
+	for (int i = 0; i < (int)KEY::KEY_END; ++i)
+	{
+		// 키가 눌려있는지 검사
+		if (GetAsyncKeyState(KeyIndex[i]) & 0x8001)
+		{
+			// 이전에 눌린적이 있다
+			if (m_vecKeyInfo[i].bPressed)
+			{	
+				// 지속적으러 눌려있다
+				m_vecKeyInfo[i].State = KEY_STATE::DOWN;
+			}
+			// 이전에 눌린적이 없다
+			else
+			{
+				// 이번프레임에 막 눌린 상태
+				m_vecKeyInfo[i].State = KEY_STATE::PRESSED;
+			}
+
+			m_vecKeyInfo[i].bPressed = true;
+		}
+		// 키가 안 눌렸다.
+		else
+		{
+			// 이전에 눌린적이 없다
+			if(m_vecKeyInfo[i].bPressed)
+			{
+				// 이번프레임에 막 눌린 상태
+				m_vecKeyInfo[i].State = KEY_STATE::RELEASED;
+			}
+			else
+			{
+				m_vecKeyInfo[i].State = KEY_STATE::NONE;
+			}
+
+			m_vecKeyInfo[i].bPressed = false;
+		}
+	}	
+
+	// m_vecKeyInfo[SPACE];
+}

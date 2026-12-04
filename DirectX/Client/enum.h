@@ -1,1 +1,68 @@
-#pragma once
+﻿#pragma once
+
+// 키 상태
+enum class KEY_STATE
+{
+	PRESSED,	// 막 누른 상태
+	DOWN,		// 꾹 누르고 있는 상태
+	RELEASED,	// 막 뗀 상태
+	NONE,		// 눌리지 않았고 이전에도 누른적 없는 상태
+};
+
+// 키 종류
+enum class KEY
+{
+	Q,
+	W,
+	E,
+	R,
+	T,
+	Y,
+	U,
+	I,
+	O,
+	P,
+
+	A,
+	S,
+	D,
+	F,
+	G,
+	H,
+	J,
+	K,
+	L,
+
+	Z,
+	X,
+	C,
+	V,
+	B,
+	N,
+	M,
+
+	_1,
+	_2,
+	_3,
+	_4,
+	_5,
+	_6,
+	_7,
+	_8,
+	_9,
+	_0,
+
+	SPACE,
+	ENTER,
+	ESC,
+	LSHIFT,
+	LALT,
+	LCTRL,
+
+	F1,
+	F2,
+	F3,
+	F4,
+
+	KEY_END // 총 개수 (마지막 값에서 한칸 다음이니까 딱 값의 개수랑 같음 )
+};
