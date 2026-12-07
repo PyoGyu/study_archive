@@ -5,7 +5,7 @@
 #include "framework.h"
 #include "Client.h"
 #include "Engine.h"
-
+#include "Entity.h"
 
 // 전역 변수:
 HINSTANCE hInst;                                // 현재 인스턴스입니다.
@@ -14,12 +14,17 @@ HINSTANCE hInst;                                // 현재 인스턴스입니다.
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 
+
+
 // 메인 함수
 int APIENTRY wWinMain(_In_ HINSTANCE    hInstance,      // 프로세스 핸들
                      _In_opt_ HINSTANCE hPrevInstance,  // 이전 프로세스 핸들
                      _In_ LPWSTR        lpCmdLine,      // cmd 창으로 명령어랑 같이 실행할 경우 입력되는 문자열
                      _In_ int           nCmdShow)       // 1(true) 입력으로 들어옴
 {
+    Ptr<Entity> pEntity = new Entity;
+    Ptr<Entity> pEntity1 = pEntity;
+
     hInst = hInstance; // 인스턴스 핸들을 전역 변수에 저장합니다.
 
     // 생성시킬 윈도우의 설정값 세팅 (윈도우 생성할때 구성정보 등록)

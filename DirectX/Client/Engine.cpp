@@ -1,10 +1,10 @@
 ﻿#include "pch.h"
 #include "Engine.h"
 
+#include "Device.h"
 #include "KeyMgr.h"
 #include "TimeMgr.h"
 #include "Entity.h"
-#include "CircleEntity.h"
 
 Engine::Engine() : m_hWnd(nullptr)
 {
@@ -13,8 +13,7 @@ Engine::Engine() : m_hWnd(nullptr)
 
 Engine::~Engine()
 {
-	// DC 삭제 요청
-	ReleaseDC(m_hWnd, m_hDC);
+
 }
 
 int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
@@ -26,27 +25,11 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 	ChangWindowResolution(_Width, _Height);
 
 	// GPU 를 제어할 수 있는 API인 DirectX11 함수를 이용해서 장치 초기화 진행
-
-
-	// window GDI DC를 생성 -> cpu 사용하는 방식 
-	m_hDC = GetDC(m_hWnd); // 기본펜 검은색, 기본 브러쉬 흰색
-
-
-	// Test 코드 , Entity 2개 만들어보기
-	Entity* pEntity = new Entity;
-	pEntity->SetPos(Vec2(800, 450));
-	pEntity->SetScale(Vec2(100.f, 100.f));
-	m_vecEntity.push_back(pEntity);
-
-	pEntity = new Entity;
-	pEntity->SetPos(Vec2(1200, 450));
-	pEntity->SetScale(Vec2(50.f, 50.f));
-	m_vecEntity.push_back(pEntity);
-
-	CircleEntity* pCEntity = new CircleEntity;
-	pCEntity->SetPos(Vec2(500, 200));
-	pCEntity->SetScale(Vec2(70.f, 70.f));
-	m_vecEntity.push_back(pCEntity);
+	if (FAILED(Device::GetInst()->Init(m_hWnd, _Width, _Height, true)))
+	{
+		MessageBox(m_hWnd, L"Device 초기화 실패", L"엔진 초기화 실패", MB_OK);
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -75,7 +58,6 @@ void Engine::ChangWindowResolution(UINT _Width, UINT _Height)
 
 	// 실제 렌더링 공간 해상도를 가지기 위한 윈도우의 크기를 알려주는 함수
 	RECT rt = { 0, 0, _Width, _Height };
-
 	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, bMenu);
 
 	// 윈도우 해상도 설정
@@ -85,19 +67,13 @@ void Engine::ChangWindowResolution(UINT _Width, UINT _Height)
 
 void Engine::TesTick()
 {
-	for (UINT i = 0; i < m_vecEntity.size(); ++i)
-	{
-		m_vecEntity[i]->Tick();
-	}
+
 
 }
 
 void Engine::TestRender()
 {
 	
-	for (UINT i = 0; i < m_vecEntity.size(); ++i)
-	{
-		m_vecEntity[i]->Render(m_hDC);
-	}
+
 
 }

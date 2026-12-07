@@ -4,39 +4,42 @@
 #include "KeyMgr.h"
 #include "TimeMgr.h"
 
-void CircleEntity::Tick()
-{
-	if (KEY_DOWN(KEY::W))
-	{
-		m_Pos.y -= DT * 100.f;
-	}
-
-	if (KEY_DOWN(KEY::S))
-	{
-		m_Pos.y += DT * 100.f;
-	}
-
-	if (KEY_DOWN(KEY::A))
-	{
-		m_Pos.x -= DT * 100.f;
-	}
-
-	if (KEY_DOWN(KEY::D))
-	{
-		m_Pos.x += DT * 100.f;
-	}
-}
+//void CircleEntity::Tick()
+//{
+//	Vec2 pos = GetPos();
+//
+//	if (KEY_DOWN(KEY::W))
+//	{
+//		SetPos(pos) = pos.y - DT * 100.f;
+//	}
+//
+//	if (KEY_DOWN(KEY::S))
+//	{
+//		SetPos(pos) = pos.y + DT * 100.f;
+//	}
+//
+//	if (KEY_DOWN(KEY::A))
+//	{
+//		SetPos(pos) = pos.x - DT * 100.f;
+//	}
+//
+//	if (KEY_DOWN(KEY::D))
+//	{
+//		SetPos(pos) = pos.x + DT * 100.f;
+//	}
+//}
 
 void CircleEntity::Render(HDC _dc)
 {
-	Ellipse(_dc, m_Pos.x - m_Scale.x / 2.f, m_Pos.y - m_Scale.y / 2.f
-		, m_Pos.x + m_Scale.x / 2.f
-		, m_Pos.y + m_Scale.y / 2.f);
+	/*Vec2 pos = GetPos();
+	Vec2 scale = GetScale();
+	Ellipse(_dc, pos.x - scale.x / 2.f, pos.y - scale.y / 2.f
+		, pos.x + scale.x / 2.f
+		, pos.y + scale.y / 2.f);*/
 }
 
 
 CircleEntity::CircleEntity()
-	: m_RefCount(0)
 {
 
 }

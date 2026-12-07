@@ -55,12 +55,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "memo.md",
+                "file": "오답노트/vector.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "memo"
+              "title": "vector"
             }
           }
         ],
@@ -235,16 +235,17 @@
   },
   "active": "5575f3813476c39d",
   "lastOpenFiles": [
+    "오답노트/양식.md",
+    "오답노트/vector.md",
     "오답노트/정적 멤버 변수, 함수.md",
-    "C++ 학습자료/포인터.md",
-    "Todo.md",
     "오답노트/가상함수.md",
+    "Todo.md",
+    "memo.md",
+    "C++ 학습자료/포인터.md",
     "ㅇ.md",
     "C++ 학습자료/변수.md",
-    "memo.md",
     "list.md",
     "무제.md",
-    "오답노트/양식.md",
     "무제",
     "가상함수.md",
     "C++ 학습자료/동적할당.md",
@@ -263,7 +264,6 @@
     "C++ 학습자료/구조체.md",
     "Image/LinkedList_.svg",
     "마크언어 가이드.md",
-    "C++ 학습자료/문자열.md",
     "Image",
     "알고리즘 & 자료구조",
     "C++ 학습자료"

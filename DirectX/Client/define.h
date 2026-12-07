@@ -18,3 +18,7 @@
 #define GET(Type, MemName) Type Get##MemName() { return m_##MemName; }
 #define SET(Type, MemName) void Set##MemName(Type _##MemName) { m_##MemName = _##MemName; }
 #define GET_SET(Type, MemName) GET(Type, MemName) SET(Type, MemName)
+
+typedef Vector2 Vec2;
+typedef Vector3 Vec3;
+typedef Vector4 Vec4;

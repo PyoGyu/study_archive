@@ -13,6 +13,20 @@ Entity::~Entity()
 {
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 void Entity::Tick()
 {
 	if (KEY_DOWN(KEY::W))
@@ -44,3 +58,5 @@ void Entity::Render(HDC _dc)
 		, m_Pos.x + m_Scale.x / 2.f
 		, m_Pos.y + m_Scale.y / 2.f);
 }
+
+*/

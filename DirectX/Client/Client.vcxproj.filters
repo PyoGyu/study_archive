@@ -10,17 +10,20 @@
     <Filter Include="2. Engine">
       <UniqueIdentifier>{1946696c-851e-4603-b8fb-c74ea49b6327}</UniqueIdentifier>
     </Filter>
-    <Filter Include="3. Manager">
+    <Filter Include="5. Enitiy">
+      <UniqueIdentifier>{5b356737-2bea-43f4-8e97-c7fc37666944}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4. Manager">
       <UniqueIdentifier>{222a9bf8-215c-4dbe-95e1-a203700af34c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="3. Manager\KeyMgr">
+    <Filter Include="4. Manager\KeyMgr">
       <UniqueIdentifier>{8b5ba3a3-6949-494c-bbd3-5143ecfec787}</UniqueIdentifier>
     </Filter>
-    <Filter Include="3. Manager\TimeMgr">
+    <Filter Include="4. Manager\TimeMgr">
       <UniqueIdentifier>{61f5d081-aed8-49dc-9190-b527e64e7d17}</UniqueIdentifier>
     </Filter>
-    <Filter Include="4. Enitiy">
-      <UniqueIdentifier>{5b356737-2bea-43f4-8e97-c7fc37666944}</UniqueIdentifier>
+    <Filter Include="3. Device">
+      <UniqueIdentifier>{6d67c223-d4ef-46d0-8387-682a3a6dcbda}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -55,16 +58,23 @@
       <Filter>Default</Filter>
     </ClInclude>
     <ClInclude Include="KeyMgr.h">
-      <Filter>3. Manager\KeyMgr</Filter>
+      <Filter>4. Manager\KeyMgr</Filter>
     </ClInclude>
     <ClInclude Include="TimeMgr.h">
-      <Filter>3. Manager\TimeMgr</Filter>
+      <Filter>4. Manager\TimeMgr</Filter>
     </ClInclude>
     <ClInclude Include="Entity.h">
-      <Filter>4. Enitiy</Filter>
+      <Filter>5. Enitiy</Filter>
     </ClInclude>
     <ClInclude Include="CircleEntity.h">
-      <Filter>4. Enitiy</Filter>
+      <Filter>5. Enitiy</Filter>
+    </ClInclude>
+    <ClInclude Include="Device.h">
+      <Filter>3. Device</Filter>
+    </ClInclude>
+    <ClInclude Include="SimpleMath.h" />
+    <ClInclude Include="Ptr.h">
+      <Filter>5. Enitiy</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -84,21 +94,27 @@
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="KeyMgr.cpp">
-      <Filter>3. Manager\KeyMgr</Filter>
+      <Filter>4. Manager\KeyMgr</Filter>
     </ClCompile>
     <ClCompile Include="TimeMgr.cpp">
-      <Filter>3. Manager\TimeMgr</Filter>
+      <Filter>4. Manager\TimeMgr</Filter>
     </ClCompile>
     <ClCompile Include="Entity.cpp">
-      <Filter>4. Enitiy</Filter>
+      <Filter>5. Enitiy</Filter>
     </ClCompile>
     <ClCompile Include="CircleEntity.cpp">
-      <Filter>4. Enitiy</Filter>
+      <Filter>5. Enitiy</Filter>
+    </ClCompile>
+    <ClCompile Include="Device.cpp">
+      <Filter>3. Device</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
       <Filter>Default</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SimpleMath.inl" />
   </ItemGroup>
 </Project>
