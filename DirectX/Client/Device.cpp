@@ -24,9 +24,9 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 	D3D_FEATURE_LEVEL level = D3D_FEATURE_LEVEL::D3D_FEATURE_LEVEL_11_0;
 
 	// Device, Context
-	HRESULT result =  D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE
-						, nullptr, Flag, 0, 0
-						, D3D11_SDK_VERSION, &m_Device, &level, &m_Context
+	HRESULT result = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE
+		, nullptr, Flag, 0, 0
+		, D3D11_SDK_VERSION, m_Device.GetAddressOf(), &level, m_Context.GetAddressOf()
 	);
 
 	if (FAILED(result))
@@ -34,5 +34,149 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 		return E_FAIL;
 	}
 
+	// SwapChain
+	// GPU 메모리(VRAM) 공간에 Texture(RendgerTarget 용도) 게임 장면이 그려지면,
+	// 이 이미지를 윈도우 영역에 출력되도록 전달
+	if (FAILED(CreateSwapChain()))
+	{
+		return E_FAIL;
+	}
+	
+	if (FAILED(CreateBuffer()))
+	{
+		return E_FAIL;
+	}
+
+	// 렌더타겟, 깊이 타겟 출력 설정
+	// 렌더링 파이프라인 과정에서 마지막에 그림을 출력시킬 목적지 설정
+	m_Context->OMSetRenderTargets(1, m_RTV.GetAddressOf(), m_DSV.Get());
+
+	//Vec4 vColor = Vec4(1.f, 0.752941f, 0.796078f, 0.f);
+	//m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
+	//m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
+
+	// viewport 설정
+	m_Viewport.TopLeftX = 0;
+	m_Viewport.TopLeftY = 0;
+	m_Viewport.Width = m_Resolution.x;
+	m_Viewport.Height = m_Resolution.y;
+	m_Viewport.MinDepth = 0.f;
+	m_Viewport.MaxDepth = 1.f;
+	CONTEXT->RSSetViewports(1, &m_Viewport);
+
 	return S_OK;
+}
+
+int Device::CreateSwapChain()
+{
+	DXGI_SWAP_CHAIN_DESC Desc = {};
+
+	// dx12의 경우 드라이버 최적화 없이 프로그래머가 로우레벨 함수를 직접 제어함.
+	Desc.BufferCount = 1; // dx12 버전의 경우 직접 더블버퍼링 기술을 구혀하기 위해서 버퍼개수를 2개로 지정
+
+	// 윈도우 화면영역 크기 == 렌더타겟 해상도
+	Desc.BufferDesc.Width = (UINT)m_Resolution.x;
+	Desc.BufferDesc.Height = (UINT)m_Resolution.y;
+	
+	// 픽셀 하나의 타입
+	Desc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+
+	Desc.BufferDesc.RefreshRate.Denominator = 1;
+	Desc.BufferDesc.RefreshRate.Numerator = 60;
+
+	Desc.BufferDesc.Scaling = DXGI_MODE_SCALING_UNSPECIFIED;
+	Desc.BufferDesc.ScanlineOrdering = DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED;
+
+	// 버퍼(텍스처)의 사용용도가 렌더타겟이다.
+	Desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+
+	// 창모드
+	Desc.Windowed = m_WindowMode;
+
+	// 스왑체인 출력 목적지 윈도우가 어딘지 알아야 함
+	Desc.OutputWindow = m_hMainWnd;
+
+	// 이전 프레임 장면 유지할 필요 없다. 
+	Desc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+
+	Desc.SampleDesc.Count = 1;
+	Desc.SampleDesc.Quality = 0;
+	Desc.Flags = 0;
+
+	// SwapChain 생성요청
+	ComPtr<IDXGIDevice> pDevice = nullptr;
+	ComPtr <IDXGIAdapter> pAdapter = nullptr;
+	ComPtr <IDXGIFactory> pFactory = nullptr;
+
+	m_Device->QueryInterface(__uuidof(IDXGIDevice), (void**)pDevice.GetAddressOf());
+	pDevice->GetParent(__uuidof(IDXGIAdapter), (void**)pAdapter.GetAddressOf());
+	pAdapter->GetParent(__uuidof(IDXGIFactory), (void**)pFactory.GetAddressOf());
+
+	if (FAILED(pFactory->CreateSwapChain(m_Device.Get(), &Desc, m_SwapChain.GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+
+	return 0;
+}
+
+int Device::CreateBuffer()
+{
+	// 렌더 타겟의 스왚체인과 함께 이미 만들어져있는 상태이다. 
+	// 따라서 SwapChain 으로부터 가져와야한다.
+	// GetBuffer 함수를 사용하면 SwapChain 이 들고있는 RenderTarget 텍스쳐의 Refcount가 1증가한다. 
+	m_SwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)m_RenderTarget.GetAddressOf());
+
+	// DepthStencilTarget 은 직접 제작해야 함
+	// m_DepthStencilTarget 제작하기
+	D3D11_TEXTURE2D_DESC Desc = {};
+
+	// 텍스처 1장
+	Desc.ArraySize			= 1;
+
+	// 해상도 - 깊이 타겟도 렌더타겟과 해상도가 동일해야 한다. 
+	Desc.Width				= (UINT)m_Resolution.x;
+	Desc.Height				= (UINT)m_Resolution.y;
+	Desc.Format				= DXGI_FORMAT_D24_UNORM_S8_UINT;
+
+	// CPU메모리 접근 옵션 - CPU 접근 불가 
+	Desc.CPUAccessFlags		= 0;
+	Desc.Usage				= D3D11_USAGE_DEFAULT;
+
+	// 용도
+	Desc.BindFlags			= D3D11_BIND_DEPTH_STENCIL;
+
+	Desc.MipLevels			= 1; // 민맵, 저화질 버전 텍스쳐 추가 생성, 1 == 원본
+	Desc.MiscFlags			= 0;
+	Desc.SampleDesc.Count	= 1;
+	Desc.SampleDesc.Quality = 0;
+
+	if (FAILED(m_Device->CreateTexture2D(&Desc, nullptr, m_DepthStencilTarget.GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+	// RenderTargetView
+	if (FAILED(m_Device->CreateRenderTargetView(m_RenderTarget.Get(), nullptr, m_RTV.GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+	// DepthStencilView
+	if (FAILED(m_Device->CreateDepthStencilView(m_DepthStencilTarget.Get(), nullptr, m_DSV.GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+	
+
+	return S_OK;
+}
+
+void Device::ClearTarget()
+{
+	Vec4 vColor = Vec4(1.f, 0.752941f, 0.796078f, 0.f);
+	m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
+	m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
 }

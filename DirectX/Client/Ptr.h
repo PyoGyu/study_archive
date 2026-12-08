@@ -7,12 +7,21 @@ class Ptr
 private:
 	T* m_Ptr;
 
-
 public:
-	T* operator->()
+	T* Get()
 	{
 		return m_Ptr;
 	}
+
+	T** GetAdressOf()
+	{
+		return &m_Ptr;
+	}
+
+	/*T* operator->()
+	{
+		return m_Ptr;
+	}*/
 
 	void operator=(T* _Ptr)
 	{
@@ -69,7 +78,7 @@ public:
 
 	~Ptr()
 	{
-		if (nullptr != m_ptr)
+		if (nullptr != m_Ptr)
 		{
 			m_Ptr->Release();
 		}

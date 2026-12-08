@@ -6,6 +6,9 @@
 #include "TimeMgr.h"
 #include "Entity.h"
 
+void TempRender();
+int TempInit();
+
 Engine::Engine() : m_hWnd(nullptr)
 {
 
@@ -31,6 +34,8 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 		return E_FAIL;
 	}
 
+	TempInit();
+
 	return S_OK;
 }
 
@@ -43,11 +48,18 @@ void Engine::Progress()
 	// 시간 동기화 -> TimeMgr
 	TimeMgr::GetInst()->Tick();
 
-	// 게임객체 동작
-	TesTick();
 
-	// 렌더링
-	TestRender();
+	// ====================
+	// Rendering
+	// ====================
+	// 백버퍼 클리어
+	Device::GetInst()->ClearTarget();
+
+	// 백버퍼에 물체 렌더링
+	TempRender();
+
+	// 백버퍼를 프론트 버퍼랑 교체 -> 프론트 버퍼를 화면에 출력
+	Device::GetInst()->Present();
 	
 }
 

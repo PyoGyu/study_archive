@@ -25,6 +25,9 @@
     <Filter Include="3. Device">
       <UniqueIdentifier>{6d67c223-d4ef-46d0-8387-682a3a6dcbda}</UniqueIdentifier>
     </Filter>
+    <Filter Include="HLSL">
+      <UniqueIdentifier>{c89459e5-bab1-4f6b-85aa-939696c44ba9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -108,6 +111,7 @@
     <ClCompile Include="Device.cpp">
       <Filter>3. Device</Filter>
     </ClCompile>
+    <ClCompile Include="Temp.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -116,5 +120,10 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="SimpleMath.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="std2d.fx">
+      <Filter>HLSL</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

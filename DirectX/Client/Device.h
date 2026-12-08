@@ -14,26 +14,36 @@ private:
 	ComPtr<ID3D11Device>				m_Device;		// Device - GPU에 메모리 할당, 객체 생성
 	ComPtr<ID3D11DeviceContext>			m_Context;		// DeviceContext - GPU 동작 실행, 기능 수행
 
-	ComPtr <IDXGISwapChain>				m_SwapChain;	// 렌더타겟 텍스쳐(VRAM)를 화면에 출력(모니터로 출력,(DWN 에게 전달))
+	ComPtr<IDXGISwapChain>				m_SwapChain;	// 렌더타겟 텍스쳐(VRAM)를 화면에 출력(모니터로 출력,(DWN 에게 전달))
 
-	ComPtr <ID3D11Texture2D>			m_RenderTarget; // 화면에 그려질 그림
-	ComPtr <ID3D11RenderTargetView>		m_RTV;			// RTTex 의 ID 정보
+	ComPtr<ID3D11Texture2D>				m_RenderTarget; // 화면에 그려질 그림
+	ComPtr<ID3D11RenderTargetView>		m_RTV;			// RTTex 의 ID 정보
 
-	ComPtr <ID3D11Texture2D>			m_DepthStencilTarget;	// 그림을 그려나가는 중에 기록되는 깊이정보
-	ComPtr <ID3D11DepthStencilView>		m_DSV;			// DSTex 의 ID 정보
+	ComPtr<ID3D11Texture2D>				m_DepthStencilTarget;	// 그림을 그려나가는 중에 기록되는 깊이정보
+	ComPtr<ID3D11DepthStencilView>		m_DSV;			// DSTex 의 ID 정보
 
 	D3D11_VIEWPORT						m_Viewport;		// 렌더타겟을 윈도우 화면 어느 부위에 출력할것인지
 
 	// Rendering pipline
-	ComPtr <ID3D11RasterizerState>		m_RS[4];
-	ComPtr <ID3D11DepthStencilState>	m_DS[4];
-	ComPtr <ID3D11BlendState>			m_bs[4];
-		
+	ComPtr<ID3D11RasterizerState>		m_RS[4];
+	ComPtr<ID3D11DepthStencilState>		m_DS[4];
+	ComPtr<ID3D11BlendState>			m_bs[4];
 
 
 public:
 	int Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode);
+	void ClearTarget();
+	void Present() { m_SwapChain->Present(0, 0); }
 	
 
+	ComPtr<ID3D11Device> GetDevice() { return m_Device; }
+	ComPtr<ID3D11DeviceContext> GetContext() { return m_Context; }
+
+
+private:
+	int CreateSwapChain();
+	int CreateBuffer();	
 };
 
+#define DEVICE Device::GetInst()->GetDevice()
+#define CONTEXT Device::GetInst()->GetContext()
