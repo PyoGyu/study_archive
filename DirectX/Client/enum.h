@@ -64,5 +64,23 @@ enum class KEY
 	F3,
 	F4,
 
+	INSERT,
+	HOME,
+	END,
+
+	LEFT,
+	RIGHT,
+	UP,
+	DOWN,
+
 	KEY_END // 총 개수 (마지막 값에서 한칸 다음이니까 딱 값의 개수랑 같음 )
+};
+
+// 상수버퍼 종류
+enum class CB_TYPE
+{
+	TRANSFORM,  // 오브젝트의 위치정보를 b0 에 전달하는 용도
+	MATERIAL,	// 재질의 계수(Diff, spec, roughness, ScalarParameter) b1 레지스터에 전달하는 상수버퍼
+
+	END,
 };

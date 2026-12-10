@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#include "ConstBuffer.h"
 
 // GPU 컨트롤 관리자
 class Device
@@ -29,6 +30,8 @@ private:
 	ComPtr<ID3D11DepthStencilState>		m_DS[4];
 	ComPtr<ID3D11BlendState>			m_bs[4];
 
+	// 상수버퍼
+	Ptr<ConstBuffer>					m_CB[(UINT)CB_TYPE::END];
 
 public:
 	int Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode);
@@ -43,6 +46,10 @@ public:
 private:
 	int CreateSwapChain();
 	int CreateBuffer();	
+	int CreateConstBuffer();
+
+public:
+	Ptr<ConstBuffer> GetConstBuffer(CB_TYPE _Type) { return m_CB[(UINT)_Type]; }
 };
 
 #define DEVICE Device::GetInst()->GetDevice()

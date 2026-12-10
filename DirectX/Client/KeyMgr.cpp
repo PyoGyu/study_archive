@@ -49,7 +49,16 @@ int KeyIndex[(int)KEY::KEY_END] = {
 	VK_F1,
 	VK_F2,
 	VK_F3,
-	VK_F4
+	VK_F4,
+
+	VK_INSERT,
+	VK_HOME,
+	VK_END,
+
+	VK_LEFT,
+	VK_RIGHT,
+	VK_UP,
+	VK_DOWN,
 };
 
 

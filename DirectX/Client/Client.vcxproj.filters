@@ -28,6 +28,18 @@
     <Filter Include="HLSL">
       <UniqueIdentifier>{c89459e5-bab1-4f6b-85aa-939696c44ba9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="6. Asset">
+      <UniqueIdentifier>{cbc86301-97df-4984-bd88-54251cea0c3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6. Asset\2. Shader">
+      <UniqueIdentifier>{776ce4e2-a0a1-4a52-a27b-164875f21361}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6. Asset\1. Mesh">
+      <UniqueIdentifier>{90d2a45f-a424-4249-96a3-4f90ba92ba2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="3. Device\ConstBuffer">
+      <UniqueIdentifier>{3bb6583e-d2c8-469d-b4ce-2d8911add3a6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -79,6 +91,18 @@
     <ClInclude Include="Ptr.h">
       <Filter>5. Enitiy</Filter>
     </ClInclude>
+    <ClInclude Include="ConstBuffer.h">
+      <Filter>3. Device\ConstBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="AGraphicShader.h">
+      <Filter>6. Asset\2. Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="AMesh.h">
+      <Filter>6. Asset\1. Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Asset.h">
+      <Filter>6. Asset</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -112,6 +136,18 @@
       <Filter>3. Device</Filter>
     </ClCompile>
     <ClCompile Include="Temp.cpp" />
+    <ClCompile Include="ConstBuffer.cpp">
+      <Filter>3. Device\ConstBuffer</Filter>
+    </ClCompile>
+    <ClCompile Include="AGraphicShader.cpp">
+      <Filter>6. Asset\2. Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="AMesh.cpp">
+      <Filter>6. Asset\1. Mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Asset.cpp">
+      <Filter>6. Asset</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

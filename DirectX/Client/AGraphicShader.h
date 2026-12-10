@@ -1,0 +1,32 @@
+#pragma once
+#include "Asset.h"
+
+class AGraphicShader : public Asset
+{
+private:
+	ComPtr<ID3DBlob>			m_ErrBlob;
+
+	ComPtr<ID3DBlob>			m_VSBlob; // VS 컴파일 결과
+	ComPtr<ID3DBlob>			m_PSBlob; // PS 컴파일 결과
+
+	ComPtr<ID3D11VertexShader>	m_VS;
+	ComPtr<ID3D11PixelShader>	m_PS;
+
+	ComPtr<ID3D11InputLayout>	m_Layout;
+	D3D11_PRIMITIVE_TOPOLOGY	m_Topology; // 도형 구조정보
+
+public:
+	GET_SET(D3D11_PRIMITIVE_TOPOLOGY, Topology);
+
+public:
+	int CreateVertexShader(const wstring& _Path, const string& _FuncName);
+	int CreatePixelShader(const wstring& _Path, const string& _FuncName);
+
+	void Binding();
+
+public:
+	AGraphicShader();
+	virtual ~AGraphicShader();
+
+};
+

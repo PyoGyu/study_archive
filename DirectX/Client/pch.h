@@ -5,7 +5,9 @@
 #include <vector>
 #include <list>
 #include <map>
-
+#include <string>
+using std::wstring;
+using std::string;
 //using namespace std;
 
 using std::vector;

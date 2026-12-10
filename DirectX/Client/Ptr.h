@@ -18,10 +18,10 @@ public:
 		return &m_Ptr;
 	}
 
-	/*T* operator->()
+	T* operator->()
 	{
 		return m_Ptr;
-	}*/
+	}
 
 	void operator=(T* _Ptr)
 	{

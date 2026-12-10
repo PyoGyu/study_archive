@@ -1,6 +1,8 @@
 ﻿#include "pch.h"
 #include "Device.h"
 
+#include "ConstBuffer.h"
+
 Device::Device()
 {
 }
@@ -47,6 +49,9 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 		return E_FAIL;
 	}
 
+
+	
+
 	// 렌더타겟, 깊이 타겟 출력 설정
 	// 렌더링 파이프라인 과정에서 마지막에 그림을 출력시킬 목적지 설정
 	m_Context->OMSetRenderTargets(1, m_RTV.GetAddressOf(), m_DSV.Get());
@@ -63,6 +68,12 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 	m_Viewport.MinDepth = 0.f;
 	m_Viewport.MaxDepth = 1.f;
 	CONTEXT->RSSetViewports(1, &m_Viewport);
+
+	if (FAILED(CreateConstBuffer()))
+	{
+		return E_FAIL;
+	}
+
 
 	return S_OK;
 }
@@ -170,6 +181,16 @@ int Device::CreateBuffer()
 	}
 
 	
+
+	return S_OK;
+}
+
+int Device::CreateConstBuffer()
+{
+	m_CB[(UINT)CB_TYPE::TRANSFORM] = new ConstBuffer(CB_TYPE::TRANSFORM);
+	m_CB[(UINT)CB_TYPE::MATERIAL] = new ConstBuffer(CB_TYPE::MATERIAL);
+
+	m_CB[(UINT)CB_TYPE::TRANSFORM]->Create(16);
 
 	return S_OK;
 }
