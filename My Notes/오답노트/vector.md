@@ -78,3 +78,61 @@ swap
 
 
 iterator를 인자로 erase()할때 iterator를 반환하는데, 이를 통해 iterator의 무효화를 막을 수 있음,.
+
+
+```cpp
+## vector 오답노트
+
+### shrink_to_fit (Q2)
+- clear(): size=0, capacity 유지, 메모리 반환 X
+- shrink_to_fit(): capacity를 size에 맞추라는 "구속력 없는 요청" → 반환 보장 X
+- 확실한 반환: `std::vector<T>().swap(v);` (임시 객체가 옛 버퍼를 들고 문장 끝에 소멸)
+
+### vector<bool> (Q3)
+- 비트 압축 특수화. 주소 최소 단위는 바이트 → 비트를 가리키는 bool*/bool& 불가
+- operator[]는 `vector<bool>::reference` 프록시 "객체"를 값으로 반환 (bool로 암시적 변환)
+- `&vb[0]`은 임시 프록시 객체의 주소를 얻으려는 것 → 컴파일 에러
+
+### push_back(rvalue)와 noexcept (Q5)
+- `push_back(T(1))`에서 move가 불리는 이유는 rvalue라서 push_back(T&&)가 선택되기 때문 (noexcept 무관)
+- noexcept는 "재할당 시 기존 요소를 옮길 때"만 영향
+- 임시 객체 T(1)은 문장 끝에서 바로 소멸 → dtor 출력을 빠뜨리지 말 것
+
+### 재할당 순서 (Q6)
+- GCC: 새 버퍼 할당 → 새 요소 생성 → 기존 요소 이동/복사 → 옛 요소 소멸·버퍼 해제
+- 새 요소를 먼저 만드는 이유: `v.emplace_back(v[0])`처럼 인자가 기존 요소를 참조할 수 있으므로
+- 이동 생성자에 noexcept가 없으면 기존 요소는 copy
+
+### erase 루프 (Q10)
+- erase 후 `it = erase(it)`로 갱신하고, 지운 경우에는 ++it 금지 (else에서만 증가)
+- 헤더의 ++it를 그대로 두면 건너뛰기 + 마지막 요소 삭제 시 end를 넘는 UB
+- 실무: C++20 `std::erase_if` 또는 remove-erase (한 번에 O(n))
+- 생성자 없는 struct는 집합체 초기화 `{10}` 가능
+
+### sizeof(vector) (Q11)
+- 64비트에서 24바이트 = 포인터 3개 (begin, end, end_of_storage)
+- size = end − begin, capacity = end_of_storage − begin
+- 요소는 힙, 해제는 소멸자(RAII). 예외가 나도 스택 되감기로 해제
+
+### 분할 상환 O(1) 계산 (Q12)
+- 2배 증가: 이동 총량 1+2+…+n/2 < n → 총비용 < 2n → 한 번당 상수
+- +1 증가: 0+1+…+(n−1) = n(n−1)/2 → O(n²) (팩토리얼 아님, 합!)
+- 17번 push: 31 대 136
+
+### 할당/생성 분리 (Q13)
+- `new T[n]`의 문제: 기본 생성자 필수, 쓰지 않을 칸까지 생성 비용, size/capacity 구분 불가
+- 메모리만: allocator::allocate / ::operator new
+- 생성: placement new `new (p) T(args)` / construct_at, 소멸: `p->~T()`, 해제: deallocate
+
+### 게임에서 vector 운용 (Q14)
+- reserve(측정한 최대치 + 여유) + 상한 → 게임 중 재할당 0, 프레임 스파이크 방지
+- 고정 크기(+5)씩 늘리기는 O(n²), vector의 기하급수적 증가가 더 낫다
+- 중간 erase 대신 swap-and-pop(O(1), 순서 바뀜) 또는 프레임 끝에 일괄 erase_if
+- 포인터 대신 인덱스/핸들(ID+세대 번호) 또는 객체 풀
+
+### vector vs list (Q15)
+- 순회 성능은 메모리 배치가 결정: 연속 메모리 → 캐시 라인(64B)에 여러 요소, 프리페처 동작
+- list: 노드가 힙에 흩어짐 → 포인터 추적, 노드마다 캐시 미스, 노드당 할당 + 포인터 16B 오버헤드
+- list의 O(1) 삽입은 위치를 이미 알 때만, 위치 탐색은 O(n)
+- 주소 안정성 대안: vector<unique_ptr>, 객체 풀 + 핸들, deque, std::hive(C++26)
+```

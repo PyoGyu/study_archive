@@ -35,7 +35,8 @@
               "title": "vector"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -204,10 +205,10 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "523d3b16617ee1f6",
+  "active": "5575f3813476c39d",
   "lastOpenFiles": [
-    "오답노트/vector.md",
     "memo.md",
+    "오답노트/vector.md",
     "Todo.md",
     "알고리즘 & 자료구조/vector.md",
     "오답노트/양식.md",
