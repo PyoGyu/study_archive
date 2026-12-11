@@ -30,5 +30,5 @@ float4 PS_Test(VS_OUT _in) : SV_Target
 
 float4 PS_Test2(VS_OUT _in) : SV_Target
 {
-    return float4(1.f, 1.f, 1.f, 1.f);
+    return float4(1.f, 0.f, 1.f, 1.f);
 }
