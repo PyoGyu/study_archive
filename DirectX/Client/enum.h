@@ -85,6 +85,20 @@ enum class CB_TYPE
 	END,
 };
 
+enum class ASSET_TYPE
+{
+	MESH,
+	GRAPHICSHADER,
+	TEXTURE,
+	MATERIAL,
+	SPRITE,
+	FILPBOOK,
+	SOUND,
+	LEVEL,
+
+	END,
+};
+
 
 enum class COMPONENT_TYPE
 {

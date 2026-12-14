@@ -8,6 +8,7 @@ class CMeshRender :
 private:
 
 public:
+    virtual void FinalTick() override;
     virtual void Render() override;
 
 public:

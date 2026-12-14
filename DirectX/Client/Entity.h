@@ -3,7 +3,11 @@
 class Entity
 {
 private:
-	int		m_RefCount;		//참조 카운터, 1 이상이면 사용중, 0 이면 어디서도 이 클래스 사용 안함 -> 삭제
+	int			m_RefCount;		//참조 카운터, 1 이상이면 사용중, 0 이면 어디서도 이 클래스 사용 안함 -> 삭제
+	wstring		m_Name;
+
+public:
+	GET_SET(wstring, Name)
 
 private:
 	void AddRef() { ++m_RefCount; }

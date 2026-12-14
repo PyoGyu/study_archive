@@ -89,7 +89,9 @@ void AGraphicShader::Binding()
 	CONTEXT->PSSetShader(m_PS.Get(), nullptr, 0);
 }
 
-AGraphicShader::AGraphicShader() : m_Topology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST)
+AGraphicShader::AGraphicShader() 
+	: Asset(ASSET_TYPE::GRAPHICSHADER)
+	, m_Topology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST)
 {
 }
 

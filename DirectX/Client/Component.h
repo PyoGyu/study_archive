@@ -1,11 +1,16 @@
 #pragma once
 #include "Entity.h"
 
-class Component : public Entity
+class Component : 
+	public Entity
 {
 private:
 	const COMPONENT_TYPE	m_Type;
 	class Object*			m_Owner;
+
+public:
+	virtual void Tick() {};
+	virtual void FinalTick() = 0;
 
 public:
 	GET(COMPONENT_TYPE, Type);

@@ -4,19 +4,17 @@
 #include "Device.h"
 #include "KeyMgr.h"
 #include "TimeMgr.h"
+#include "AssetMgr.h"
+#include "LevelMgr.h"
 #include "Entity.h"
 
-void TempRender();
-int TempInit();
-
-Engine::Engine() : m_hWnd(nullptr)
+Engine::Engine() 
+	: m_hWnd(nullptr)
 {
-
 }
 
 Engine::~Engine()
 {
-
 }
 
 int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
@@ -34,7 +32,9 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 		return E_FAIL;
 	}
 
-	TempInit();
+	// Manager 초기화
+	AssetMgr::GetInst()->Init();
+	LevelMgr::GetInst()->Init();
 
 	return S_OK;
 }
@@ -48,6 +48,9 @@ void Engine::Progress()
 	// 시간 동기화 -> TimeMgr
 	TimeMgr::GetInst()->Tick();
 
+	// 레벨 동작
+	LevelMgr::GetInst()->Progress();
+
 
 	// ====================
 	// Rendering
@@ -56,7 +59,7 @@ void Engine::Progress()
 	Device::GetInst()->ClearTarget();
 
 	// 백버퍼에 물체 렌더링
-	TempRender();
+	LevelMgr::GetInst()->Render();
 
 	// 백버퍼를 프론트 버퍼랑 교체 -> 프론트 버퍼를 화면에 출력
 	Device::GetInst()->Present();
@@ -75,17 +78,4 @@ void Engine::ChangWindowResolution(UINT _Width, UINT _Height)
 	// 윈도우 해상도 설정
 	// 윈도우 좌상단 기준으로 위치를 설정하고, 가로세로 해상도를 설정할 수 있는 함수
 	SetWindowPos(m_hWnd, nullptr, 10, 10, rt.right - rt.left, rt.bottom - rt.top, 0);
-}
-
-void Engine::TesTick()
-{
-
-
-}
-
-void Engine::TestRender()
-{
-	
-
-
 }

@@ -21,6 +21,10 @@ void CTransform::Binding()
 	pBuffer->Binding();
 }
 
+void CTransform::FinalTick()
+{
+}
+
 void CTransform::ScaleUpdate(Vec3 _scale)
 {
 	SetScale(_scale);

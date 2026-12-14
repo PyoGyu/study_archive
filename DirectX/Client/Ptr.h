@@ -8,15 +8,8 @@ private:
 	T* m_Ptr;
 
 public:
-	T* Get()
-	{
-		return m_Ptr;
-	}
-
-	T** GetAdressOf()
-	{
-		return &m_Ptr;
-	}
+	T* Get() const { return m_Ptr; }
+	T** GetAdressOf() const { return &m_Ptr; }
 
 	T* operator->()
 	{
@@ -53,6 +46,12 @@ public:
 		}
 	}
 
+	bool operator==(T* _Ptr) { return m_Ptr == _Ptr; }
+	bool operator!=(T* _Ptr) { return m_Ptr != _Ptr; }
+	bool operator==(const Ptr<T>& _Other) { return m_Ptr == _Other.m_Ptr; }
+	bool operator!=(const Ptr<T>& _Other) { return m_Ptr != _Other.m_Ptr; }
+
+
 public:
 	Ptr() 
 		: m_Ptr(nullptr)
@@ -84,3 +83,15 @@ public:
 		}
 	}
 };
+
+template<typename T>
+bool operator == (void* _Ptr, const Ptr<T>& _SmtPtr)
+{
+	return _Ptr == _SmtPtr.Get();
+}
+
+template<typename T>
+bool operator != (void* _Ptr, const Ptr<T>& _SmtPtr)
+{
+	return _Ptr != _SmtPtr.Get();
+}

@@ -142,8 +142,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="AGraphicShader.h" />
+    <ClInclude Include="ALevel.h" />
     <ClInclude Include="AMesh.h" />
     <ClInclude Include="Asset.h" />
+    <ClInclude Include="AssetMgr.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="CMeshRender.h" />
     <ClInclude Include="Component.h" />
@@ -158,6 +160,8 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="global.h" />
     <ClInclude Include="KeyMgr.h" />
+    <ClInclude Include="Layer.h" />
+    <ClInclude Include="LevelMgr.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Ptr.h" />
@@ -169,8 +173,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AGraphicShader.cpp" />
+    <ClCompile Include="ALevel.cpp" />
     <ClCompile Include="AMesh.cpp" />
     <ClCompile Include="Asset.cpp" />
+    <ClCompile Include="AssetMgr.cpp" />
     <ClCompile Include="CMeshRender.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="ConstBuffer.cpp" />
@@ -178,6 +184,8 @@
     <ClCompile Include="CTransform.cpp" />
     <ClCompile Include="Device.cpp" />
     <ClCompile Include="Entity.cpp" />
+    <ClCompile Include="Layer.cpp" />
+    <ClCompile Include="LevelMgr.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="KeyMgr.cpp" />
@@ -185,7 +193,6 @@
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Temp.cpp" />
     <ClCompile Include="TimeMgr.cpp" />
   </ItemGroup>
   <ItemGroup>

@@ -8,7 +8,10 @@
 #include <string>
 using std::wstring;
 using std::string;
+using std::map;
 //using namespace std;
+
+#include <typeinfo>
 
 using std::vector;
 

@@ -4,9 +4,6 @@
 CRender::CRender(COMPONENT_TYPE _Type)
 	:Component(_Type)
 {
-
 }
 
-CRender::~CRender()
-{
-}
+

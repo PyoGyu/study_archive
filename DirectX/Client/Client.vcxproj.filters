@@ -16,12 +16,6 @@
     <Filter Include="4. Manager">
       <UniqueIdentifier>{222a9bf8-215c-4dbe-95e1-a203700af34c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="4. Manager\KeyMgr">
-      <UniqueIdentifier>{8b5ba3a3-6949-494c-bbd3-5143ecfec787}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="4. Manager\TimeMgr">
-      <UniqueIdentifier>{61f5d081-aed8-49dc-9190-b527e64e7d17}</UniqueIdentifier>
-    </Filter>
     <Filter Include="3. Device">
       <UniqueIdentifier>{6d67c223-d4ef-46d0-8387-682a3a6dcbda}</UniqueIdentifier>
     </Filter>
@@ -67,6 +61,24 @@
     <Filter Include="7. Object\Component\Render\5. ParticleRender">
       <UniqueIdentifier>{a199a08d-c1fc-4ab1-b1ce-a89ce5def908}</UniqueIdentifier>
     </Filter>
+    <Filter Include="4. Manager\3. AssetMgr">
+      <UniqueIdentifier>{3b5247f2-a366-4e32-8e32-431c489d594d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4. Manager\4.LevelMgr">
+      <UniqueIdentifier>{84877714-8e4f-4c7a-8d53-13ffabbc4a12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4. Manager\1.KeyMgr">
+      <UniqueIdentifier>{8b5ba3a3-6949-494c-bbd3-5143ecfec787}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4. Manager\2.TimeMgr">
+      <UniqueIdentifier>{61f5d081-aed8-49dc-9190-b527e64e7d17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6. Asset\3.Level">
+      <UniqueIdentifier>{e3bfad0e-1b31-4390-bb93-e02cbfd01f8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6. Asset\3.Level\Layer">
+      <UniqueIdentifier>{9b9e5761-457c-4106-8abe-5e928ece1fbb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -100,10 +112,10 @@
       <Filter>Default</Filter>
     </ClInclude>
     <ClInclude Include="KeyMgr.h">
-      <Filter>4. Manager\KeyMgr</Filter>
+      <Filter>4. Manager\1.KeyMgr</Filter>
     </ClInclude>
     <ClInclude Include="TimeMgr.h">
-      <Filter>4. Manager\TimeMgr</Filter>
+      <Filter>4. Manager\2.TimeMgr</Filter>
     </ClInclude>
     <ClInclude Include="Entity.h">
       <Filter>5. Enitiy</Filter>
@@ -142,6 +154,14 @@
     <ClInclude Include="CRender.h">
       <Filter>7. Object\Component\Render</Filter>
     </ClInclude>
+    <ClInclude Include="AssetMgr.h">
+      <Filter>4. Manager\3. AssetMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="LevelMgr.h">
+      <Filter>4. Manager\4.LevelMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="ALevel.h" />
+    <ClInclude Include="Layer.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -160,10 +180,10 @@
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="KeyMgr.cpp">
-      <Filter>4. Manager\KeyMgr</Filter>
+      <Filter>4. Manager\1.KeyMgr</Filter>
     </ClCompile>
     <ClCompile Include="TimeMgr.cpp">
-      <Filter>4. Manager\TimeMgr</Filter>
+      <Filter>4. Manager\2.TimeMgr</Filter>
     </ClCompile>
     <ClCompile Include="Entity.cpp">
       <Filter>5. Enitiy</Filter>
@@ -171,7 +191,6 @@
     <ClCompile Include="Device.cpp">
       <Filter>3. Device</Filter>
     </ClCompile>
-    <ClCompile Include="Temp.cpp" />
     <ClCompile Include="ConstBuffer.cpp">
       <Filter>3. Device\ConstBuffer</Filter>
     </ClCompile>
@@ -199,6 +218,14 @@
     <ClCompile Include="CRender.cpp">
       <Filter>7. Object\Component\Render</Filter>
     </ClCompile>
+    <ClCompile Include="AssetMgr.cpp">
+      <Filter>4. Manager\3. AssetMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="LevelMgr.cpp">
+      <Filter>4. Manager\4.LevelMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="ALevel.cpp" />
+    <ClCompile Include="Layer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

@@ -15,7 +15,9 @@ public:
     GET_SET(Vec3, Rot);
     GET_SET(Vec3, Scale);
 
+public:
     void Binding();
+    virtual void FinalTick() override;
     void ScaleUpdate(Vec3 _scale);
 
 public:

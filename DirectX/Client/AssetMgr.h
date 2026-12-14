@@ -1,0 +1,58 @@
+#pragma once
+#include "Asset.h"
+#include "AMesh.h"
+#include "AGraphicShader.h"
+
+class AssetMgr
+{
+	SINGLE(AssetMgr);
+
+public:
+	// 에셋을 종류별로 나누어서 map에 저장
+	map<wstring, Ptr<Asset>> m_Asset[(UINT)ASSET_TYPE::END];
+	
+public:
+	// 초기 기본 
+	void Init();
+	void CreateEnginMesh();
+	void CreateEnginGraphicShader();
+
+	// 에셋을 등록
+	void AddAsset(const wstring& _Key, Ptr<Asset> _Asset);
+
+	// 에셋 찾기
+	Ptr<Asset> FindAsset(ASSET_TYPE _Type, const wstring& _Key);
+
+	// 함수템플릿, 특정 에셋을 찾는 함수 템플릿 제작
+	template<typename T>
+	Ptr<T> Find(const wstring& _Key);
+};
+
+template<typename T>
+Ptr<T> AssetMgr::Find(const wstring& _Key)
+{
+	// RTTI
+	const type_info& info = typeid(T);
+
+	ASSET_TYPE type = ASSET_TYPE::END;
+
+	if (info.hash_code() == typeid(AMesh).hash_code())
+		type = ASSET_TYPE::MESH;
+	else if(info.hash_code() == typeid(AGraphicShader).hash_code())
+		type = ASSET_TYPE::GRAPHICSHADER;
+
+	// T 타입이 알수없는 타입으로 요청된 경우
+	assert(type != ASSET_TYPE::END);
+
+	map<wstring, Ptr<Asset>>::iterator iter = m_Asset[(UINT)type].find(_Key);
+
+	if (iter == m_Asset[(UINT)type].end())
+	{
+		return nullptr;
+	}
+
+	return (T*)iter->second.Get();
+}
+
+
+#define FIND(AssetType, Key) AssetMgr::GetInst()->Find<AssetType>(Key)

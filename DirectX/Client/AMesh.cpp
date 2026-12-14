@@ -4,6 +4,7 @@
 #include "Device.h"
 
 AMesh::AMesh()
+	: Asset(ASSET_TYPE::MESH)
 {
 }
 

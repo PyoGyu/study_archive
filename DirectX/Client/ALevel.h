@@ -1,0 +1,23 @@
+#pragma once
+#include "Asset.h"
+#include "Layer.h"
+
+class ALevel :
+    public Asset
+{
+private:    
+    Ptr<Layer> m_Layer[MAX_LAYER];
+
+public:
+    void Tick();
+    void FinalTick();
+    void Render();
+
+public:
+    void AddObject(UINT _LayerIdx, Ptr<Object> _Object);
+
+public:
+    ALevel();
+    virtual ~ALevel();
+};
+

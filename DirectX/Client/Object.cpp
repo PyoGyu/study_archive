@@ -9,6 +9,22 @@ Object::~Object()
 {
 }
 
+void Object::Tick()
+{
+	for (size_t i = 0; i < m_vecCom.size(); ++i)
+	{
+		m_vecCom[i]->Tick();
+	}
+}
+
+void Object::FinalTick()
+{
+	for (size_t i = 0; i < m_vecCom.size(); ++i)
+	{
+		m_vecCom[i]->FinalTick();
+	}
+}
+
 void Object::Render()
 {
 	// rederinf 기능이 없으면 바로 종료
@@ -17,7 +33,6 @@ void Object::Render()
 
 	// rederinf 컴포넌트에게 렌더링 요청
 	m_Render->Render();
-
 }
 
 void Object::AddComponent(Ptr<Component> _Com)
