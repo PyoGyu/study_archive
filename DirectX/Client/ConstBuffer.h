@@ -11,7 +11,7 @@ private:
 
 public:
     int Create(UINT _ByteSize);
-    void SetData(void* _Src, UINT _Size);
+    void SetData(void* _Src, UINT _Size = 0);
     void Binding();
 
 public:

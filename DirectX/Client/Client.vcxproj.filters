@@ -79,6 +79,15 @@
     <Filter Include="6. Asset\3.Level\Layer">
       <UniqueIdentifier>{9b9e5761-457c-4106-8abe-5e928ece1fbb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="7. Object\Component\Script">
+      <UniqueIdentifier>{b162dfde-0a98-4981-bd40-265bd27a7db6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{12c774c7-c9a1-4827-9c23-81b39971fbb5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="7. Object\Component\2. Camera">
+      <UniqueIdentifier>{ff9ce3cd-45e8-44be-b86c-acfe87bf3608}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -160,8 +169,22 @@
     <ClInclude Include="LevelMgr.h">
       <Filter>4. Manager\4.LevelMgr</Filter>
     </ClInclude>
-    <ClInclude Include="ALevel.h" />
-    <ClInclude Include="Layer.h" />
+    <ClInclude Include="CScript.h">
+      <Filter>7. Object\Component\Script</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerScript.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="CCmera.h">
+      <Filter>7. Object\Component\2. Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Layer.h">
+      <Filter>6. Asset\3.Level\Layer</Filter>
+    </ClInclude>
+    <ClInclude Include="ALevel.h">
+      <Filter>6. Asset\3.Level</Filter>
+    </ClInclude>
+    <ClInclude Include="CRocketScript.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -224,8 +247,22 @@
     <ClCompile Include="LevelMgr.cpp">
       <Filter>4. Manager\4.LevelMgr</Filter>
     </ClCompile>
-    <ClCompile Include="ALevel.cpp" />
-    <ClCompile Include="Layer.cpp" />
+    <ClCompile Include="CScript.cpp">
+      <Filter>7. Object\Component\Script</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerScript.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="CCmera.cpp">
+      <Filter>7. Object\Component\2. Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Layer.cpp">
+      <Filter>6. Asset\3.Level\Layer</Filter>
+    </ClCompile>
+    <ClCompile Include="ALevel.cpp">
+      <Filter>6. Asset\3.Level</Filter>
+    </ClCompile>
+    <ClCompile Include="CRocketScript.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

@@ -69,6 +69,7 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 	m_Viewport.MaxDepth = 1.f;
 	CONTEXT->RSSetViewports(1, &m_Viewport);
 
+	// 상수버퍼 생성
 	if (FAILED(CreateConstBuffer()))
 	{
 		return E_FAIL;
@@ -190,14 +191,14 @@ int Device::CreateConstBuffer()
 	m_CB[(UINT)CB_TYPE::TRANSFORM] = new ConstBuffer(CB_TYPE::TRANSFORM);
 	m_CB[(UINT)CB_TYPE::MATERIAL] = new ConstBuffer(CB_TYPE::MATERIAL);
 
-	m_CB[(UINT)CB_TYPE::TRANSFORM]->Create(16);
+	m_CB[(UINT)CB_TYPE::TRANSFORM]->Create(sizeof(tTransform));
 
-	return S_OK;
+	return 0;
 }
 
 void Device::ClearTarget()
 {
-	Vec4 vColor = Vec4(1.f, 0.752941f, 0.796078f, 0.f);
+	Vec4 vColor = Vec4(0.f, 0.f, 0.f, 0.f);
 	m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
 	m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
 }

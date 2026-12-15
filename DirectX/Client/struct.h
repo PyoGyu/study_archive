@@ -5,3 +5,9 @@ typedef struct Vertex
 	Vec3	vPos;
 	Vec4	vColor;
 }Vtx;
+
+// 상수버퍼에 위치정보를 전달하는 단위
+struct tTransform
+{	
+	Matrix matWorld;
+};

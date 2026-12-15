@@ -112,5 +112,7 @@ enum class COMPONENT_TYPE
 	TILE_RENDER,
 	PARTICLE_RENDER,
 
+	SCRIPT, // 개발자가 직접 만들어야할 기능
+
 	END,
 };

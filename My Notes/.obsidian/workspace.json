@@ -50,7 +50,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -219,10 +219,10 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "a4043cd510c29c68",
+  "active": "7759a93d1403f8b8",
   "lastOpenFiles": [
-    "memo.md",
     "1214.md",
+    "memo.md",
     "수업.md",
     "오답노트/vector.md",
     "Todo.md",

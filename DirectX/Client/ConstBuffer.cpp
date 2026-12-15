@@ -36,6 +36,11 @@ int ConstBuffer::Create(UINT _ByteSize)
 
 void ConstBuffer::SetData(void* _Src, UINT _Size)
 {
+	if (_Size == 0)
+	{
+		_Size = m_Desc.ByteWidth;
+	}
+
 	// 정점 정보를 다시 버텍스 버퍼로 보낸다. 
 	D3D11_MAPPED_SUBRESOURCE mapSub = {};
 	CONTEXT->Map(m_CB.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mapSub);

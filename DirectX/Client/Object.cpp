@@ -11,9 +11,10 @@ Object::~Object()
 
 void Object::Tick()
 {
-	for (size_t i = 0; i < m_vecCom.size(); ++i)
+	// script tick
+	for (size_t i = 0; i < m_vecScripts.size(); ++i)
 	{
-		m_vecCom[i]->Tick();
+		m_vecScripts[i]->Tick();
 	}
 }
 
@@ -53,6 +54,13 @@ void Object::AddComponent(Ptr<Component> _Com)
 
 		// 다이나믹 캐스팅 (C++ RTTI)
 		//dynamic_cast<CRender*>(_Com.Get());
+	}
+
+	else if (_Com->GetType() == COMPONENT_TYPE::SCRIPT)
+	{
+		_Com->m_Owner = this;
+		m_vecScripts.push_back((CScript*)_Com.Get());
+		return;
 	}
 
 	_Com->m_Owner = this;

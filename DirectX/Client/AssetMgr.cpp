@@ -28,6 +28,8 @@ void AssetMgr::CreateEnginMesh()
 	Vtx v;
 	Ptr<AMesh> pMesh;
 
+	// TriMesh
+	{
 	v.vPos = Vec3(0.f, 0.5f, 0.f);
 	vecVtx.push_back(v);
 
@@ -47,7 +49,10 @@ void AssetMgr::CreateEnginMesh()
 
 	// 에셋매니저에 등록
 	AddAsset(L"TripMesh", pMesh.Get());
+	}
 
+	// RectMesh
+	{
 	vecVtx.clear();
 	vecIdx.clear();
 
@@ -72,6 +77,90 @@ void AssetMgr::CreateEnginMesh()
 
 	// 에셋매니저에 등록
 	AddAsset(L"RectMesh", pMesh.Get());
+	}
+
+	// circleMesh
+	vecVtx.clear();
+	vecIdx.clear();
+
+	// 중심점
+	v.vPos = Vec3(0.f, 0.f, 0.f);
+	vecVtx.push_back(v);
+
+	float Radius = 0.5f;
+	float PolyCount = 5.f;
+	float Theta = XM_2PI / PolyCount;
+	float Angle = 0.f;	
+
+	// 다각형 개수에 따른 테두리 정점을 지정
+	for (UINT i = 0; i < (UINT)PolyCount; ++i)
+	{
+		v.vPos.x = Radius * cosf(Angle);
+		v.vPos.y = Radius * sinf(Angle);
+		v.vPos.z = 0.f;
+
+		vecVtx.push_back(v);
+
+		Angle += Theta;
+	}
+
+	// 인덱스 지정
+	for (UINT i = 0; i < (UINT)PolyCount - 1; ++i)
+	{
+		vecIdx.push_back(0);
+		vecIdx.push_back(i + 2);
+		vecIdx.push_back(i + 1);		
+	}
+
+	vecIdx.push_back(0);	
+	vecIdx.push_back(1);
+	vecIdx.push_back((UINT)PolyCount);		
+
+	pMesh = new AMesh;
+	pMesh->Create(vecVtx.data(), vecVtx.size(), vecIdx.data(), vecIdx.size());
+
+	// 에셋매니저에 등록
+	AddAsset(L"CircleMesh", pMesh.Get());
+
+	// rocket
+	{
+		vecVtx.clear();
+		vecIdx.clear();
+
+		v.vPos = Vec3(-0.3f, 1.f, 0.f);
+		vecVtx.push_back(v);
+
+		v.vPos = Vec3(0.f, 1.3f, 0.f);
+		vecVtx.push_back(v);
+
+		v.vPos = Vec3(0.3f, 1.f, 0.f);
+		vecVtx.push_back(v);
+
+		v.vPos = Vec3(0.3f, 0.f, 0.f);
+		vecVtx.push_back(v);
+
+		v.vPos = Vec3(-0.5f, -0.3f, 0.f);
+		vecVtx.push_back(v);
+
+		v.vPos = Vec3(0.5f, -0.3f, 0.f);
+		vecVtx.push_back(v);
+
+		v.vPos = Vec3(-0.3f, 0.f, 0.f);
+		vecVtx.push_back(v);
+
+		vecIdx.push_back(0); vecIdx.push_back(1); vecIdx.push_back(2);
+		vecIdx.push_back(0); vecIdx.push_back(2); vecIdx.push_back(3);
+		vecIdx.push_back(6); vecIdx.push_back(0); vecIdx.push_back(3);
+		vecIdx.push_back(4); vecIdx.push_back(6); vecIdx.push_back(3);
+		vecIdx.push_back(4); vecIdx.push_back(3); vecIdx.push_back(5);		
+
+		// 사각형 메쉬 생성
+		pMesh = new AMesh;
+		pMesh->Create(vecVtx.data(), vecVtx.size(), vecIdx.data(), vecIdx.size());
+
+		// 에셋매니저에 등록
+		AddAsset(L"RocketMesh", pMesh.Get());
+	}
 }
 
 void AssetMgr::CreateEnginGraphicShader()
@@ -94,8 +183,10 @@ void AssetMgr::CreateEnginGraphicShader()
 	pShader = new AGraphicShader;
 	pShader->CreateVertexShader(szPath, "VS_Test");
 	pShader->CreatePixelShader(szPath, "PS_Test2");
-	//g_Shader2->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
 	AddAsset(L"Test2Shader", pShader.Get());	
+
+	
 }
 
 void AssetMgr::AddAsset(const wstring& _Key, Ptr<Asset> _Asset)

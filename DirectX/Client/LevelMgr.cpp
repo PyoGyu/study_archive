@@ -3,6 +3,9 @@
 
 #include "CTransform.h"
 #include "CMeshRender.h"
+#include "CPlayerScript.h"
+#include "CRocketScript.h"
+
 #include "AssetMgr.h"
 
 LevelMgr::LevelMgr()
@@ -18,34 +21,37 @@ void LevelMgr::Init()
 	// 레벨 하나를 생성
 	m_CurLevel = new ALevel;
 
-
 	// 물체생성
-	Ptr<Object> p_Object = new Object;
+	Ptr<Object> p_Object = nullptr;
 
 	// 1번 오브젝트
+	p_Object = new Object;
+	p_Object->SetName(L"Player");
 	p_Object->AddComponent(new CTransform);
 	p_Object->AddComponent(new CMeshRender);
+	p_Object->AddComponent(new CPlayerScript);
 
-	p_Object->Transform()->SetScale(Vec3(0.3f, 0.3f, 0.3f));
+	p_Object->Transform()->SetScale(Vec3(0.3f, 0.3f, 1.f));
 
 	//g_Object->GetRender()->SetMesh((AMesh*)AssetMgr::GetInst()->FindAsset(ASSET_TYPE::MESH, L"RectMesh").Get());
-	p_Object->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
+	p_Object->GetRender()->SetMesh(FIND(AMesh, L"CircleMesh"));
 	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));
 
 	m_CurLevel->AddObject(0, p_Object);
 
 	// 2번 오브젝트
 	p_Object = new Object;
+	p_Object->SetName(L"Monster");
 	p_Object->AddComponent(new CTransform);
 	p_Object->AddComponent(new CMeshRender);
 
-	p_Object->Transform()->SetPos(Vec3(1.1f, 0.f, 0.f));
-	p_Object->Transform()->SetScale(Vec3(0.5f, 0.5f, 1.f));
+	p_Object->Transform()->SetPos(Vec3(0.5f, 0.5f, 0.f));
+	p_Object->Transform()->SetScale(Vec3(0.3f, 0.3f, 1.f));
 
 	p_Object->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
-	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test2Shader"));
+	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));
 
-	m_CurLevel->AddObject(0, p_Object);
+	m_CurLevel->AddObject(0, p_Object);	
 }
 
 void LevelMgr::Progress()
@@ -63,4 +69,24 @@ void LevelMgr::Progress()
 void LevelMgr::Render()
 {
 	m_CurLevel->Render();
+}
+
+void LevelMgr::AddObject(Vec3 _Pos, Vec3 _Scale, wstring _name, wstring _MeshName)
+{
+	Ptr<Object> p_Object = nullptr;
+
+	// 3번 오브젝트 과제 로켓 
+	p_Object = new Object;
+	p_Object->SetName(_name);
+	p_Object->AddComponent(new CTransform);
+	p_Object->AddComponent(new CMeshRender);
+	p_Object->AddComponent(new CRocketScript);
+
+	// 이걸 플레이어 모리 위로 옮겨야 됨
+	p_Object->Transform()->SetPos(_Pos);
+	p_Object->Transform()->SetScale(_Scale);
+	p_Object->GetRender()->SetMesh(FIND(AMesh, _MeshName));
+	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));
+
+	m_CurLevel->AddObject(0, p_Object);
 }

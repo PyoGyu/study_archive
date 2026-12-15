@@ -17,7 +17,7 @@ int AMesh::Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCo
 	m_VtxCount = _VtxCount;
 	m_IdxCount = _IdxCount;
 
-	m_VBDesc.ByteWidth = sizeof(Vtx) * 4; // 버퍼 크기	
+	m_VBDesc.ByteWidth = sizeof(Vtx) * _VtxCount; // 버퍼 크기	
 	m_VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 	m_VBDesc.Usage = D3D11_USAGE_DEFAULT;
 	m_VBDesc.CPUAccessFlags = 0;
@@ -32,7 +32,7 @@ int AMesh::Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCo
 	}
 
 	// 인덱스 정보가 저장되는 버퍼 생성
-	m_IBDesc.ByteWidth = sizeof(UINT) * 6; // 버퍼 크기	
+	m_IBDesc.ByteWidth = sizeof(UINT) * _IdxCount; // 버퍼 크기	
 	m_IBDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
 	m_IBDesc.Usage = D3D11_USAGE_DEFAULT;
 	m_IBDesc.CPUAccessFlags = 0;
