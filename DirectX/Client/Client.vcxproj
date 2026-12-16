@@ -146,10 +146,13 @@
     <ClInclude Include="AMesh.h" />
     <ClInclude Include="Asset.h" />
     <ClInclude Include="AssetMgr.h" />
-    <ClInclude Include="CCmera.h" />
+    <ClInclude Include="assets.h" />
+    <ClInclude Include="CCamera.h" />
+    <ClInclude Include="CCamMoveScript.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="CMeshRender.h" />
     <ClInclude Include="Component.h" />
+    <ClInclude Include="components.h" />
     <ClInclude Include="ConstBuffer.h" />
     <ClInclude Include="CPlayerScript.h" />
     <ClInclude Include="CRender.h" />
@@ -169,7 +172,9 @@
     <ClInclude Include="Object.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Ptr.h" />
+    <ClInclude Include="RenderMgr.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="scripts.h" />
     <ClInclude Include="SimpleMath.h" />
     <ClInclude Include="struct.h" />
     <ClInclude Include="targetver.h" />
@@ -181,7 +186,8 @@
     <ClCompile Include="AMesh.cpp" />
     <ClCompile Include="Asset.cpp" />
     <ClCompile Include="AssetMgr.cpp" />
-    <ClCompile Include="CCmera.cpp" />
+    <ClCompile Include="CCamera.cpp" />
+    <ClCompile Include="CCamMoveScript.cpp" />
     <ClCompile Include="CMeshRender.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="ConstBuffer.cpp" />
@@ -192,6 +198,7 @@
     <ClCompile Include="CTransform.cpp" />
     <ClCompile Include="Device.cpp" />
     <ClCompile Include="Entity.cpp" />
+    <ClCompile Include="extern.cpp" />
     <ClCompile Include="Layer.cpp" />
     <ClCompile Include="LevelMgr.cpp" />
     <ClCompile Include="main.cpp" />
@@ -201,6 +208,7 @@
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="RenderMgr.cpp" />
     <ClCompile Include="TimeMgr.cpp" />
   </ItemGroup>
   <ItemGroup>

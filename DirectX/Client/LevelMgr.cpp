@@ -1,10 +1,8 @@
 #include "pch.h"
 #include "LevelMgr.h"
 
-#include "CTransform.h"
-#include "CMeshRender.h"
-#include "CPlayerScript.h"
-#include "CRocketScript.h"
+#include "components.h"
+#include "scripts.h"
 
 #include "AssetMgr.h"
 
@@ -24,6 +22,21 @@ void LevelMgr::Init()
 	// 물체생성
 	Ptr<Object> p_Object = nullptr;
 
+	// 메인 카메라
+	p_Object = new Object;
+	p_Object->SetName(L"MainCamera");
+	p_Object->AddComponent(new CTransform);
+	p_Object->AddComponent(new CCamera);
+	p_Object->AddComponent(new CCamMoveScript);
+
+	p_Object->Transform()->SetPos(Vec3(0.f, 0.f, 0.f));
+
+	// 카메라를 메인카메라로 지정
+	p_Object->GetComponent<CCamera>()->SetPriority(0);
+
+	m_CurLevel->AddObject(0, p_Object);
+
+
 	// 1번 오브젝트
 	p_Object = new Object;
 	p_Object->SetName(L"Player");
@@ -31,7 +44,8 @@ void LevelMgr::Init()
 	p_Object->AddComponent(new CMeshRender);
 	p_Object->AddComponent(new CPlayerScript);
 
-	p_Object->Transform()->SetScale(Vec3(0.3f, 0.3f, 1.f));
+	p_Object->Transform()->SetPos(Vec3(0.f, 0.f, 100.f));
+	p_Object->Transform()->SetScale(Vec3(100.f, 100.f, 1.f));
 
 	//g_Object->GetRender()->SetMesh((AMesh*)AssetMgr::GetInst()->FindAsset(ASSET_TYPE::MESH, L"RectMesh").Get());
 	p_Object->GetRender()->SetMesh(FIND(AMesh, L"CircleMesh"));
@@ -45,13 +59,17 @@ void LevelMgr::Init()
 	p_Object->AddComponent(new CTransform);
 	p_Object->AddComponent(new CMeshRender);
 
-	p_Object->Transform()->SetPos(Vec3(0.5f, 0.5f, 0.f));
-	p_Object->Transform()->SetScale(Vec3(0.3f, 0.3f, 1.f));
+	p_Object->Transform()->SetPos(Vec3(400.f, 200.f, 100.f));
+	p_Object->Transform()->SetScale(Vec3(150.f, 150.f, 100.f));
 
 	p_Object->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
 	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));
 
 	m_CurLevel->AddObject(0, p_Object);	
+
+
+	// 레벨 플레이 시작
+	m_CurLevel->Begin();
 }
 
 void LevelMgr::Progress()

@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "CPlayerScript.h"
-
 #include "Object.h"
 
 #include "LevelMgr.h"

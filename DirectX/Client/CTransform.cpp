@@ -32,18 +32,16 @@ void CTransform::FinalTick()
 
 	// 모든 상태정보를 하나로 합쳐둔 월드행렬을 만든다. 
 	// 크기 x 자전 x 이동 이 순서로 행렬을 곱해놔야 월드 행렬이 정상 작동함 
-	m_matWorild = matScale* RotMat* matTrans;
+	m_matWorld = matScale* RotMat* matTrans;
 }
 
 void CTransform::Binding()
 {
 	static Ptr<ConstBuffer> pBuffer = Device::GetInst()->GetConstBuffer(CB_TYPE::TRANSFORM);	
 
-	tTransform trans = {};
+	g_Trans.matWorld = m_matWorld;
 
-	trans.matWorld = m_matWorild;
-
-	pBuffer->SetData(&trans);
+	pBuffer->SetData(&g_Trans);
 	pBuffer->Binding();
 }
 

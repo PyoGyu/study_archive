@@ -9,6 +9,7 @@ private:
 	class Object*			m_Owner;
 
 public:
+	virtual void Begin() {}
 	virtual void Tick() {};
 	virtual void FinalTick() = 0;
 

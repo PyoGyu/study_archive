@@ -1,7 +1,5 @@
 #pragma once
-#include "Asset.h"
-#include "AMesh.h"
-#include "AGraphicShader.h"
+#include "assets.h"
 
 class AssetMgr
 {

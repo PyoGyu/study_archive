@@ -14,6 +14,14 @@ ALevel::~ALevel()
 {
 }
 
+void ALevel::Begin()
+{
+	for (int i = 0; i < MAX_LAYER; ++i)
+	{
+		m_Layer[i]->Begin();
+	}
+}
+
 void ALevel::Tick()
 {
 	for (int i = 0; i < MAX_LAYER; ++i)

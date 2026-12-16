@@ -10,6 +10,14 @@ Layer::~Layer()
 }
 
 
+void Layer::Begin()
+{
+	for (size_t i = 0; i < m_Objects.size(); ++i)
+	{
+		m_Objects[i]->Begin();
+	}
+}
+
 void Layer::Tick()
 {
 	for (size_t i = 0; i < m_Objects.size(); ++i)

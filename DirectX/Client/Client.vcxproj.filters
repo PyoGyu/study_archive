@@ -88,6 +88,9 @@
     <Filter Include="7. Object\Component\2. Camera">
       <UniqueIdentifier>{ff9ce3cd-45e8-44be-b86c-acfe87bf3608}</UniqueIdentifier>
     </Filter>
+    <Filter Include="4. Manager\5.RenderMgr">
+      <UniqueIdentifier>{4cc856d3-b2a0-4ead-a31a-9305c1006574}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -175,7 +178,7 @@
     <ClInclude Include="CPlayerScript.h">
       <Filter>Source</Filter>
     </ClInclude>
-    <ClInclude Include="CCmera.h">
+    <ClInclude Include="CCamera.h">
       <Filter>7. Object\Component\2. Camera</Filter>
     </ClInclude>
     <ClInclude Include="Layer.h">
@@ -185,6 +188,19 @@
       <Filter>6. Asset\3.Level</Filter>
     </ClInclude>
     <ClInclude Include="CRocketScript.h" />
+    <ClInclude Include="RenderMgr.h">
+      <Filter>4. Manager\5.RenderMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="components.h">
+      <Filter>1. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="assets.h">
+      <Filter>1. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="scripts.h">
+      <Filter>1. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="CCamMoveScript.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -253,7 +269,7 @@
     <ClCompile Include="CPlayerScript.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="CCmera.cpp">
+    <ClCompile Include="CCamera.cpp">
       <Filter>7. Object\Component\2. Camera</Filter>
     </ClCompile>
     <ClCompile Include="Layer.cpp">
@@ -263,6 +279,13 @@
       <Filter>6. Asset\3.Level</Filter>
     </ClCompile>
     <ClCompile Include="CRocketScript.cpp" />
+    <ClCompile Include="RenderMgr.cpp">
+      <Filter>4. Manager\5.RenderMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="extern.cpp">
+      <Filter>1. Header</Filter>
+    </ClCompile>
+    <ClCompile Include="CCamMoveScript.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

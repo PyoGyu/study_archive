@@ -15,7 +15,7 @@ void CRocketScript::Tick()
 {
 	Vec3 vPos = GetOwner()->Transform()->GetPos();
 
-	vPos.y += DT * 0.3f;
+	vPos.y += DT * 1.f;
 
 	GetOwner()->Transform()->SetPos(vPos);
 }

@@ -9,6 +9,19 @@ Object::~Object()
 {
 }
 
+void Object::Begin()
+{
+	for (size_t i = 0; i < m_vecScripts.size(); ++i)
+	{
+		m_vecScripts[i]->Begin();
+	}
+
+	for (size_t i = 0; i < m_vecCom.size(); ++i)
+	{
+		m_vecCom[i]->Begin();
+	}
+}
+
 void Object::Tick()
 {
 	// script tick

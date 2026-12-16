@@ -6,7 +6,9 @@
 #include "TimeMgr.h"
 #include "AssetMgr.h"
 #include "LevelMgr.h"
+#include "RenderMgr.h"
 #include "Entity.h"
+
 
 Engine::Engine() 
 	: m_hWnd(nullptr)
@@ -35,6 +37,7 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 	// Manager 초기화
 	AssetMgr::GetInst()->Init();
 	LevelMgr::GetInst()->Init();
+	RenderMgr::GetInst()->Init();
 
 	return S_OK;
 }
@@ -51,19 +54,8 @@ void Engine::Progress()
 	// 레벨 동작
 	LevelMgr::GetInst()->Progress();
 
-
-	// ====================
-	// Rendering
-	// ====================
-	// 백버퍼 클리어
-	Device::GetInst()->ClearTarget();
-
-	// 백버퍼에 물체 렌더링
-	LevelMgr::GetInst()->Render();
-
-	// 백버퍼를 프론트 버퍼랑 교체 -> 프론트 버퍼를 화면에 출력
-	Device::GetInst()->Present();
-	
+	// 렌더링
+	RenderMgr::GetInst()->Progress();
 }
 
 void Engine::ChangWindowResolution(UINT _Width, UINT _Height)

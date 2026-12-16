@@ -1,9 +1,7 @@
 #pragma once
 #include "Entity.h"
 
-#include "Component.h"
-#include "CRender.h"
-#include "CTransform.h"
+#include "components.h"
 #include "CScript.h"
 
 // 게임상에 존재하는 물체의 단위
@@ -18,6 +16,7 @@ class Object :
         Ptr<CRender>            m_Render;   // 렌더링 컴포넌트는 단 1개만 가질 수 있다.
 
     public:
+        void Begin();
         void Tick();
         void FinalTick();
 
@@ -26,9 +25,27 @@ class Object :
         Ptr<Component> GetComponent(COMPONENT_TYPE _Type);
         Ptr<CTransform> Transform() { return m_Trans; }
         Ptr<CRender> GetRender() { return m_Render; }
-        
+    
+        template<typename T>
+        Ptr<T> GetComponent();
+
 public:
     Object();
     virtual ~Object();
 };
 
+template<typename T>
+inline Ptr<T> Object::GetComponent()
+{
+    T* pCom = nullptr;
+
+    for (size_t i = 0; i < m_vecCom.size(); ++i)
+    {
+        if (pCom = dynamic_cast<T*>(m_vecCom[i].Get())) 
+        {
+            return pCom;
+        }
+    }
+
+    return nullptr;
+}

@@ -37,6 +37,8 @@ public:
 	int Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode);
 	void ClearTarget();
 	void Present() { m_SwapChain->Present(0, 0); }
+
+	GET(Vec2, Resolution)
 	
 
 	ComPtr<ID3D11Device> GetDevice() { return m_Device; }
