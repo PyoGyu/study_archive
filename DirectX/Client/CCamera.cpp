@@ -9,7 +9,17 @@ CCamera::CCamera()
 	: Component(COMPONENT_TYPE::CAMERA)
 	,m_Priority(-1)
 	,m_ProjType(PROJ_TYPE::ORTHOGRAPHIC)
+	,m_Width(0.f)
+	,m_Height(0.f)
+	,m_FOV(XM_PI /2.f)
+	,m_Far(10000.f)
+	,m_AspectRatio(0.f)
 {
+	Vec2 Resolution = Device::GetInst()->GetResolution();
+
+	m_Width = Resolution.x;
+	m_Height = Resolution.y;
+	m_AspectRatio = Resolution.x / Resolution.y;
 }
 
 CCamera::~CCamera()
@@ -25,14 +35,37 @@ void CCamera::Begin()
 
 void CCamera::FinalTick()
 {
-	// view 행렬 미리 계산
+	// view 행렬 계산
+	// 카메라의 좌표만큼 물체들에게 빼준다. -> 카메라가 원점일때의 좌표를 알 수 있다. 	
 	Vec3 vWorldPos = GetOwner()->Transform()->GetPos();
-	m_matView = XMMatrixTranslation(-vWorldPos.x, -vWorldPos.y, -vWorldPos.z);
+	Matrix matTrans = XMMatrixTranslation(-vWorldPos.x, -vWorldPos.y, -vWorldPos.z);
+
+	// 카메라가 바라보는 방향을 z축과 평행하게 만든다. 
+	// 카메라가 원점에 있고, 바라보는 방향을 z 축이라고 했을때의 물체의 좌표를 알 수 있다. 
+	Vec3 vR = GetOwner()->Transform()->GetDir(DIR::RIGHT);
+	Vec3 vU = GetOwner()->Transform()->GetDir(DIR::UP);
+	Vec3 vF = GetOwner()->Transform()->GetDir(DIR::FRONT);
+
+	Matrix matRot = XMMatrixIdentity();
+
+	matRot._11 = vR.x; matRot._12 = vU.x; matRot._13 = vF.x;
+	matRot._21 = vR.y; matRot._22 = vU.y; matRot._23 = vF.y;
+	matRot._31 - vR.z; matRot._32 = vU.z; matRot._33 = vF.z;
+
+	// 뷰행렬 == 카메라 원점 이동 -> 카메라 전방방향을 z축으로 돌리는 회전
+	m_matView = matTrans * matRot;
 
 	// 투영행렬 계산
-	Vec2 vResolution = Device::GetInst()->GetResolution();
-	m_matProj = XMMatrixOrthographicLH(vResolution.x, vResolution.y, 1.f, 10000.f);
+	if (PROJ_TYPE::ORTHOGRAPHIC == m_ProjType)
+	{
+		m_matProj = XMMatrixOrthographicLH(m_Width, m_Height, 1.f, m_Far);
+	}
+	// Perspective
+	else
+	{
+		m_matProj = XMMatrixPerspectiveFovLH(m_FOV, m_AspectRatio, 1.f, m_Far);
 
+	}	
 }
 
 void CCamera::Render()

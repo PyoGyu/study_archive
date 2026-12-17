@@ -33,6 +33,8 @@ void LevelMgr::Init()
 
 	// 카메라를 메인카메라로 지정
 	p_Object->GetComponent<CCamera>()->SetPriority(0);
+	p_Object->GetComponent<CCamera>()->SetProjType(PROJ_TYPE::PERSPECTIVE);
+	p_Object->GetComponent<CCamera>()->SetFar(10000.f);
 
 	m_CurLevel->AddObject(0, p_Object);
 
@@ -44,7 +46,7 @@ void LevelMgr::Init()
 	p_Object->AddComponent(new CMeshRender);
 	p_Object->AddComponent(new CPlayerScript);
 
-	p_Object->Transform()->SetPos(Vec3(0.f, 0.f, 100.f));
+	p_Object->Transform()->SetPos(Vec3(0.f, 0.f, 500.f));
 	p_Object->Transform()->SetScale(Vec3(100.f, 100.f, 1.f));
 
 	//g_Object->GetRender()->SetMesh((AMesh*)AssetMgr::GetInst()->FindAsset(ASSET_TYPE::MESH, L"RectMesh").Get());
@@ -59,8 +61,8 @@ void LevelMgr::Init()
 	p_Object->AddComponent(new CTransform);
 	p_Object->AddComponent(new CMeshRender);
 
-	p_Object->Transform()->SetPos(Vec3(400.f, 200.f, 100.f));
-	p_Object->Transform()->SetScale(Vec3(150.f, 150.f, 100.f));
+	p_Object->Transform()->SetPos(Vec3(500.f, 200.f, 500.f));
+	p_Object->Transform()->SetScale(Vec3(150.f, 150.f, 1.f));
 
 	p_Object->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
 	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));

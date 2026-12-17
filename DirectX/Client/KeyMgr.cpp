@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "KeyMgr.h"
+#include "Engine.h"
 
 int KeyIndex[(int)KEY::KEY_END] = {
 	'Q',
@@ -38,6 +39,9 @@ int KeyIndex[(int)KEY::KEY_END] = {
 	'8',
 	'9',
 	'0',
+
+	VK_LBUTTON,
+	VK_RBUTTON,
 
 	VK_SPACE,
 	VK_RETURN,
@@ -112,5 +116,15 @@ void KeyMgr::Tick()
 		}
 	}	
 
-	// m_vecKeyInfo[SPACE];
+	m_PrevMousePos = m_MousePos;
+
+	// 마우스 좌표정보
+	POINT Point = {};
+	GetCursorPos(&Point); //윈도우 기준
+
+	ScreenToClient(Engine::GetInst()->GetMainWnd(), &Point);
+	m_MousePos = Vec2((float)Point.x, (float)Point.y);
+
+	// 마우스 이동 방향
+	m_MouseDir = m_MousePos - m_PrevMousePos;
 }

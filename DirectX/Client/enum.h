@@ -52,6 +52,9 @@ enum class KEY
 	_9,
 	_0,
 
+	LBTN,
+	RBTN,
+
 	SPACE,
 	ENTER,
 	ESC,
@@ -115,4 +118,11 @@ enum class COMPONENT_TYPE
 	SCRIPT, // 개발자가 직접 만들어야할 기능
 
 	END,
+};
+
+enum class DIR
+{
+	RIGHT,
+	UP,
+	FRONT,
 };

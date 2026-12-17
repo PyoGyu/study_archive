@@ -19,26 +19,27 @@ void CPlayerScript::Tick()
 	Vec3 vRot = GetOwner()->Transform()->GetRot();
 
 	// 키 입력이 들어오면, 자신을 소유한 object를 움직인다. 
-	if (KEY_DOWN(KEY::W))
+	if (KEY_DOWN(KEY::UP))
 	{
-		vPos.y += DT * 2.f;
+		vPos.y += DT * 100.f;
 	}
-	if (KEY_DOWN(KEY::S))
+	if (KEY_DOWN(KEY::DOWN))
 	{
-		vPos.y -= DT * 2.f;
+		vPos.y -= DT * 100.f;
 	}
-	if (KEY_DOWN(KEY::A))
+	if (KEY_DOWN(KEY::LEFT))
 	{
-		vPos.x -= DT * 2.f;
+		vPos.x -= DT * 100.f;
 	}
-	if (KEY_DOWN(KEY::D))
+	if (KEY_DOWN(KEY::RIGHT))
 	{
-		vPos.x += DT * 2.f;
+		vPos.x += DT * 100.f;
 	}
 
 	if (KEY_DOWN(KEY::Z))
 	{
 		vRot.z += DT * XM_PI;
+		vPos.z += DT * 500.f;
 	}
 
 	GetOwner()->Transform()->SetPos(vPos);
@@ -46,9 +47,9 @@ void CPlayerScript::Tick()
 
 	if (KEY_PRESSED(KEY::SPACE))
 	{
-		vPos.y += DT * 4.f;
+		vPos.y += DT * 500.f;
 		Vec3 oPos = vPos;
-		Vec3 oScale = (Vec3(0.2f, 0.2f, 1.f));
+		Vec3 oScale = (Vec3(50.f, 50.f, 1.f));
 		LevelMgr::GetInst()->AddObject(oPos, oScale, L"Rocket", L"RocketMesh");
 	}
 }

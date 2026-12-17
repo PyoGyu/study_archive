@@ -24,9 +24,9 @@ VS_OUT VS_Test(VS_IN _in)
     float3 vWorldPos = mul(float4(_in.vPos, 1.f), matWorld).xyz;
     float3 vViewPos = mul(float4(vWorldPos, 1.f), matView).xyz;
     
-    float3 vProjos = mul(float4(vViewPos, 1.f), matProj).xyz;
+    float4 vProjos = mul(float4(vViewPos, 1.f), matProj);
     
-    output.vPosition = float4(vProjos, 1.f);
+    output.vPosition = vProjos;
     
     return output;
 }
