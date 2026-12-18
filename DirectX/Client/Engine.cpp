@@ -7,6 +7,7 @@
 #include "AssetMgr.h"
 #include "LevelMgr.h"
 #include "RenderMgr.h"
+#include "PathMgr.h"
 #include "Entity.h"
 
 
@@ -35,6 +36,7 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 	}
 
 	// Manager 초기화
+	PathMgr::GetInst()->Init();
 	AssetMgr::GetInst()->Init();
 	LevelMgr::GetInst()->Init();
 	RenderMgr::GetInst()->Init();

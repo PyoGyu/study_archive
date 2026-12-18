@@ -47,10 +47,7 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 	if (FAILED(CreateBuffer()))
 	{
 		return E_FAIL;
-	}
-
-
-	
+	} 	
 
 	// 렌더타겟, 깊이 타겟 출력 설정
 	// 렌더링 파이프라인 과정에서 마지막에 그림을 출력시킬 목적지 설정
@@ -69,12 +66,17 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 	m_Viewport.MaxDepth = 1.f;
 	CONTEXT->RSSetViewports(1, &m_Viewport);
 
+	// 자주 사용할 레스터라이저 스테이트 4종류 생성
+	if (FAILED(CreateRasterizerState()))
+	{
+		return E_FAIL;
+	}
+
 	// 상수버퍼 생성
 	if (FAILED(CreateConstBuffer()))
 	{
 		return E_FAIL;
 	}
-
 
 	return S_OK;
 }
@@ -186,6 +188,35 @@ int Device::CreateBuffer()
 	return S_OK;
 }
 
+int Device::CreateRasterizerState()
+{
+	D3D11_RASTERIZER_DESC Desc = {};
+
+	// CULL_BACk : 기본
+	m_RS[(UINT)RS_TYPE::CULL_BACK] = nullptr;
+
+	// CULL_FRONT
+	Desc.CullMode = D3D11_CULL_FRONT;
+	Desc.FillMode = D3D11_FILL_SOLID;
+
+	DEVICE->CreateRasterizerState(&Desc, m_RS[(UINT)RS_TYPE::CULL_FRONT].GetAddressOf());
+	
+	// Wire Frame
+	Desc.CullMode = D3D11_CULL_NONE;
+	Desc.FillMode = D3D11_FILL_WIREFRAME;
+
+	DEVICE->CreateRasterizerState(&Desc, m_RS[(UINT)RS_TYPE::WIRE_FRAME].GetAddressOf());
+
+	// CULL None
+	Desc.CullMode = D3D11_CULL_NONE;
+	Desc.FillMode = D3D11_FILL_SOLID;
+
+	DEVICE->CreateRasterizerState(&Desc, m_RS[(UINT)RS_TYPE::CULL_NONE].GetAddressOf());
+
+	return S_OK;
+}
+
+
 int Device::CreateConstBuffer()
 {
 	m_CB[(UINT)CB_TYPE::TRANSFORM] = new ConstBuffer(CB_TYPE::TRANSFORM);
@@ -198,7 +229,7 @@ int Device::CreateConstBuffer()
 
 void Device::ClearTarget()
 {
-	Vec4 vColor = Vec4(0.f, 0.f, 0.f, 0.f);
+	Vec4 vColor = Vec4(0.3f, 0.3f, 0.3f, 0.f);
 	m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
 	m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
 }

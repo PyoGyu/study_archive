@@ -18,8 +18,19 @@ using namespace DirectX::SimpleMath;
 #include <wrl/client.h>
 using Microsoft::WRL::ComPtr;
 
+// DirectxTex
+#include "DirectxTex\\DirectXTex.h"
+
+#ifdef _DEBUG
+#pragma comment(lib, "DirectxTex/DirectXTex_debug")
+#else
+#pragma comment(lib, "DirectxTex/DirectXTex")
+#endif
+
 #include "define.h"
 #include "enum.h"
 #include "struct.h"
 #include "Ptr.h"
+
+#include "PathMgr.h"
 

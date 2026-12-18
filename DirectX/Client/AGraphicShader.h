@@ -14,9 +14,11 @@ private:
 
 	ComPtr<ID3D11InputLayout>	m_Layout;
 	D3D11_PRIMITIVE_TOPOLOGY	m_Topology; // 도형 구조정보
+	RS_TYPE						m_RSType;	// 레스터라이저 옵션
 
 public:
 	GET_SET(D3D11_PRIMITIVE_TOPOLOGY, Topology);
+	GET_SET(RS_TYPE, RSType);
 
 public:
 	int CreateVertexShader(const wstring& _Path, const string& _FuncName);

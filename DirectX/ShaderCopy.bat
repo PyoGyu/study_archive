@@ -1,0 +1,1 @@
+xcopy /s /y ".\Client\*.fx" ".\OutputFile\Content\Shader\"

@@ -18,6 +18,7 @@ void AssetMgr::Init()
 {
 	CreateEnginMesh();
 	CreateEnginGraphicShader();
+	CreateEnginTexture();
 }
 
 void AssetMgr::CreateEnginMesh()
@@ -163,32 +164,6 @@ void AssetMgr::CreateEnginMesh()
 	}
 }
 
-void AssetMgr::CreateEnginGraphicShader()
-{
-	// VertexShader 만들기
-	// HLSL 로 작성된 VertexShader 함수가 있는 파일의 경로를 찾아낸다. 
-	wchar_t szPath[255] = {};
-	GetCurrentDirectory(255, szPath);
-	wcscat_s(szPath, L"\\std2d.fx");
-
-	Ptr<AGraphicShader> pShader = nullptr;
-
-	// Test1Shader
-	pShader = new AGraphicShader;
-	pShader->CreateVertexShader(szPath, "VS_Test");
-	pShader->CreatePixelShader(szPath, "PS_Test");
-	AddAsset(L"Test1Shader", pShader.Get());
-
-	// Test2Shader
-	pShader = new AGraphicShader;
-	pShader->CreateVertexShader(szPath, "VS_Test");
-	pShader->CreatePixelShader(szPath, "PS_Test2");
-	pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
-	AddAsset(L"Test2Shader", pShader.Get());	
-
-	
-}
-
 void AssetMgr::AddAsset(const wstring& _Key, Ptr<Asset> _Asset)
 {
 	// 어떤 에셋인지 확인
@@ -212,4 +187,39 @@ Ptr<Asset> AssetMgr::FindAsset(ASSET_TYPE _Type, const wstring& _Key)
 	}
 
 	return iter->second;
+}
+
+void AssetMgr::CreateEnginGraphicShader()
+{
+	// VertexShader 만들기
+	// HLSL 로 작성된 VertexShader 함수가 있는 파일의 경로를 찾아낸다. 
+	/*wchar_t szPath[255] = {};
+	GetCurrentDirectory(255, szPath);
+	wcscat_s(szPath, L"\\std2d.fx");*/
+
+	Ptr<AGraphicShader> pShader = nullptr;
+
+	// Test1Shader
+	pShader = new AGraphicShader;
+	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Test");
+	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Test");
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	AddAsset(L"Test1Shader", pShader.Get());
+
+	// Test2Shader
+	pShader = new AGraphicShader;
+	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Test");
+	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Test2");
+	//pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	AddAsset(L"Test2Shader", pShader.Get());
+}
+
+void AssetMgr::CreateEnginTexture()
+{
+	Ptr<ATexture> pTexture = nullptr;
+
+	pTexture = new ATexture;
+	pTexture->Create(500.f, 500.f, DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE, D3D11_USAGE_DEFAULT);
+	AddAsset(L"BlackTexture", pTexture.Get());
+
 }

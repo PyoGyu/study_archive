@@ -126,3 +126,13 @@ enum class DIR
 	UP,
 	FRONT,
 };
+
+enum class RS_TYPE
+{
+	CULL_BACK,  // 반시계 렌더링 x
+	CULL_FRONT, // 시계 렌더링 x
+	WIRE_FRAME, // 정점 사이의 직선만 렌더링 함
+	CULL_NONE,  // 컬링을 안함(시계, 반시계 모두 렌더링 한다.)
+
+	END,
+};

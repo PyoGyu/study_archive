@@ -1,0 +1,67 @@
+#include "pch.h"
+#include "ATexture.h"
+
+#include "Device.h"
+
+ATexture::ATexture()
+	: Asset(ASSET_TYPE::TEXTURE)
+	, m_Desc{}
+{
+}
+
+ATexture::~ATexture()
+{
+}
+
+void ATexture::Binding(UINT _ReigsterNum)
+{
+	CONTEXT->PSSetShaderResources(0, 1, m_SRV.GetAddressOf());
+}
+
+
+int ATexture::Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, D3D11_BIND_FLAG _Flag, D3D11_USAGE _Usage)
+{
+	// 텍스처 1장
+	m_Desc.ArraySize = 1;
+
+	// 해상도 - 깊이 타겟도 렌더타겟과 해상도가 동일해야 한다. 
+	m_Desc.Width = _Width;
+	m_Desc.Height = _Height;
+	m_Desc.Format = _Format;
+
+	// CPU메모리 접근 옵션 - CPU 접근 불가 
+	m_Desc.Usage = _Usage;
+	if (m_Desc.Usage == D3D11_USAGE_DYNAMIC)
+		m_Desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	else
+		m_Desc.CPUAccessFlags = 0;
+	
+
+	// 용도
+	m_Desc.BindFlags = _Flag;
+
+	m_Desc.MipLevels = 1; // 민맵, 저화질 버전 텍스쳐 추가 생성, 1 == 원본
+	m_Desc.MiscFlags = 0;
+	m_Desc.SampleDesc.Count = 1;
+	m_Desc.SampleDesc.Quality = 0;
+
+	if (FAILED(DEVICE->CreateTexture2D(&m_Desc, nullptr, m_Tex2D.GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+	if (FAILED(DEVICE->CreateShaderResourceView(m_Tex2D.Get(), nullptr, m_SRV.GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+
+int ATexture::Load(const wstring& _RelativePath)
+{
+
+
+	return S_OK;
+}
+
+

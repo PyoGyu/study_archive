@@ -14,6 +14,7 @@ public:
 	void Init();
 	void CreateEnginMesh();
 	void CreateEnginGraphicShader();
+	void CreateEnginTexture();
 
 	// 에셋을 등록
 	void AddAsset(const wstring& _Key, Ptr<Asset> _Asset);
@@ -38,6 +39,8 @@ Ptr<T> AssetMgr::Find(const wstring& _Key)
 		type = ASSET_TYPE::MESH;
 	else if(info.hash_code() == typeid(AGraphicShader).hash_code())
 		type = ASSET_TYPE::GRAPHICSHADER;
+	else if (info.hash_code() == typeid(ATexture).hash_code())
+		type = ASSET_TYPE::TEXTURE;
 
 	// T 타입이 알수없는 타입으로 요청된 경우
 	assert(type != ASSET_TYPE::END);

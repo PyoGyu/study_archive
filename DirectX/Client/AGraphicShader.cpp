@@ -3,10 +3,25 @@
 
 #include "Device.h"
 
+AGraphicShader::AGraphicShader()
+	: Asset(ASSET_TYPE::GRAPHICSHADER)
+	, m_Topology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST)
+	, m_RSType(RS_TYPE::CULL_BACK)
+{
+}
+
+AGraphicShader::~AGraphicShader()
+{
+}
+
+
 int AGraphicShader::CreateVertexShader(const wstring& _Path, const string& _FuncName)
 {
+	wstring FilePath = CONTENT_PATH;
+	FilePath += _Path;
+
 	// 찾아낸 경로에 있는 파일을 기반으로  VertexShader 함수를 컴파일해서 Blob 에 저정한다. 
-	if (FAILED(D3DCompileFromFile(_Path.c_str(), nullptr
+	if (FAILED(D3DCompileFromFile(FilePath.c_str(), nullptr
 								 , D3D_COMPILE_STANDARD_FILE_INCLUDE
 								 , _FuncName.c_str(), "vs_5_0"
 								 , D3DCOMPILE_DEBUG, 0
@@ -53,8 +68,11 @@ int AGraphicShader::CreateVertexShader(const wstring& _Path, const string& _Func
 
 int AGraphicShader::CreatePixelShader(const wstring& _Path, const string& _FuncName)
 {
+	wstring FilePath = CONTENT_PATH;
+	FilePath += _Path;
+
 	// 찾아낸 경로에 있는 파일을 기반으로  VertexShader 함수를 컴파일해서 Blob 에 저정한다. 
-	if (FAILED(D3DCompileFromFile(_Path.c_str(), nullptr
+	if (FAILED(D3DCompileFromFile(FilePath.c_str(), nullptr
 								, D3D_COMPILE_STANDARD_FILE_INCLUDE
 								, _FuncName.c_str(), "ps_5_0"
 								, D3DCOMPILE_DEBUG, 0
@@ -84,17 +102,9 @@ void AGraphicShader::Binding()
 	// vertexShader  단계에서 사용할 함수를 설정  
 	CONTEXT->VSSetShader(m_VS.Get(), nullptr, 0);
 
+	// RasterizerState 설정
+	CONTEXT->RSSetState(Device::GetInst()->GetRSState(m_RSType).Get());
 
 	// PixelShader 단계에서 사용할 함수를 설정
 	CONTEXT->PSSetShader(m_PS.Get(), nullptr, 0);
-}
-
-AGraphicShader::AGraphicShader() 
-	: Asset(ASSET_TYPE::GRAPHICSHADER)
-	, m_Topology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST)
-{
-}
-
-AGraphicShader::~AGraphicShader()
-{
 }
