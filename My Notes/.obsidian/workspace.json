@@ -49,8 +49,7 @@
               "title": "1217"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -219,10 +218,10 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "6549c0a3fd09b8bb",
+  "active": "523d3b16617ee1f6",
   "lastOpenFiles": [
-    "수업.md",
     "1217.md",
+    "수업.md",
     "memo.md",
     "1214.md",
     "형변환.md",
