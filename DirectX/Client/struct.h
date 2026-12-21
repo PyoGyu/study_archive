@@ -4,6 +4,7 @@ typedef struct Vertex
 {
 	Vec3	vPos;
 	Vec4	vColor;
+	Vec2	vUV;
 }Vtx;
 
 // 상수버퍼에 위치정보를 전달하는 단위

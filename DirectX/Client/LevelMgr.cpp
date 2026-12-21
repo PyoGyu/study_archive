@@ -19,6 +19,9 @@ void LevelMgr::Init()
 	// 레벨 하나를 생성
 	m_CurLevel = new ALevel;
 
+	Ptr<ATexture> pTex = LOAD(ATexture, L"\\Texture\\Fighter.bmp");
+	pTex->Binding(0); // t0
+
 	// 물체생성
 	Ptr<Object> p_Object = nullptr;
 
@@ -50,7 +53,7 @@ void LevelMgr::Init()
 	p_Object->Transform()->SetScale(Vec3(100.f, 100.f, 1.f));
 
 	//g_Object->GetRender()->SetMesh((AMesh*)AssetMgr::GetInst()->FindAsset(ASSET_TYPE::MESH, L"RectMesh").Get());
-	p_Object->GetRender()->SetMesh(FIND(AMesh, L"CircleMesh"));
+	p_Object->GetRender()->SetMesh(FIND(AMesh, L"RectMesh")); //circleMesh
 	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));
 
 	m_CurLevel->AddObject(0, p_Object);

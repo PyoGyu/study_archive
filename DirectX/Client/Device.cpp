@@ -72,6 +72,12 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 		return E_FAIL;
 	}
 
+	// 자주 사용할 샘플러 제작해두기
+	if (FAILED(CreateSampler()))
+	{
+		return E_FAIL;
+	}
+
 	// 상수버퍼 생성
 	if (FAILED(CreateConstBuffer()))
 	{
@@ -80,6 +86,14 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 
 	return S_OK;
 }
+
+void Device::ClearTarget()
+{
+	Vec4 vColor = Vec4(0.3f, 0.3f, 0.3f, 0.f);
+	m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
+	m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
+}
+
 
 int Device::CreateSwapChain()
 {
@@ -131,7 +145,6 @@ int Device::CreateSwapChain()
 		return E_FAIL;
 	}
 
-
 	return 0;
 }
 
@@ -181,9 +194,7 @@ int Device::CreateBuffer()
 	if (FAILED(m_Device->CreateDepthStencilView(m_DepthStencilTarget.Get(), nullptr, m_DSV.GetAddressOf())))
 	{
 		return E_FAIL;
-	}
-
-	
+	}	
 
 	return S_OK;
 }
@@ -216,6 +227,36 @@ int Device::CreateRasterizerState()
 	return S_OK;
 }
 
+int Device::CreateSampler()
+{
+	D3D11_SAMPLER_DESC Desc = {};
+
+	Desc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+	Desc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+	Desc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+	Desc.Filter = D3D11_FILTER_ANISOTROPIC; // 이방성 필터링(3D 환경에서 왜곡을 보정해주는 방식)
+
+	if (FAILED(DEVICE->CreateSamplerState(&Desc, m_Sampler[0].GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+	Desc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+	Desc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+	Desc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+	Desc.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT; // 2D 필터링
+
+	if (FAILED(DEVICE->CreateSamplerState(&Desc, m_Sampler[1].GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+	CONTEXT->PSSetSamplers(0, 1, m_Sampler[0].GetAddressOf()); // s0
+	CONTEXT->PSSetSamplers(1, 1, m_Sampler[1].GetAddressOf()); // s1
+
+	return 0;
+}
+
 
 int Device::CreateConstBuffer()
 {
@@ -227,9 +268,3 @@ int Device::CreateConstBuffer()
 	return 0;
 }
 
-void Device::ClearTarget()
-{
-	Vec4 vColor = Vec4(0.3f, 0.3f, 0.3f, 0.f);
-	m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
-	m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
-}

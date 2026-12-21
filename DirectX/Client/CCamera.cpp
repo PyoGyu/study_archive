@@ -50,7 +50,7 @@ void CCamera::FinalTick()
 
 	matRot._11 = vR.x; matRot._12 = vU.x; matRot._13 = vF.x;
 	matRot._21 = vR.y; matRot._22 = vU.y; matRot._23 = vF.y;
-	matRot._31 - vR.z; matRot._32 = vU.z; matRot._33 = vF.z;
+	matRot._31 = vR.z; matRot._32 = vU.z; matRot._33 = vF.z;
 
 	// 뷰행렬 == 카메라 원점 이동 -> 카메라 전방방향을 z축으로 돌리는 회전
 	m_matView = matTrans * matRot;

@@ -25,6 +25,9 @@ public:
 	// 함수템플릿, 특정 에셋을 찾는 함수 템플릿 제작
 	template<typename T>
 	Ptr<T> Find(const wstring& _Key);
+
+	template<typename T>
+	Ptr<T> Load(const wstring& _RelativePath);
 };
 
 template<typename T>
@@ -55,5 +58,24 @@ Ptr<T> AssetMgr::Find(const wstring& _Key)
 	return (T*)iter->second.Get();
 }
 
+template<typename T>
+inline Ptr<T> AssetMgr::Load(const wstring& _RelativePath)
+{
+	Ptr<T> pAsset = Find<T>(_RelativePath);
+
+	// 이미 로딩된 에셋이면, 로딩된 에셋의 주소값을 반환한다.
+	if (nullptr != pAsset)
+	{
+		return pAsset;
+	}
+
+	// 로딩된적없으면 로딩작업을 거치고
+	pAsset = new T;
+	pAsset->Load(_RelativePath);
+	AddAsset(_RelativePath, pAsset.Get()); // 에셋매니저에 등록하고
+
+	return pAsset; // 로딩된 에셋을 반환
+}
 
 #define FIND(AssetType, Key) AssetMgr::GetInst()->Find<AssetType>(Key)
+#define LOAD(AssetType, Path) AssetMgr::GetInst()->Load<AssetType>(Path)

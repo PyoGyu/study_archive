@@ -34,6 +34,8 @@ private:
 	// 상수버퍼
 	Ptr<ConstBuffer>					m_CB[(UINT)CB_TYPE::END];
 
+	ComPtr<ID3D11SamplerState>			m_Sampler[2];
+
 public:
 	int Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode);
 	void ClearTarget();
@@ -49,6 +51,7 @@ private:
 	int CreateBuffer();	
 	int CreateConstBuffer();
 	int CreateRasterizerState();
+	int CreateSampler();
 
 public:
 	Ptr<ConstBuffer> GetConstBuffer(CB_TYPE _Type) { return m_CB[(UINT)_Type]; }

@@ -7,17 +7,21 @@ cbuffer TRANSFORM : register(b0)
 
 Texture2D g_tex_0 : register(t0);
 
-SamplerState g_Sam_0 : register(s0);
+SamplerState g_Sam_0 : register(s0); // 이방성 필터링
+SamplerState g_Sam_1 : register(s1); // 2D 필터링
 
 struct VS_IN
 {
     float3 vPos : POSITION;
+    float4 vColor : COLOR;
+    float2 vUV : TEXCOORD;
 };
-
 
 struct VS_OUT
 {
     float4 vPosition : SV_Position;
+    float4 vColor : COLOR;
+    float2 vUV : TEXCOORD;
 };
 
 // 선택한 모델(로컬 스페이스) 좌표를 카메라가 바라보는 화면에 들어오도록 2차원으로 투영하는 과정
@@ -30,13 +34,16 @@ VS_OUT VS_Test(VS_IN _in)
     float4 vProjos = mul(float4(vViewPos, 1.f), matProj);
     
     output.vPosition = vProjos;
+    output.vColor = _in.vColor;
+    output.vUV = _in.vUV;
     
     return output;
 }
 
 float4 PS_Test(VS_OUT _in) : SV_Target
 {
-    return g_tex_0.Sample(g_Sam_0, float2(0.f, 0.f));
+    return g_tex_0.Sample(g_Sam_0, _in.vUV);
+    //return _in.vColor;
 } 
 
 float4 PS_Test2(VS_OUT _in) : SV_Target

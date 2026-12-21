@@ -59,7 +59,48 @@ int ATexture::Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, D3D11_BIND_
 
 int ATexture::Load(const wstring& _RelativePath)
 {
+	wstring filePath = CONTENT_PATH;
+	filePath += _RelativePath;
 
+	// 문자열을 경로 정보로 보고, 쪼개주는 함수
+	wchar_t szExt[20] = {};
+	_wsplitpath_s(_RelativePath.c_str(), nullptr, 0, nullptr, 0, nullptr, 0, szExt, 20);
+
+	HRESULT hr = S_OK;
+
+	// DDS 포맷 파일을 로딩
+	if (!wcscmp(szExt, L".dds") || !wcscmp(szExt, L".DDS"))
+	{
+		hr = LoadFromDDSFile(filePath.c_str(), DDS_FLAGS::DDS_FLAGS_NONE, nullptr, m_Image);
+	}
+	// TGA 포맷 파일 로딩
+	else if (!wcscmp(szExt, L".tga") || !wcscmp(szExt, L".TGA"))
+	{
+		hr = LoadFromTGAFile(filePath.c_str(), nullptr, m_Image);
+	}
+	// WindowImageComponent(png, jpg, jpeg, bmp)
+	else
+	{
+		hr = LoadFromWICFile(filePath.c_str(), WIC_FLAGS::WIC_FLAGS_NONE, nullptr, m_Image);
+	}
+	
+	if (FAILED(hr))
+	{
+		return E_FAIL;
+	}
+
+	// Desc 채워서 Tex2D 생성 -> view 생성
+	CreateShaderResourceView(DEVICE.Get(), m_Image.GetImages()
+		, m_Image.GetImageCount()
+		, m_Image.GetMetadata()
+		, m_SRV.GetAddressOf());
+
+	// view 를 이용해서 원본 tex2d 주소값 알아냄
+	m_SRV->GetResource((ID3D11Resource**)m_Tex2D.GetAddressOf());
+	assert(m_Tex2D.Get());
+
+	// tex2d 제작옵션 다시 확인
+	m_Tex2D->GetDesc(&m_Desc);
 
 	return S_OK;
 }
