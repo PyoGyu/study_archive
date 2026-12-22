@@ -15,7 +15,13 @@ ATexture::~ATexture()
 
 void ATexture::Binding(UINT _ReigsterNum)
 {
-	CONTEXT->PSSetShaderResources(0, 1, m_SRV.GetAddressOf());
+	CONTEXT->PSSetShaderResources(_ReigsterNum, 1, m_SRV.GetAddressOf());
+}
+
+void ATexture::Clear(UINT _ReighterNum)
+{
+	ID3D11ShaderResourceView* pSRV = nullptr;
+	CONTEXT->PSSetShaderResources(_ReighterNum, 1, &pSRV);
 }
 
 

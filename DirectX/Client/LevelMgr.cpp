@@ -19,9 +19,6 @@ void LevelMgr::Init()
 	// 레벨 하나를 생성
 	m_CurLevel = new ALevel;
 
-	Ptr<ATexture> pTex = LOAD(ATexture, L"\\Texture\\Fighter.bmp");
-	pTex->Binding(0); // t0
-
 	// 물체생성
 	Ptr<Object> p_Object = nullptr;
 
@@ -42,6 +39,10 @@ void LevelMgr::Init()
 	m_CurLevel->AddObject(0, p_Object);
 
 
+	Ptr<AMaterial> pMtrl = FIND(AMaterial, L"Std2DMtrl");
+	pMtrl->SetTexture(TEX_PARAM::TEX_0, LOAD(ATexture, L"\\Texture\\Character.png"));
+
+
 	// 1번 오브젝트
 	p_Object = new Object;
 	p_Object->SetName(L"Player");
@@ -54,7 +55,7 @@ void LevelMgr::Init()
 
 	//g_Object->GetRender()->SetMesh((AMesh*)AssetMgr::GetInst()->FindAsset(ASSET_TYPE::MESH, L"RectMesh").Get());
 	p_Object->GetRender()->SetMesh(FIND(AMesh, L"RectMesh")); //circleMesh
-	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));
+	p_Object->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
 
 	m_CurLevel->AddObject(0, p_Object);
 
@@ -68,7 +69,7 @@ void LevelMgr::Init()
 	p_Object->Transform()->SetScale(Vec3(150.f, 150.f, 1.f));
 
 	p_Object->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
-	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test2Shader"));
+	p_Object->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
 
 	m_CurLevel->AddObject(0, p_Object);	
 
@@ -109,7 +110,7 @@ void LevelMgr::AddObject(Vec3 _Pos, Vec3 _Scale, wstring _name, wstring _MeshNam
 	p_Object->Transform()->SetPos(_Pos);
 	p_Object->Transform()->SetScale(_Scale);
 	p_Object->GetRender()->SetMesh(FIND(AMesh, _MeshName));
-	p_Object->GetRender()->SetShader(FIND(AGraphicShader, L"Test1Shader"));
+	p_Object->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
 
 	m_CurLevel->AddObject(0, p_Object);
 }

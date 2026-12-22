@@ -1,5 +1,6 @@
 #pragma once
 #include "Asset.h"
+
 class ATexture :
     public Asset
 {
@@ -12,10 +13,13 @@ private:
 
 public:
     int Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, D3D11_BIND_FLAG _Flag, D3D11_USAGE _Usage);  // 원본이미지 없이 바로 생성
-    virtual int Load(const wstring& _RelativePath) override;
+
+private:
+        virtual int Load(const wstring& _RelativePath) override;
 
 public:
     void Binding(UINT _ReigsterNum);
+    static void Clear(UINT _ReighterNum);
 
 public:
     ATexture();

@@ -97,6 +97,15 @@
     <Filter Include="6. Asset\4.Texture">
       <UniqueIdentifier>{4369a2d9-20e5-4e39-9d0a-2b8a36bf0dbc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="6. Asset\5.Material">
+      <UniqueIdentifier>{94363b62-a987-4237-bd8f-f0e85c18df6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="HLSL\2D">
+      <UniqueIdentifier>{b9be3f21-8710-4e24-9edd-a56093719bc2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="HLSL\1.Header">
+      <UniqueIdentifier>{213de324-2ada-449b-9590-28b7912d8837}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -217,6 +226,9 @@
     <ClInclude Include="ATexture.h">
       <Filter>6. Asset\4.Texture</Filter>
     </ClInclude>
+    <ClInclude Include="AMaterial.h">
+      <Filter>6. Asset\5.Material</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -312,6 +324,9 @@
     <ClCompile Include="ATexture.cpp">
       <Filter>6. Asset\4.Texture</Filter>
     </ClCompile>
+    <ClCompile Include="AMaterial.cpp">
+      <Filter>6. Asset\5.Material</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -322,8 +337,11 @@
     <None Include="SimpleMath.inl" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="value.fx">
+      <Filter>HLSL\1.Header</Filter>
+    </FxCompile>
     <FxCompile Include="std2d.fx">
-      <Filter>HLSL</Filter>
+      <Filter>HLSL\2D</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>

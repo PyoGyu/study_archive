@@ -1,8 +1,7 @@
 #include "pch.h"
 #include "AssetMgr.h"
 
-#include "AMesh.h"
-#include "AGraphicShader.h"
+#include "assets.h"
 
 AssetMgr::AssetMgr()
 {
@@ -19,6 +18,7 @@ void AssetMgr::Init()
 	CreateEnginMesh();
 	CreateEnginGraphicShader();
 	CreateEnginTexture();
+	CreateEnginMaterial();
 }
 
 void AssetMgr::CreateEnginMesh()
@@ -207,19 +207,20 @@ void AssetMgr::CreateEnginGraphicShader()
 
 	Ptr<AGraphicShader> pShader = nullptr;
 
-	// Test1Shader
+	// Std2DShader
 	pShader = new AGraphicShader;
-	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Test");
-	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Test");
+	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Std2D");
+	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Std2D");
 	pShader->SetRSType(RS_TYPE::CULL_NONE);
-	AddAsset(L"Test1Shader", pShader.Get());
+	AddAsset(L"Std2DShader", pShader.Get());
 
 	// Test2Shader
 	pShader = new AGraphicShader;
-	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Test");
-	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Test2");
-	//pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
-	AddAsset(L"Test2Shader", pShader.Get());
+	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Std2D");
+	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Std2D");
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	pShader->SetBSType(BS_TYPE::ALPHABLEND);
+	AddAsset(L"Std2DAlphaBlendShader", pShader.Get());
 }
 
 void AssetMgr::CreateEnginTexture()
@@ -230,4 +231,22 @@ void AssetMgr::CreateEnginTexture()
 	pTexture->Create(500.f, 500.f, DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE, D3D11_USAGE_DEFAULT);
 	AddAsset(L"BlackTexture", pTexture.Get());
 
+}
+
+void AssetMgr::CreateEnginMaterial()
+{
+	Ptr<AMaterial> pMtrl = nullptr;
+
+	// Std2D Material 생성
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"Std2DShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_MASK);
+	AddAsset(L"Std2DMtrl", pMtrl.Get());
+
+
+	// Test Material 생성
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"Std2DAlphaBlendShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_TRANSPARENT);
+	AddAsset(L"Std2DAlphaBlendMaterial", pMtrl.Get());
 }

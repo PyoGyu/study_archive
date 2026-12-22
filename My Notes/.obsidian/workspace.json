@@ -50,7 +50,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -219,10 +219,10 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "6549c0a3fd09b8bb",
+  "active": "7759a93d1403f8b8",
   "lastOpenFiles": [
-    "알고리즘 & 자료구조/vector.md",
     "문제 풀이/1219.md",
+    "알고리즘 & 자료구조/vector.md",
     "문제 풀이/1214.md",
     "문제 풀이/1217.md",
     "수업.md",

@@ -136,3 +136,61 @@ enum class RS_TYPE
 
 	END,
 };
+
+enum class BS_TYPE
+{
+	DEFAULT,	// (Src x 1) + (Dest x 0)
+	ALPHABLEND, // (SrcRGB x SrcA) + DestRGB x (1 - SrcA)
+	ONE_ONE,    // (SrcRGB x 1) + (Dest x 1)
+
+	END,
+};
+
+
+enum class SCALAR_PARAM
+{
+	INT_0,
+	INT_1,
+	INT_2,
+	INT_3,
+
+	FLOAT_0,
+	FLOAT_1,
+	FLOAT_2,
+	FLOAT_3,
+
+	VEC2_0,
+	VEC2_1,
+	VEC2_2,
+	VEC2_3,
+
+	VEC4_0,
+	VEC4_1,
+	VEC4_2,
+	VEC4_3,
+
+	MAT_0,
+	MAT_1,
+};
+
+
+enum class TEX_PARAM
+{
+	TEX_0,
+	TEX_1,
+	TEX_2,
+	TEX_3,
+	TEX_4,
+	TEX_5,
+	TEX_6,
+	TEX_7,
+
+	TEX_END,
+};
+
+enum class RENDER_DOMAIN
+{
+	DOMAIN_OPAQUE,		// 완전 불투명
+	DOMAIN_MASK,		// 불투명 or 투명 Alpha 가 1 or 0
+	DOMAIN_TRANSPARENT, // 반투명
+};

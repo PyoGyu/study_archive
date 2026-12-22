@@ -1,14 +1,4 @@
-cbuffer TRANSFORM : register(b0)
-{   
-    row_major float4x4 matWorld;
-    row_major float4x4 matView;
-    row_major float4x4 matProj;
-}
-
-Texture2D g_tex_0 : register(t0);
-
-SamplerState g_Sam_0 : register(s0); // 이방성 필터링
-SamplerState g_Sam_1 : register(s1); // 2D 필터링
+#include "value.fx"
 
 struct VS_IN
 {
@@ -25,7 +15,7 @@ struct VS_OUT
 };
 
 // 선택한 모델(로컬 스페이스) 좌표를 카메라가 바라보는 화면에 들어오도록 2차원으로 투영하는 과정
-VS_OUT VS_Test(VS_IN _in)
+VS_OUT VS_Std2D(VS_IN _in)
 {
     VS_OUT output = (VS_OUT) 0.f;
     
@@ -40,13 +30,22 @@ VS_OUT VS_Test(VS_IN _in)
     return output;
 }
 
-float4 PS_Test(VS_OUT _in) : SV_Target
+float4 PS_Std2D(VS_OUT _in) : SV_Target
 {
-    return g_tex_0.Sample(g_Sam_0, _in.vUV);
-    //return _in.vColor;
+    float4 vColor = (float4) 0.f;
+    
+    if(g_btex_0)
+        vColor = g_tex_0.Sample(g_Sam_1, _in.vUV);
+    else
+        vColor = float4(1.f, 0.f, 1.f, 1.f);
+    
+    if (vColor.a <= 0.f)
+        discard; // 파이프라인 중단
+    
+        return vColor;
 } 
 
-float4 PS_Test2(VS_OUT _in) : SV_Target
+float4 PS_Std(VS_OUT _in) : SV_Target
 {
     return float4(1.f, 0.752941f, 0.796078f, 1.f);
 }

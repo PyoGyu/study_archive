@@ -72,6 +72,11 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 		return E_FAIL;
 	}
 
+	if (FAILED(CreateBlendState()))
+	{
+		return E_FAIL;
+	}
+
 	// 자주 사용할 샘플러 제작해두기
 	if (FAILED(CreateSampler()))
 	{
@@ -227,6 +232,59 @@ int Device::CreateRasterizerState()
 	return S_OK;
 }
 
+int Device::CreateBlendState()
+{
+	D3D11_BLEND_DESC Desc = {};
+
+	// Default
+	m_BS[(UINT)BS_TYPE::DEFAULT] = nullptr;
+
+	// AlphaBlend
+	Desc.AlphaToCoverageEnable = false;
+	Desc.IndependentBlendEnable = false;
+
+	// TargetRGB = (SrcRGB x SrcA) + (DestRGB x (1-SrcA))
+	Desc.RenderTarget[0].BlendEnable = true;
+	Desc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+
+	Desc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD; // +
+	Desc.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;	   // SrcRGB x SrcA	
+	Desc.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;// DstRGB x (1 - SrcA)
+
+	Desc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+	Desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+	Desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
+
+	if (FAILED(DEVICE->CreateBlendState(&Desc, m_BS[(UINT)BS_TYPE::ALPHABLEND].GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+	
+
+	// One One
+	Desc.AlphaToCoverageEnable = false;
+	Desc.IndependentBlendEnable = false;
+
+	// TargetRGB = (SrcRGB x 1) + (DestRGB x 1)
+	Desc.RenderTarget[0].BlendEnable = true;
+	Desc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+
+	Desc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD; // +
+	Desc.RenderTarget[0].SrcBlend = D3D11_BLEND_ONE; // SrcRGB x 1	
+	Desc.RenderTarget[0].DestBlend = D3D11_BLEND_ONE;// DstRGB x 1
+
+	Desc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+	Desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+	Desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
+
+	if (FAILED(DEVICE->CreateBlendState(&Desc, m_BS[(UINT)BS_TYPE::ONE_ONE].GetAddressOf())))
+	{
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+
 int Device::CreateSampler()
 {
 	D3D11_SAMPLER_DESC Desc = {};
@@ -264,6 +322,7 @@ int Device::CreateConstBuffer()
 	m_CB[(UINT)CB_TYPE::MATERIAL] = new ConstBuffer(CB_TYPE::MATERIAL);
 
 	m_CB[(UINT)CB_TYPE::TRANSFORM]->Create(sizeof(tTransform));
+	m_CB[(UINT)CB_TYPE::MATERIAL]->Create(sizeof(tMtrlConst));
 
 	return 0;
 }

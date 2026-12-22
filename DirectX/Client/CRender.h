@@ -2,18 +2,18 @@
 #include "Component.h"
 
 #include "AMesh.h"
-#include "AGraphicShader.h"
+#include "AMaterial.h"
 
 class CRender :
     public Component
 {
 private:
     Ptr<AMesh>               m_Mesh;
-    Ptr<AGraphicShader>      m_Shader;
+    Ptr<AMaterial>           m_Mtrl;
 
 public:    
     GET_SET(Ptr<AMesh>, Mesh)
-    GET_SET(Ptr<AGraphicShader>, Shader)
+    GET_SET(Ptr<AMaterial>, Mtrl)
 
 public:
     virtual void Render() = 0;
