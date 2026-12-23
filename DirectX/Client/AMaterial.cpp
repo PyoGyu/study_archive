@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "AMaterial.h"
 
 #include "Device.h"
@@ -38,4 +38,49 @@ void AMaterial::Binding()
 
 	if (nullptr != m_Shader)
 		m_Shader->Binding();
+}
+
+void AMaterial::SetScalarParam(SCALAR_PARAM _Param, void* _Data)
+{
+	switch (_Param)
+	{
+	case SCALAR_PARAM::INT_0:
+	case SCALAR_PARAM::INT_1:
+	case SCALAR_PARAM::INT_2:
+	case SCALAR_PARAM::INT_3:
+	{
+		m_Const.iArr[(UINT)_Param] = *((int*)_Data);
+	}
+		break;
+	case SCALAR_PARAM::FLOAT_0:
+	case SCALAR_PARAM::FLOAT_1:
+	case SCALAR_PARAM::FLOAT_2:
+	case SCALAR_PARAM::FLOAT_3:
+	{
+		m_Const.fArr[(UINT)_Param - (UINT)SCALAR_PARAM::FLOAT_0] = *((float*)_Data);
+	}
+		break;
+	case SCALAR_PARAM::VEC2_0:
+	case SCALAR_PARAM::VEC2_1:
+	case SCALAR_PARAM::VEC2_2:
+	case SCALAR_PARAM::VEC2_3:
+	{
+		m_Const.v2Arr[(UINT)_Param - (UINT)SCALAR_PARAM::VEC2_0] = *((Vec2*)_Data);
+	}
+		break;
+	case SCALAR_PARAM::VEC4_0:
+	case SCALAR_PARAM::VEC4_1:
+	case SCALAR_PARAM::VEC4_2:
+	case SCALAR_PARAM::VEC4_3:
+	{
+		m_Const.v4Arr[(UINT)_Param - (UINT)SCALAR_PARAM::VEC4_0] = *((Vec4*)_Data);
+	}
+		break;
+	case SCALAR_PARAM::MAT_0:
+	case SCALAR_PARAM::MAT_1:
+	{
+		m_Const.matArr[(UINT)_Param - (UINT)SCALAR_PARAM::MAT_0] = *((Matrix*)_Data);
+	}
+		break;
+	}
 }

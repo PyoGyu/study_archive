@@ -106,6 +106,9 @@
     <Filter Include="HLSL\1.Header">
       <UniqueIdentifier>{213de324-2ada-449b-9590-28b7912d8837}</UniqueIdentifier>
     </Filter>
+    <Filter Include="6. Asset\6.Sprite">
+      <UniqueIdentifier>{c873364d-47db-47a1-8bd7-91963bda3d28}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -229,6 +232,12 @@
     <ClInclude Include="AMaterial.h">
       <Filter>6. Asset\5.Material</Filter>
     </ClInclude>
+    <ClInclude Include="ASprite.h">
+      <Filter>6. Asset\6.Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="CSpriteRender.h">
+      <Filter>7. Object\Component\Render\2. SpriteRender</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -327,6 +336,12 @@
     <ClCompile Include="AMaterial.cpp">
       <Filter>6. Asset\5.Material</Filter>
     </ClCompile>
+    <ClCompile Include="ASprite.cpp">
+      <Filter>6. Asset\6.Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="CSpriteRender.cpp">
+      <Filter>7. Object\Component\Render\2. SpriteRender</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -341,6 +356,9 @@
       <Filter>HLSL\1.Header</Filter>
     </FxCompile>
     <FxCompile Include="std2d.fx">
+      <Filter>HLSL\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="sprite2d.fx">
       <Filter>HLSL\2D</Filter>
     </FxCompile>
   </ItemGroup>

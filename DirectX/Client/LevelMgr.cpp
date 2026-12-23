@@ -40,22 +40,20 @@ void LevelMgr::Init()
 
 
 	Ptr<AMaterial> pMtrl = FIND(AMaterial, L"Std2DMtrl");
-	pMtrl->SetTexture(TEX_PARAM::TEX_0, LOAD(ATexture, L"\\Texture\\Character.png"));
+	pMtrl->SetTexture(TEX_PARAM::TEX_0, LOAD(ATexture, L"\\Texture\\Link.png"));
 
 
 	// 1번 오브젝트
 	Ptr<Object> Parent = new Object;
 	Parent->SetName(L"Player");
 	Parent->AddComponent(new CTransform);
-	Parent->AddComponent(new CMeshRender);
+	Parent->AddComponent(new CSpriteRender);
 	Parent->AddComponent(new CPlayerScript);
 
-	Parent->Transform()->SetLocalPos(Vec3(0.f, 0.f, 500.f));
+	Parent->Transform()->SetLocalPos(Vec3(0.f, 0.f, 400.f));
 	Parent->Transform()->SetLocalScale(Vec3(100.f, 100.f, 1.f));
 
-	//g_Object->GetRender()->SetMesh((AMesh*)AssetMgr::GetInst()->FindAsset(ASSET_TYPE::MESH, L"RectMesh").Get());
-	Parent->GetRender()->SetMesh(FIND(AMesh, L"RectMesh")); //circleMesh
-	Parent->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
+	Parent->GetComponent<CSpriteRender>()->SetSprite(FIND(ASprite, L"\\Sprite\\Link_Idle_S_0.sprite"));
 
 
 	// 2번 오브젝트
@@ -64,8 +62,8 @@ void LevelMgr::Init()
 	Child->AddComponent(new CTransform);
 	Child->AddComponent(new CMeshRender);
 
-	Child->Transform()->SetLocalPos(Vec3(500.f, 200.f, 500.f));
-	Child->Transform()->SetLocalScale(Vec3(150.f, 150.f, 1.f));
+	Child->Transform()->SetLocalPos(Vec3(5.f, 0.f, 0.f));
+	Child->Transform()->SetLocalScale(Vec3(2.f, 2.f, 1.f));
 
 	Child->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
 	Child->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
@@ -93,23 +91,3 @@ void LevelMgr::Render()
 {
 	m_CurLevel->Render();
 }
-
-//void LevelMgr::AddObject(Vec3 _Pos, Vec3 _Scale, wstring _name, wstring _MeshName)
-//{
-//	Ptr<Object> p_Object = nullptr;
-//
-//	// 3번 오브젝트 과제 로켓 
-//	p_Object = new Object;
-//	p_Object->SetName(_name);
-//	p_Object->AddComponent(new CTransform);
-//	p_Object->AddComponent(new CMeshRender);
-//	p_Object->AddComponent(new CRocketScript);
-//
-//	// 이걸 플레이어 모리 위로 옮겨야 됨
-//	p_Object->Transform()->SetLocalPos(_Pos);
-//	p_Object->Transform()->SetLocalScale(_Scale);
-//	p_Object->GetRender()->SetMesh(FIND(AMesh, _MeshName));
-//	p_Object->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
-//
-//	m_CurLevel->AddObject(0, p_Object);
-//}

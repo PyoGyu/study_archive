@@ -78,22 +78,30 @@ void CCamera::Render()
 	// RENDEROM_DOMAIN 에 따른 분류작업
 	SortObject();
 
-	// 렌더링
+	// RENDER_DOMAIN 순서대로 렌더링
+	for (size_t i = 0; i < m_vecOpaque.size(); ++i)
+	{
+		m_vecOpaque[i]->Render();
+	}
 
+	for (size_t i = 0; i < m_vecMask.size(); ++i)
+	{
+		m_vecMask[i]->Render();
+	}
 
-	Ptr<ALevel> pCurLevel = LevelMgr::GetInst()->GetCurrentLevel();
-
-	pCurLevel->Render();
+	for (size_t i = 0; i < m_vecTransparent.size(); ++i)
+	{
+		m_vecTransparent[i]->Render();
+	}
 }
 
 void CCamera::SortObject()
 {
-	Ptr<ALevel> pCurLevel = LevelMgr::GetInst()->GetCurrentLevel();
-
 	m_vecOpaque.clear();
 	m_vecMask.clear();
 	m_vecTransparent.clear();
 
+	Ptr<ALevel> pCurLevel = LevelMgr::GetInst()->GetCurrentLevel();	
 	Ptr<Layer> pLayer = nullptr;
 
 	// 32개의 레이어 반복

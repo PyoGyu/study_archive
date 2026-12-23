@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "assets.h"
 
 class AssetMgr
@@ -47,6 +47,8 @@ Ptr<T> AssetMgr::Find(const wstring& _Key)
 		type = ASSET_TYPE::TEXTURE;
 	else if (info.hash_code() == typeid(AMaterial).hash_code())
 		type = ASSET_TYPE::MATERIAL;
+	else if (info.hash_code() == typeid(ASprite).hash_code())
+		type = ASSET_TYPE::SPRITE;
 
 	// T 타입이 알수없는 타입으로 요청된 경우
 	assert(type != ASSET_TYPE::END);

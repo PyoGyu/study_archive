@@ -13,10 +13,7 @@ public:
 
 	public:
 		void Init();
-		void Progress(); //1프레임 진행
-		void Render();
-
-		//void AddObject(Vec3 _Pos, Vec3 _Scale, wstring _name, wstring _MeshName);
-		
+		void Progress(); // 1프레임 진행
+		void Render();		
 };
 

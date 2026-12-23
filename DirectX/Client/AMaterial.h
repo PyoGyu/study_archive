@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Asset.h"
 
 #include "AGraphicShader.h"
@@ -22,6 +22,8 @@ public:
 
     void SetTexture(TEX_PARAM _Param, Ptr<ATexture> _Tex) { m_Tex[(UINT)_Param] = _Tex; }
     Ptr<ATexture> GeTexture(TEX_PARAM _Param) { return m_Tex[(UINT)_Param]; }
+
+    void SetScalarParam(SCALAR_PARAM _Param, void* _Data);
 
 public:
     void Binding();

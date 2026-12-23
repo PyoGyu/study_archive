@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "AssetMgr.h"
 
 #include "assets.h"
@@ -221,16 +221,28 @@ void AssetMgr::CreateEnginGraphicShader()
 	pShader->SetRSType(RS_TYPE::CULL_NONE);
 	pShader->SetBSType(BS_TYPE::ALPHABLEND);
 	AddAsset(L"Std2DAlphaBlendShader", pShader.Get());
+
+	// Sprite2Shader
+	pShader = new AGraphicShader;
+	pShader->CreateVertexShader(L"\\Shader\\sprite2d.fx", "VS_Sprite2D");
+	pShader->CreatePixelShader(L"\\Shader\\sprite2d.fx", "PS_Sprite2D");
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	AddAsset(L"Sprite2DShader", pShader.Get());
 }
 
 void AssetMgr::CreateEnginTexture()
 {
 	Ptr<ATexture> pTexture = nullptr;
+	Ptr<ASprite> pSprite = nullptr;
 
-	pTexture = new ATexture;
-	pTexture->Create(500.f, 500.f, DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE, D3D11_USAGE_DEFAULT);
-	AddAsset(L"BlackTexture", pTexture.Get());
+	Ptr<ATexture> pAtlasTex = Load<ATexture>(L"\\Texture\\link.png");
 
+	pSprite = new ASprite;
+	pSprite->SetAtlas(pAtlasTex);
+	pSprite->SetLeftTop(Vec2(0.f, 0.f));
+	pSprite->SetSlice(Vec2(120.f, 130.f));
+
+	AddAsset(L"\\Sprite\\Link_Idle_s_0.sprite", pSprite.Get());
 }
 
 void AssetMgr::CreateEnginMaterial()
@@ -249,4 +261,11 @@ void AssetMgr::CreateEnginMaterial()
 	pMtrl->SetShader(FIND(AGraphicShader, L"Std2DAlphaBlendShader"));
 	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_TRANSPARENT);
 	AddAsset(L"Std2DAlphaBlendMaterial", pMtrl.Get());
+
+
+	// SpriteRender 전용 재질
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"Sprite2DShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_MASK);
+	AddAsset(L"Sprite2DMtrl", pMtrl.Get());
 }

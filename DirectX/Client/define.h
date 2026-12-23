@@ -15,7 +15,7 @@
 
 
 
-#define GET(Type, MemName) Type Get##MemName() { return m_##MemName; }
+#define GET(Type, MemName) Type Get##MemName() const { return m_##MemName; }
 #define SET(Type, MemName) void Set##MemName(Type _##MemName) { m_##MemName = _##MemName; }
 #define GET_SET(Type, MemName) GET(Type, MemName) SET(Type, MemName)
 

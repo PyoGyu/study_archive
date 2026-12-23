@@ -165,6 +165,7 @@ call ShaderCopy.bat</Command>
     <ClInclude Include="ALevel.h" />
     <ClInclude Include="AMaterial.h" />
     <ClInclude Include="AMesh.h" />
+    <ClInclude Include="ASprite.h" />
     <ClInclude Include="Asset.h" />
     <ClInclude Include="AssetMgr.h" />
     <ClInclude Include="assets.h" />
@@ -180,6 +181,7 @@ call ShaderCopy.bat</Command>
     <ClInclude Include="CRender.h" />
     <ClInclude Include="CRocketScript.h" />
     <ClInclude Include="CScript.h" />
+    <ClInclude Include="CSpriteRender.h" />
     <ClInclude Include="CTransform.h" />
     <ClInclude Include="define.h" />
     <ClInclude Include="Device.h" />
@@ -208,6 +210,7 @@ call ShaderCopy.bat</Command>
     <ClCompile Include="ALevel.cpp" />
     <ClCompile Include="AMaterial.cpp" />
     <ClCompile Include="AMesh.cpp" />
+    <ClCompile Include="ASprite.cpp" />
     <ClCompile Include="Asset.cpp" />
     <ClCompile Include="AssetMgr.cpp" />
     <ClCompile Include="ATexture.cpp" />
@@ -220,6 +223,7 @@ call ShaderCopy.bat</Command>
     <ClCompile Include="CRender.cpp" />
     <ClCompile Include="CRocketScript.cpp" />
     <ClCompile Include="CScript.cpp" />
+    <ClCompile Include="CSpriteRender.cpp" />
     <ClCompile Include="CTransform.cpp" />
     <ClCompile Include="Device.cpp" />
     <ClCompile Include="Entity.cpp" />
@@ -248,6 +252,7 @@ call ShaderCopy.bat</Command>
     <None Include="SimpleMath.inl" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="sprite2d.fx" />
     <FxCompile Include="std2d.fx">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>

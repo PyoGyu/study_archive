@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "CMeshRender.h"
 #include "Object.h"
 
@@ -17,9 +17,6 @@ void CMeshRender::FinalTick()
 
 void CMeshRender::Render()
 {
-	if (nullptr == GetMesh() || nullptr == GetMtrl() || nullptr == GetMtrl()->GetShader())
-		return;
-
 	// 렌더컴포넌트 소유자(오브젝트)의 Transform 에게 Binding 요청을 해야한다.
 	GetOwner()->Transform()->Binding();
 
