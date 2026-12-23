@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "ALevel.h"
 
 // 레벨을 관리
@@ -16,7 +16,7 @@ public:
 		void Progress(); //1프레임 진행
 		void Render();
 
-		void AddObject(Vec3 _Pos, Vec3 _Scale, wstring _name, wstring _MeshName);
+		//void AddObject(Vec3 _Pos, Vec3 _Scale, wstring _name, wstring _MeshName);
 		
 };
 

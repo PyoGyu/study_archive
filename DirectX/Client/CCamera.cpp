@@ -1,9 +1,11 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "CCamera.h"
 
 #include "LevelMgr.h"
 #include "RenderMgr.h"
 #include "Device.h"
+#include "Layer.h"
+#include "Object.h"
 
 CCamera::CCamera()
 	: Component(COMPONENT_TYPE::CAMERA)
@@ -37,7 +39,7 @@ void CCamera::FinalTick()
 {
 	// view 행렬 계산
 	// 카메라의 좌표만큼 물체들에게 빼준다. -> 카메라가 원점일때의 좌표를 알 수 있다. 	
-	Vec3 vWorldPos = GetOwner()->Transform()->GetPos();
+	Vec3 vWorldPos = GetOwner()->Transform()->GetLocalPos();
 	Matrix matTrans = XMMatrixTranslation(-vWorldPos.x, -vWorldPos.y, -vWorldPos.z);
 
 	// 카메라가 바라보는 방향을 z축과 평행하게 만든다. 
@@ -73,7 +75,55 @@ void CCamera::Render()
 	g_Trans.matView = m_matView;
 	g_Trans.matProj = m_matProj;
 
+	// RENDEROM_DOMAIN 에 따른 분류작업
+	SortObject();
+
+	// 렌더링
+
+
 	Ptr<ALevel> pCurLevel = LevelMgr::GetInst()->GetCurrentLevel();
 
 	pCurLevel->Render();
+}
+
+void CCamera::SortObject()
+{
+	Ptr<ALevel> pCurLevel = LevelMgr::GetInst()->GetCurrentLevel();
+
+	m_vecOpaque.clear();
+	m_vecMask.clear();
+	m_vecTransparent.clear();
+
+	Ptr<Layer> pLayer = nullptr;
+
+	// 32개의 레이어 반복
+	for (UINT i = 0; i < MAX_LAYER; ++i)
+	{
+		pLayer = pCurLevel->GetLayer(i);
+
+		// 각 레이어에 들어있는 오브젝트 확인
+		const vector<Ptr<Object>>& vecObject = pLayer->GetObjects();
+
+		for (size_t j = 0; j < vecObject.size(); ++j)
+		{
+			// 렌더링이 불가능한 오브젝트면 건너뛴다.
+			if (false == vecObject[j]->IsRender())
+				continue;
+
+			RENDER_DOMAIN domain = vecObject[j]->GetRender()->GetMtrl()->GetDomain();
+
+			switch (domain)
+			{
+			case RENDER_DOMAIN::DOMAIN_OPAQUE:
+				m_vecOpaque.push_back(vecObject[j].Get());
+				break;
+			case RENDER_DOMAIN::DOMAIN_MASK:
+				m_vecMask.push_back(vecObject[j].Get());
+				break;
+			case RENDER_DOMAIN::DOMAIN_TRANSPARENT:
+				m_vecTransparent.push_back(vecObject[j].Get());
+				break;
+			}
+		}
+	}
 }

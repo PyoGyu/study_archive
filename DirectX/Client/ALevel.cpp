@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "ALevel.h"
 
 ALevel::ALevel()
@@ -7,6 +7,7 @@ ALevel::ALevel()
 	for (int i = 0; i < MAX_LAYER; ++i)
 	{
 		m_Layer[i] = new Layer;
+		m_Layer[i]->m_LayerIdx = i;
 	}
 }
 
@@ -49,5 +50,13 @@ void ALevel::Render()
 void ALevel::AddObject(UINT _LayerIdx, Ptr<Object> _Object)
 {
 	m_Layer[_LayerIdx]->AddObject(_Object);
+}
+
+void ALevel::Deregister()
+{
+	for (UINT i = 0; i < MAX_LAYER; ++i)
+	{
+		m_Layer[i]->m_Objects.clear();
+	}
 }
 

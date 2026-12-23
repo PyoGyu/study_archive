@@ -1,6 +1,7 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "CTransform.h"
 
+#include "Object.h"
 #include "Device.h"
 #include "ConstBuffer.h"
 
@@ -21,12 +22,6 @@ CTransform::~CTransform()
 
 void CTransform::FinalTick()
 {
-	// 방향정보 갱신
-	m_Rot.x;
-	m_Rot.y;
-	m_Rot.z;
-
-
 	// 이동행렬
 	Matrix matTrans = XMMatrixTranslation(m_Pos.x, m_Pos.y, m_Pos.z);
 
@@ -55,6 +50,13 @@ void CTransform::FinalTick()
 	// 모든 상태정보를 하나로 합쳐둔 월드행렬을 만든다. 
 	// 크기 x 자전 x 이동 이 순서로 행렬을 곱해놔야 월드 행렬이 정상 작동함 
 	m_matWorld = matScale* RotMat* matTrans;
+
+	// 부모 오브젝트가 있었으며
+	if (nullptr != GetOwner()->GetParent())
+	{
+		const Matrix& matParentWorld = GetOwner()->GetParent()->Transform()->GetWorldMat();
+		m_matWorld *= matParentWorld;
+	}
 }
 
 void CTransform::Binding()

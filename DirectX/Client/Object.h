@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Entity.h"
 
 #include "components.h"
@@ -15,6 +15,13 @@ class Object :
         Ptr<CTransform>         m_Trans;    // 트랜스폼 컴포넌트는 단 1개만 가질 수 있다.
         Ptr<CRender>            m_Render;   // 렌더링 컴포넌트는 단 1개만 가질 수 있다.
 
+
+        Object*                 m_Parent;  // 부모 오브젝트를 가리킴
+        vector<Ptr<Object>>     m_vecChild;  // 자식 오브젝트들을 가리킴
+
+        int                     m_LayerIdx;  // -1이면 아직 아무 layer에도 속하지 않았다는 뜻 ( 0 ~ 31 )
+
+
     public:
         void Begin();
         void Tick();
@@ -22,16 +29,27 @@ class Object :
 
         void Render();
         void AddComponent(Ptr<Component> _Com);
-        Ptr<Component> GetComponent(COMPONENT_TYPE _Type);
-        Ptr<CTransform> Transform() { return m_Trans; }
-        Ptr<CRender> GetRender() { return m_Render; }
+
+        Ptr<Component> GetComponent(COMPONENT_TYPE _Type) const;
+        Ptr<CTransform> Transform() const { return m_Trans; }
+        Ptr<CRender> GetRender() const { return m_Render; }
+        Ptr<Object> GetParent() const { return m_Parent; }
     
         template<typename T>
         Ptr<T> GetComponent();
 
+        void AddChild(Ptr<Object> _Object);
+        const vector<Ptr<Object>>& GetChild() { return m_vecChild; }
+        bool IsRender();
+
+private:
+    void SetLayerIdx(int _Idx) { m_LayerIdx = _Idx; }
+
 public:
     Object();
     virtual ~Object();
+
+    friend class Layer;
 };
 
 template<typename T>

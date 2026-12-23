@@ -1,7 +1,13 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Object.h"
 
+#include "LevelMgr.h"
+#include "ALevel.h"
+#include "Layer.h"
+
 Object::Object()
+	: m_Parent(nullptr)
+	, m_LayerIdx(-1)
 {
 }
 
@@ -20,6 +26,12 @@ void Object::Begin()
 	{
 		m_vecCom[i]->Begin();
 	}
+
+	// Child
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		m_vecChild[i]->Begin();
+	}
 }
 
 void Object::Tick()
@@ -29,6 +41,12 @@ void Object::Tick()
 	{
 		m_vecScripts[i]->Tick();
 	}
+
+	// Child
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		m_vecChild[i]->Tick();
+	}
 }
 
 void Object::FinalTick()
@@ -36,6 +54,17 @@ void Object::FinalTick()
 	for (size_t i = 0; i < m_vecCom.size(); ++i)
 	{
 		m_vecCom[i]->FinalTick();
+	}
+
+	// Layer 에 등록
+	Ptr<ALevel> pCurLevel = LevelMgr::GetInst()->GetCurrentLevel();
+	Ptr<Layer> pLayer = pCurLevel->GetLayer(m_LayerIdx);
+	pLayer->RegisterObject(this);
+
+	// Child
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		m_vecChild[i]->FinalTick();
 	}
 }
 
@@ -80,7 +109,7 @@ void Object::AddComponent(Ptr<Component> _Com)
 	m_vecCom.push_back(_Com);
 }
 
-Ptr<Component> Object::GetComponent(COMPONENT_TYPE _Type)
+Ptr<Component> Object::GetComponent(COMPONENT_TYPE _Type) const
 {
 	for (UINT i = 0; i < m_vecCom.size(); ++i)
 	{
@@ -91,4 +120,29 @@ Ptr<Component> Object::GetComponent(COMPONENT_TYPE _Type)
 	}
 
 	return nullptr;
+}
+
+void Object::AddChild(Ptr<Object> _Object)
+{
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		// 이미 자식으로 연결된 오브젝트라면 AddChild 취소
+		if (m_vecChild[i] == _Object.Get())
+			return;
+	}
+
+	// 자식으로 연결
+	_Object->m_Parent = this;
+	m_vecChild.push_back(_Object.Get());
+}
+
+bool Object::IsRender()
+{
+	if (nullptr == GetRender() || nullptr == GetRender()->GetMesh() ||
+		nullptr == GetRender()->GetMtrl() || nullptr == GetRender()->GetMtrl()->GetShader())
+	{
+		return false;
+	}
+
+	return true;
 }
