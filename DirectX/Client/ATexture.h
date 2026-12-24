@@ -13,8 +13,8 @@ private:
 
 public:
     int Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, D3D11_BIND_FLAG _Flag, D3D11_USAGE _Usage);  // 원본이미지 없이 바로 생성
-    float GetWidth() { return m_Desc.Width; }
-    float GetHeight() { return m_Desc.Height; }
+    float GetWidth() const { return m_Desc.Width; }
+    float GetHeight() const { return m_Desc.Height; }
 
 private:
         virtual int Load(const wstring& _RelativePath) override;

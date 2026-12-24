@@ -9,13 +9,14 @@
 
 CCamera::CCamera()
 	: Component(COMPONENT_TYPE::CAMERA)
-	,m_Priority(-1)
-	,m_ProjType(PROJ_TYPE::ORTHOGRAPHIC)
-	,m_Width(0.f)
-	,m_Height(0.f)
-	,m_FOV(XM_PI /2.f)
-	,m_Far(10000.f)
-	,m_AspectRatio(0.f)
+	, m_Priority(-1)
+	, m_LayerMask(0xffffffff)
+	, m_ProjType(PROJ_TYPE::ORTHOGRAPHIC)
+	, m_Width(0.f)
+	, m_Height(0.f)
+	, m_FOV(XM_PI /2.f)
+	, m_Far(10000.f)
+	, m_AspectRatio(0.f)
 {
 	Vec2 Resolution = Device::GetInst()->GetResolution();
 
@@ -95,6 +96,28 @@ void CCamera::Render()
 	}
 }
 
+void CCamera::VisibleLayer(UINT _LayerIdx, bool _Visible)
+{
+	if (_LayerIdx >= MAX_LAYER)
+		return;
+
+	const UINT bit = 1u << _LayerIdx;
+	if (_Visible)
+		m_LayerMask |= bit;
+	else
+		m_LayerMask &= ~bit;
+}
+
+void CCamera::VisivleLayerAll()
+{
+	m_LayerMask = 0xffffffff;
+}
+
+void CCamera::VisibleLayerClear()
+{
+	m_LayerMask = 0x00000000;
+}
+
 void CCamera::SortObject()
 {
 	m_vecOpaque.clear();
@@ -107,6 +130,9 @@ void CCamera::SortObject()
 	// 32개의 레이어 반복
 	for (UINT i = 0; i < MAX_LAYER; ++i)
 	{
+		if ((m_LayerMask & (1 << i)) == 0)
+			continue;
+
 		pLayer = pCurLevel->GetLayer(i);
 
 		// 각 레이어에 들어있는 오브젝트 확인

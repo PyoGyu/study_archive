@@ -241,8 +241,10 @@ void AssetMgr::CreateEnginTexture()
 	pSprite->SetAtlas(pAtlasTex);
 	pSprite->SetLeftTop(Vec2(0.f, 0.f));
 	pSprite->SetSlice(Vec2(120.f, 130.f));
+	pSprite->SetOffset(Vec2(15.f, 20.f));
+	pSprite->SetBackgroundSize(Vec2(300.f, 300.f));
 
-	AddAsset(L"\\Sprite\\Link_Idle_s_0.sprite", pSprite.Get());
+	AddAsset(L"\\Sprite\\Link_Idle_S_0.sprite", pSprite.Get());
 }
 
 void AssetMgr::CreateEnginMaterial()

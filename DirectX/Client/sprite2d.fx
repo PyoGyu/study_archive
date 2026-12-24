@@ -1,4 +1,4 @@
-﻿#ifndef _SPRITE2D
+#ifndef _SPRITE2D
 #define _SPRITE2D
 
 #include "value.fx"
@@ -38,10 +38,21 @@ float4 PS_Sprite2D(VS_OUT _in) : SV_Target
 {
     float4 vColor = (float4) 0.f;
     
-    float2 UV = g_vec2_0 + _in.vUV * g_vec2_1;
+    float2 spriteUV = (_in.vUV - 0.5f) * g_vec2_3 + 0.5f;
+    spriteUV += float2(-g_vec2_2.x, g_vec2_2.y);
+
+    if (any(spriteUV < 0.f) || any(spriteUV >= 1.f))
+        discard;
     
     if (g_btex_0)
-        vColor = g_tex_0.Sample(g_Sam_1, _in.vUV);
+    {
+        uint width, height;
+        g_tex_0.GetDimensions(width, height);
+        float2 halfTexel = 0.5f / float2(width, height);
+        float2 UV = g_vec2_0 + spriteUV * g_vec2_1;
+        UV = clamp(UV, g_vec2_0 + halfTexel, g_vec2_0 + g_vec2_1 - halfTexel);
+        vColor = g_tex_0.SampleLevel(g_Sam_1, UV, 0.f);
+    }
     else
         vColor = float4(1.f, 0.f, 1.f, 1.f);
     
@@ -49,7 +60,7 @@ float4 PS_Sprite2D(VS_OUT _in) : SV_Target
         discard; // 파이프라인 중단
     
     return vColor;
-}
+} 
 
 
 

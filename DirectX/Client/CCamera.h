@@ -14,6 +14,7 @@ class CCamera :
 {
 private:
     int             m_Priority; // -1 : 미등록, 0 : 메인 카메라, 1 이상 : 서브 카메라
+    UINT            m_LayerMask;
     PROJ_TYPE       m_ProjType; // 투영방식
 
     float           m_Width; //  직교투영 범위
@@ -44,6 +45,10 @@ public:
     virtual void FinalTick() override;
     void Render();
 
+public:
+    void VisibleLayer(UINT _LayerIdx, bool _Visible);
+    void VisivleLayerAll();
+    void VisibleLayerClear();
     void SortObject();
 
 public:
