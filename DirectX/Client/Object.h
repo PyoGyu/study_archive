@@ -65,5 +65,14 @@ inline Ptr<T> Object::GetComponent()
         }
     }
 
+    // 스크립트는 따로 관리되므로 이어서 찾는다
+    for (size_t i = 0; i < m_vecScripts.size(); ++i)
+    {
+        if (pCom = dynamic_cast<T*>(m_vecScripts[i].Get()))
+        {
+            return pCom;
+        }
+    }
+
     return nullptr;
 }

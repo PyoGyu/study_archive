@@ -3,6 +3,8 @@
 
 #include "components.h"
 #include "scripts.h"
+#include "PlayerIdleState.h"
+#include "PlayerMoveState.h"
 
 #include "AssetMgr.h"
 
@@ -47,13 +49,32 @@ void LevelMgr::Init()
 	Ptr<Object> Parent = new Object;
 	Parent->SetName(L"Player");
 	Parent->AddComponent(new CTransform);
-	Parent->AddComponent(new CSpriteRender);
+	Parent->AddComponent(new CFlipbookRender);
 	Parent->AddComponent(new CPlayerScript);
 
 	Parent->Transform()->SetLocalPos(Vec3(0.f, 0.f, 400.f));
 	Parent->Transform()->SetLocalScale(Vec3(100.f, 100.f, 1.f));
 
-	Parent->GetComponent<CSpriteRender>()->SetSprite(FIND(ASprite, L"\\Sprite\\Link_Idle_S_0.sprite"));
+	Ptr<CFlipbookRender> pFlipbookRender = Parent->GetComponent<CFlipbookRender>();
+
+	// 0 ~ 3번 : Idle, 4 ~ 7번 : Move (방향은 PLAYER_DIR 순서)
+	const wstring strMotion[] = { L"Idle", L"Move" };
+	const wstring strDir[] = { L"S", L"W", L"N", L"E" };
+	for (const wstring& Motion : strMotion)
+	{
+		for (const wstring& Dir : strDir)
+		{
+			pFlipbookRender->AddFlipbook(FIND(AFlipbook, L"\\Flipbook\\Link_" + Motion + L"_" + Dir + L".flipbook"));
+		}
+	}
+
+	Ptr<CStateMachine> pStateMachine = new CStateMachine;
+	Parent->AddComponent(pStateMachine.Get());
+	pStateMachine->AddState(STATE_TYPE::IDLE, new PlayerIdleState);
+	pStateMachine->AddState(STATE_TYPE::MOVE, new PlayerMoveState);
+
+	// 바로 Enter 가 실행되므로 컴포넌트와 플립북을 모두 연결한 뒤에 호출해야 한다
+	pStateMachine->ChangeState(STATE_TYPE::IDLE);
 
 
 	// 2번 오브젝트

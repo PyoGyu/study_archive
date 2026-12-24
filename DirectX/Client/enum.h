@@ -120,6 +120,26 @@ enum class COMPONENT_TYPE
 	END,
 };
 
+// 상태머신이 관리하는 상태 종류
+enum class STATE_TYPE
+{
+	IDLE,
+	MOVE,
+
+	END,
+};
+
+// 플레이어가 바라보는 방향, 플립북 등록 순서(S, W, N, E)와 같아야 한다
+enum class PLAYER_DIR
+{
+	DOWN,
+	LEFT,
+	UP,
+	RIGHT,
+
+	END,
+};
+
 enum class DIR
 {
 	RIGHT,

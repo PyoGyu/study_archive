@@ -6,3 +6,4 @@
 #include "ATexture.h"
 
 #include "ASprite.h"
+#include "AFlipbook.h"

@@ -232,19 +232,43 @@ void AssetMgr::CreateEnginGraphicShader()
 
 void AssetMgr::CreateEnginTexture()
 {
-	Ptr<ATexture> pTexture = nullptr;
-	Ptr<ASprite> pSprite = nullptr;
-
 	Ptr<ATexture> pAtlasTex = Load<ATexture>(L"\\Texture\\link.png");
+	const Vec2 vSliceSize(120.f, 130.f);
 
-	pSprite = new ASprite;
-	pSprite->SetAtlas(pAtlasTex);
-	pSprite->SetLeftTop(Vec2(0.f, 0.f));
-	pSprite->SetSlice(Vec2(120.f, 130.f));
-	pSprite->SetOffset(Vec2(15.f, 20.f));
-	pSprite->SetBackgroundSize(Vec2(300.f, 300.f));
+	// 아틀라스의 행 순서와 같아야 한다 (동작 -> 방향)
+	const wstring strMotion[] = { L"Idle", L"Move" };
+	const wstring strDir[] = { L"S", L"W", L"N", L"E" };
+	const UINT iFrameCount[2][4] =
+	{
+		{ 3, 3, 1, 3 },     // Idle
+		{ 10, 10, 10, 10 }  // Move
+	};
 
-	AddAsset(L"\\Sprite\\Link_Idle_S_0.sprite", pSprite.Get());
+	for (UINT i = 0; i < 2; ++i)
+	{
+		for (UINT j = 0; j < 4; ++j)
+		{
+			UINT iRow = i * 4 + j;
+			wstring strName = L"Link_" + strMotion[i] + L"_" + strDir[j];
+			wstring strKey = L"\\Sprite\\" + strName + L"_";
+			Ptr<AFlipbook> pFlipbook = new AFlipbook;
+
+			for (UINT k = 0; k < iFrameCount[i][j]; ++k)
+			{
+				Ptr<ASprite> pSprite = new ASprite;
+				pSprite->SetAtlas(pAtlasTex);
+				pSprite->SetLeftTop(Vec2(k * vSliceSize.x, iRow * vSliceSize.y));
+				pSprite->SetSlice(vSliceSize);
+				pSprite->SetOffset(Vec2(15.f, 20.f));
+				pSprite->SetBackgroundSize(Vec2(300.f, 300.f));
+
+				AddAsset(strKey + to_wstring(k) + L".sprite", pSprite.Get());
+				pFlipbook->AddSprite(pSprite);
+			}
+
+			AddAsset(L"\\Flipbook\\" + strName + L".flipbook", pFlipbook.Get());
+		}
+	}
 }
 
 void AssetMgr::CreateEnginMaterial()

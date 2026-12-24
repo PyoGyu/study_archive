@@ -101,7 +101,8 @@ void CCamera::VisibleLayer(UINT _LayerIdx, bool _Visible)
 	if (_LayerIdx >= MAX_LAYER)
 		return;
 
-	const UINT bit = 1u << _LayerIdx;
+	//1 => 0000 0001 인데 _LayerIdx만큼 <<하니까 만약 index가 2이면 0000 0100 이렇게 사용 가능 
+	const UINT bit = 1 << _LayerIdx; 
 	if (_Visible)
 		m_LayerMask |= bit;
 	else

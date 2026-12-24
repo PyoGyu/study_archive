@@ -165,6 +165,7 @@ call ShaderCopy.bat</Command>
     <ClInclude Include="ALevel.h" />
     <ClInclude Include="AMaterial.h" />
     <ClInclude Include="AMesh.h" />
+    <ClInclude Include="AFlipbook.h" />
     <ClInclude Include="ASprite.h" />
     <ClInclude Include="Asset.h" />
     <ClInclude Include="AssetMgr.h" />
@@ -181,6 +182,11 @@ call ShaderCopy.bat</Command>
     <ClInclude Include="CRender.h" />
     <ClInclude Include="CRocketScript.h" />
     <ClInclude Include="CScript.h" />
+    <ClInclude Include="CStateMachine.h" />
+    <ClInclude Include="State.h" />
+    <ClInclude Include="PlayerIdleState.h" />
+    <ClInclude Include="PlayerMoveState.h" />
+    <ClInclude Include="CFlipbookRender.h" />
     <ClInclude Include="CSpriteRender.h" />
     <ClInclude Include="CTransform.h" />
     <ClInclude Include="define.h" />
@@ -210,6 +216,7 @@ call ShaderCopy.bat</Command>
     <ClCompile Include="ALevel.cpp" />
     <ClCompile Include="AMaterial.cpp" />
     <ClCompile Include="AMesh.cpp" />
+    <ClCompile Include="AFlipbook.cpp" />
     <ClCompile Include="ASprite.cpp" />
     <ClCompile Include="Asset.cpp" />
     <ClCompile Include="AssetMgr.cpp" />
@@ -223,6 +230,11 @@ call ShaderCopy.bat</Command>
     <ClCompile Include="CRender.cpp" />
     <ClCompile Include="CRocketScript.cpp" />
     <ClCompile Include="CScript.cpp" />
+    <ClCompile Include="CStateMachine.cpp" />
+    <ClCompile Include="State.cpp" />
+    <ClCompile Include="PlayerIdleState.cpp" />
+    <ClCompile Include="PlayerMoveState.cpp" />
+    <ClCompile Include="CFlipbookRender.cpp" />
     <ClCompile Include="CSpriteRender.cpp" />
     <ClCompile Include="CTransform.cpp" />
     <ClCompile Include="Device.cpp" />

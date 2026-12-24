@@ -4,3 +4,4 @@
 #include "CMeshRender.h"
 #include "CCamera.h"
 #include "CSpriteRender.h"
+#include "CFlipbookRender.h"

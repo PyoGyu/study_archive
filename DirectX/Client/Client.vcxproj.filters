@@ -82,6 +82,9 @@
     <Filter Include="7. Object\Component\Script">
       <UniqueIdentifier>{b162dfde-0a98-4981-bd40-265bd27a7db6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="7. Object\Component\Script\StateMachine">
+      <UniqueIdentifier>{0e6a4b52-91c7-4d3e-8f25-c3b7a1d94e68}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source">
       <UniqueIdentifier>{12c774c7-c9a1-4827-9c23-81b39971fbb5}</UniqueIdentifier>
     </Filter>
@@ -108,6 +111,9 @@
     </Filter>
     <Filter Include="6. Asset\6.Sprite">
       <UniqueIdentifier>{c873364d-47db-47a1-8bd7-91963bda3d28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6. Asset\7.Flipbook">
+      <UniqueIdentifier>{5d0c7c1e-3f0b-4a57-9a43-6e2b8f1d7c90}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -196,6 +202,18 @@
     <ClInclude Include="CPlayerScript.h">
       <Filter>Source</Filter>
     </ClInclude>
+    <ClInclude Include="CStateMachine.h">
+      <Filter>7. Object\Component\Script\StateMachine</Filter>
+    </ClInclude>
+    <ClInclude Include="State.h">
+      <Filter>7. Object\Component\Script\StateMachine</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerIdleState.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerMoveState.h">
+      <Filter>Source</Filter>
+    </ClInclude>
     <ClInclude Include="CCamera.h">
       <Filter>7. Object\Component\2. Camera</Filter>
     </ClInclude>
@@ -237,6 +255,12 @@
     </ClInclude>
     <ClInclude Include="CSpriteRender.h">
       <Filter>7. Object\Component\Render\2. SpriteRender</Filter>
+    </ClInclude>
+    <ClInclude Include="AFlipbook.h">
+      <Filter>6. Asset\7.Flipbook</Filter>
+    </ClInclude>
+    <ClInclude Include="CFlipbookRender.h">
+      <Filter>7. Object\Component\Render\3. FilpbookRender</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -306,6 +330,18 @@
     <ClCompile Include="CPlayerScript.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="CStateMachine.cpp">
+      <Filter>7. Object\Component\Script\StateMachine</Filter>
+    </ClCompile>
+    <ClCompile Include="State.cpp">
+      <Filter>7. Object\Component\Script\StateMachine</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerIdleState.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerMoveState.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="CCamera.cpp">
       <Filter>7. Object\Component\2. Camera</Filter>
     </ClCompile>
@@ -341,6 +377,12 @@
     </ClCompile>
     <ClCompile Include="CSpriteRender.cpp">
       <Filter>7. Object\Component\Render\2. SpriteRender</Filter>
+    </ClCompile>
+    <ClCompile Include="AFlipbook.cpp">
+      <Filter>6. Asset\7.Flipbook</Filter>
+    </ClCompile>
+    <ClCompile Include="CFlipbookRender.cpp">
+      <Filter>7. Object\Component\Render\3. FilpbookRender</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
