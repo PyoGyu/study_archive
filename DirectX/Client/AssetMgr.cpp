@@ -1,8 +1,7 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "AssetMgr.h"
 
-#include "AMesh.h"
-#include "AGraphicShader.h"
+#include "assets.h"
 
 AssetMgr::AssetMgr()
 {
@@ -19,6 +18,7 @@ void AssetMgr::Init()
 	CreateEnginMesh();
 	CreateEnginGraphicShader();
 	CreateEnginTexture();
+	CreateEnginMaterial();
 }
 
 void AssetMgr::CreateEnginMesh()
@@ -58,15 +58,23 @@ void AssetMgr::CreateEnginMesh()
 	vecIdx.clear();
 
 	v.vPos = Vec3(-0.5f, 0.5f, 0.f);
+	v.vColor = Vec4(1.f, 0.f, 0.f, 1.f);
+	v.vUV = Vec2(0.f, 0.f);
 	vecVtx.push_back(v);
 
 	v.vPos = Vec3(0.5f, 0.5f, 0.f);
+	v.vColor = Vec4(0.f, 1.f, 0.f, 1.f);
+	v.vUV = Vec2(1.f, 0.f);
 	vecVtx.push_back(v);
 
 	v.vPos = Vec3(0.5f, -0.5f, 0.f);
+	v.vColor = Vec4(0.f, 0.f, 1.f, 1.f);
+	v.vUV = Vec2(1.f, 1.f);
 	vecVtx.push_back(v);
 
 	v.vPos = Vec3(-0.5f, -0.5f, 0.f);
+	v.vColor = Vec4(0.f, 0.f, 0.f, 1.f);
+	v.vUV = Vec2(0.f, 1.f);
 	vecVtx.push_back(v);
 
 	vecIdx.push_back(0); vecIdx.push_back(1); vecIdx.push_back(2);
@@ -199,27 +207,91 @@ void AssetMgr::CreateEnginGraphicShader()
 
 	Ptr<AGraphicShader> pShader = nullptr;
 
-	// Test1Shader
+	// Std2DShader
 	pShader = new AGraphicShader;
-	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Test");
-	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Test");
+	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Std2D");
+	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Std2D");
 	pShader->SetRSType(RS_TYPE::CULL_NONE);
-	AddAsset(L"Test1Shader", pShader.Get());
+	AddAsset(L"Std2DShader", pShader.Get());
 
 	// Test2Shader
 	pShader = new AGraphicShader;
-	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Test");
-	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Test2");
-	//pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
-	AddAsset(L"Test2Shader", pShader.Get());
+	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Std2D");
+	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Std2D");
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	pShader->SetBSType(BS_TYPE::ALPHABLEND);
+	AddAsset(L"Std2DAlphaBlendShader", pShader.Get());
+
+	// Sprite2Shader
+	pShader = new AGraphicShader;
+	pShader->CreateVertexShader(L"\\Shader\\sprite2d.fx", "VS_Sprite2D");
+	pShader->CreatePixelShader(L"\\Shader\\sprite2d.fx", "PS_Sprite2D");
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	AddAsset(L"Sprite2DShader", pShader.Get());
 }
 
 void AssetMgr::CreateEnginTexture()
 {
-	Ptr<ATexture> pTexture = nullptr;
+	Ptr<ATexture> pAtlasTex = Load<ATexture>(L"\\Texture\\link.png");
+	const Vec2 vSliceSize(120.f, 130.f);
 
-	pTexture = new ATexture;
-	pTexture->Create(500.f, 500.f, DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE, D3D11_USAGE_DEFAULT);
-	AddAsset(L"BlackTexture", pTexture.Get());
+	// 아틀라스의 행 순서와 같아야 한다 (동작 -> 방향)
+	const wstring strMotion[] = { L"Idle", L"Move" };
+	const wstring strDir[] = { L"S", L"W", L"N", L"E" };
+	const UINT iFrameCount[2][4] =
+	{
+		{ 3, 3, 1, 3 },     // Idle
+		{ 10, 10, 10, 10 }  // Move
+	};
 
+	for (UINT i = 0; i < 2; ++i)
+	{
+		for (UINT j = 0; j < 4; ++j)
+		{
+			UINT iRow = i * 4 + j;
+			wstring strName = L"Link_" + strMotion[i] + L"_" + strDir[j];
+			wstring strKey = L"\\Sprite\\" + strName + L"_";
+			Ptr<AFlipbook> pFlipbook = new AFlipbook;
+
+			for (UINT k = 0; k < iFrameCount[i][j]; ++k)
+			{
+				Ptr<ASprite> pSprite = new ASprite;
+				pSprite->SetAtlas(pAtlasTex);
+				pSprite->SetLeftTop(Vec2(k * vSliceSize.x, iRow * vSliceSize.y));
+				pSprite->SetSlice(vSliceSize);
+				pSprite->SetOffset(Vec2(15.f, 20.f));
+				pSprite->SetBackgroundSize(Vec2(300.f, 300.f));
+
+				AddAsset(strKey + to_wstring(k) + L".sprite", pSprite.Get());
+				pFlipbook->AddSprite(pSprite);
+			}
+
+			AddAsset(L"\\Flipbook\\" + strName + L".flipbook", pFlipbook.Get());
+		}
+	}
+}
+
+void AssetMgr::CreateEnginMaterial()
+{
+	Ptr<AMaterial> pMtrl = nullptr;
+
+	// Std2D Material 생성
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"Std2DShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_MASK);
+	AddAsset(L"Std2DMtrl", pMtrl.Get());
+
+
+	// Test Material 생성
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"Std2DAlphaBlendShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_TRANSPARENT);
+	AddAsset(L"Std2DAlphaBlendMaterial", pMtrl.Get());
+
+
+	// SpriteRender 전용 재질
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"Sprite2DShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_MASK);
+	AddAsset(L"Sprite2DMtrl", pMtrl.Get());
 }

@@ -19,6 +19,10 @@ private:
     void SetPath(const wstring& _Path) { m_Path = _Path; }
 
 public:
+    virtual int Load(const wstring& _RelativePath) { return S_OK; }
+    virtual int Save(const wstring& _RelativePath) { return S_OK; }
+
+public:
     Asset(ASSET_TYPE _Type);
     virtual ~Asset();
 

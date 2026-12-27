@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "CCamMoveScript.h"
 
 #include "Object.h"
@@ -21,8 +21,8 @@ void CCamMoveScript::Tick()
 
 void CCamMoveScript::Move2D()
 {
-	Vec3 vPos = Transform()->GetPos();
-	Vec3 vRot = Transform()->GetRot();
+	Vec3 vPos = Transform()->GetLocalPos();
+	Vec3 vRot = Transform()->GetLocalRot();
 
 	if (KEY_DOWN(KEY::W))
 		vPos.y += DT * 200.f;
@@ -38,8 +38,8 @@ void CCamMoveScript::Move2D()
 	if (KEY_DOWN(KEY::E))
 		vRot.y -= DT * XM_PI;
 
-	Transform()->SetPos(vPos);
-	Transform()->SetRot(vRot);
+	Transform()->SetLocalPos(vPos);
+	Transform()->SetLocalRot(vRot);
 }
 
 void CCamMoveScript::Move3D()
@@ -47,8 +47,8 @@ void CCamMoveScript::Move3D()
 	Vec3 vFront = Transform()->GetDir(DIR::FRONT);
 	Vec3 vRight = Transform()->GetDir(DIR::RIGHT);
 
-	Vec3 vCurPos = Transform()->GetPos();
-	Vec3 vRot = Transform()->GetRot();
+	Vec3 vCurPos = Transform()->GetLocalPos();
+	Vec3 vRot = Transform()->GetLocalRot();
 
 	if (KEY_DOWN(KEY::W))
 		vCurPos += vFront * m_CamMoveSpeed * DT;
@@ -67,8 +67,8 @@ void CCamMoveScript::Move3D()
 		vRot.x += vDir.y * XM_PI * DT;
 	}
 
-	Transform()->SetPos(vCurPos);
-	Transform()->SetRot(vRot);
+	Transform()->SetLocalPos(vCurPos);
+	Transform()->SetLocalRot(vRot);
 }
 
 

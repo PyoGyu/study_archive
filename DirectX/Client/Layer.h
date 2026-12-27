@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Entity.h"
 
 #include "Object.h"
@@ -8,7 +8,11 @@ class Layer :
     public Entity
 {
 private:
-    vector<Ptr<Object>>     m_Objects;
+    
+    vector<Ptr<Object>>     m_ParentObjects; // 최상위 부모
+    vector<Ptr<Object>>     m_Objects; // Layer 소속 모든 물체
+
+    int                     m_LayerIdx;
 
 public:
     void Begin();
@@ -16,11 +20,17 @@ public:
     void FinalTick();
     void Render();
 public:
-    void AddObject(Ptr<Object> _Object) { m_Objects.push_back(_Object); }
+    void AddObject(Ptr<Object> _Object);
+    const vector<Ptr<Object>>& GetParentObjects() { return m_ParentObjects; }
+    const vector<Ptr<Object>>& GetObjects() { return m_Objects; }
+
+    // 매프레임마다 Layer 소속오브젝트들 등록받음
+    void RegisterObject(Ptr<Object> _Object) { m_Objects.push_back(_Object); }
 
 public:
     Layer();
     virtual ~Layer();
 
+    friend class ALevel;
 };
 

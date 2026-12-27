@@ -11,10 +11,7 @@ public:
 	T* Get() const { return m_Ptr; }
 	T** GetAdressOf() const { return &m_Ptr; }
 
-	T* operator->()
-	{
-		return m_Ptr;
-	}
+	T* operator->()	const { return m_Ptr;	}
 
 	void operator=(T* _Ptr)
 	{

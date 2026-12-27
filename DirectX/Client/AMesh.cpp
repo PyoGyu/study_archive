@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "AMesh.h"
 
 #include "Device.h"
@@ -44,6 +44,8 @@ int AMesh::Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCo
 	{
 		return E_FAIL;
 	}
+
+	return S_OK;
 }
 
 void AMesh::Binding()

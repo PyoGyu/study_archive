@@ -54,10 +54,13 @@ void Engine::Progress()
 	TimeMgr::GetInst()->Tick();
 
 	// 레벨 동작
-	LevelMgr::GetInst()->Progress();
+	if (nullptr != LevelMgr::GetInst()->GetCurrentLevel())
+	{
+		LevelMgr::GetInst()->Progress();
 
-	// 렌더링
-	RenderMgr::GetInst()->Progress();
+		// 렌더링
+		RenderMgr::GetInst()->Progress();
+	}	
 }
 
 void Engine::ChangWindowResolution(UINT _Width, UINT _Height)

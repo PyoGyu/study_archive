@@ -7,6 +7,7 @@ AGraphicShader::AGraphicShader()
 	: Asset(ASSET_TYPE::GRAPHICSHADER)
 	, m_Topology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST)
 	, m_RSType(RS_TYPE::CULL_BACK)
+	, m_BSType(BS_TYPE::DEFAULT)
 {
 }
 
@@ -37,7 +38,7 @@ int AGraphicShader::CreateVertexShader(const wstring& _Path, const string& _Func
 							  , nullptr, m_VS.GetAddressOf());
 
 	// 레이아웃 만들기(layout 정보 생성)
-	D3D11_INPUT_ELEMENT_DESC ElementDesc[2] = {};
+	D3D11_INPUT_ELEMENT_DESC ElementDesc[3] = {};
 
 	ElementDesc[0].SemanticName = "POSITION";
 	ElementDesc[0].AlignedByteOffset = 0;
@@ -55,8 +56,15 @@ int AGraphicShader::CreateVertexShader(const wstring& _Path, const string& _Func
 	ElementDesc[1].InstanceDataStepRate = 0;
 	ElementDesc[1].SemanticIndex = 0;
 
+	ElementDesc[2].SemanticName = "TEXCOORD";
+	ElementDesc[2].AlignedByteOffset = 28;
+	ElementDesc[2].Format = DXGI_FORMAT_R32G32_FLOAT;
+	ElementDesc[2].InputSlotClass = D3D11_INPUT_PER_VERTEX_DATA;
+	ElementDesc[2].InputSlot = 0;
+	ElementDesc[2].InstanceDataStepRate = 0;
+	ElementDesc[2].SemanticIndex = 0;
 
-	if (FAILED(DEVICE->CreateInputLayout(ElementDesc, 2
+	if (FAILED(DEVICE->CreateInputLayout(ElementDesc, 3
 		, m_VSBlob->GetBufferPointer(), m_VSBlob->GetBufferSize()
 		, m_Layout.GetAddressOf())))
 	{
@@ -107,4 +115,7 @@ void AGraphicShader::Binding()
 
 	// PixelShader 단계에서 사용할 함수를 설정
 	CONTEXT->PSSetShader(m_PS.Get(), nullptr, 0);
+
+	// BlendState
+	CONTEXT->OMSetBlendState(Device::GetInst()->GetBSState(m_BSType).Get(), nullptr, 0xffffffff);
 }

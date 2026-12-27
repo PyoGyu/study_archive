@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Asset.h"
 #include "Layer.h"
 
@@ -16,6 +16,8 @@ public:
 
 public:
     void AddObject(UINT _LayerIdx, Ptr<Object> _Object);
+    inline Ptr<Layer> GetLayer(int _Idx) { return m_Layer[_Idx]; }
+    void Deregister();
 
 public:
     ALevel();
