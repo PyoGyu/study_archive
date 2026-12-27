@@ -8,17 +8,20 @@
         "type": "tabs",
         "children": [
           {
-            "id": "a5e32f3a9b4b797d",
+            "id": "523d3b16617ee1f6",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "문제 풀이/1214.md",
+                "file": "memo.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "1214"
+              "title": "memo"
             }
           },
           {
@@ -27,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "수업.md",
+                "file": "문제 풀이/1217.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -35,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "수업"
+              "title": "1217"
             }
           },
           {
@@ -44,16 +47,19 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "문제 풀이/1219.md",
+                "file": "문제 풀이/1227.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "1219"
+              "title": "1227"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -115,7 +121,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300.5
+    "width": 300.5,
+    "collapsed": true
   },
   "right": {
     "id": "d63c6c3bcbfaea36",
@@ -221,22 +228,24 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "7759a93d1403f8b8",
+  "active": "6549c0a3fd09b8bb",
   "lastOpenFiles": [
-    "알고리즘 & 자료구조/연결 리스트(Linked List).md",
-    "알고리즘 & 자료구조/시간 복잡도.md",
-    "알고리즘 & 자료구조/정렬 알고리즘.md",
-    "수업.md",
-    "문제 풀이/1219.md",
-    "알고리즘 & 자료구조/vector.md",
-    "문제 풀이/1214.md",
     "문제 풀이/1217.md",
-    "문제 풀이",
+    "문제 풀이/1227.md",
+    "문제 풀이/1219.md",
+    "문제 풀이/1214.md",
+    "수업.md",
     "memo.md",
+    "문제 풀이",
+    "1217.md",
+    "1214.md",
     "형변환.md",
+    "알고리즘 & 자료구조/정렬 알고리즘.md",
     "오답노트/vector.md",
     "Todo.md",
     "무제.md",
+    "무제",
+    "알고리즘 & 자료구조/vector.md",
     "오답노트/양식.md",
     "오답노트/정적 멤버 변수, 함수.md",
     "오답노트/가상함수.md",
@@ -250,7 +259,6 @@
     "오답노트",
     "C++ 학습자료/클래스.md",
     "반복자.md",
-    "C++ 학습자료/전처리구문.md",
     "Image/LinkedList_.svg",
     "Image",
     "알고리즘 & 자료구조",
