@@ -36,6 +36,7 @@ private:
 
 public:
 	int Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode);
+	int Resize(UINT _Width, UINT _Height); // 창 크기에 맞춰 렌더타겟을 다시 만든다
 	void ClearTarget();
 	void Present() { m_SwapChain->Present(0, 0); }
 
@@ -47,6 +48,7 @@ public:
 private:
 	int CreateSwapChain();
 	int CreateBuffer();	
+	void SetRenderTarget();
 	int CreateConstBuffer();
 	int CreateRasterizerState();
 	int CreateBlendState();

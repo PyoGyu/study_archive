@@ -66,6 +66,10 @@ void CCamera::FinalTick()
 	// Perspective
 	else
 	{
+		// 창 크기가 바뀌어도 화면이 찌그러지지 않게 한다
+		Vec2 vResolution = Device::GetInst()->GetResolution();
+		m_AspectRatio = vResolution.x / vResolution.y;
+
 		m_matProj = XMMatrixPerspectiveFovLH(m_FOV, m_AspectRatio, 1.f, m_Far);
 
 	}	

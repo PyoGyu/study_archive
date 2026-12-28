@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "RenderMgr.h"
 #include "Device.h"
+#include "ImGuiMgr.h"
 
 RenderMgr::RenderMgr()
 {
@@ -23,6 +24,9 @@ void RenderMgr::Progress()
 
 	render_player();
 
+	// 게임 장면 위에 ImGui 를 그린다
+	render_editor();
+
 	// 백버퍼를 프론트 버퍼랑 교체 -> 프론트 버퍼를 화면에 출력
 	Device::GetInst()->Present();
 }
@@ -40,6 +44,7 @@ void RenderMgr::render_player()
 
 void RenderMgr::render_editor()
 {
+	ImGuiMgr::GetInst()->Progress();
 }
 
 void RenderMgr::RegisterCamera(UINT _Priority, Ptr<CCamera> _Cam)

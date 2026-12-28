@@ -10,10 +10,12 @@ private:
 
 public:
 	Ptr<ALevel> GetCurrentLevel() { return m_CurLevel; }
+	Ptr<Object> FindObject(const wstring& _Name) const;
+	void FindObjects(const wstring& _Name, vector<Ptr<Object>>& _Result) const;
 
-	public:
-		void Init();
-		void Progress(); // 1프레임 진행
-		void Render();		
+public:
+	void Init();
+	void Progress(); // 1프레임 진행
+	void Render();		
 };
 

@@ -46,16 +46,16 @@ void LevelMgr::Init()
 
 
 	// 1번 오브젝트
-	Ptr<Object> Parent = new Object;
-	Parent->SetName(L"Player");
-	Parent->AddComponent(new CTransform);
-	Parent->AddComponent(new CFlipbookRender);
-	Parent->AddComponent(new CPlayerScript);
+	Ptr<Object> pPlayer = new Object;
+	pPlayer->SetName(L"Player");
+	pPlayer->AddComponent(new CTransform);
+	pPlayer->AddComponent(new CFlipbookRender);
+	pPlayer->AddComponent(new CPlayerScript);
 
-	Parent->Transform()->SetLocalPos(Vec3(0.f, 0.f, 400.f));
-	Parent->Transform()->SetLocalScale(Vec3(100.f, 100.f, 1.f));
+	pPlayer->Transform()->SetLocalPos(Vec3(0.f, 0.f, 400.f));
+	pPlayer->Transform()->SetLocalScale(Vec3(100.f, 100.f, 1.f));
 
-	Ptr<CFlipbookRender> pFlipbookRender = Parent->GetComponent<CFlipbookRender>();
+	Ptr<CFlipbookRender> pFlipbookRender = pPlayer->GetComponent<CFlipbookRender>();
 
 	// 0 ~ 3번 : Idle, 4 ~ 7번 : Move (방향은 PLAYER_DIR 순서)
 	const wstring strMotion[] = { L"Idle", L"Move" };
@@ -69,7 +69,7 @@ void LevelMgr::Init()
 	}
 
 	Ptr<CStateMachine> pStateMachine = new CStateMachine;
-	Parent->AddComponent(pStateMachine.Get());
+	pPlayer->AddComponent(pStateMachine.Get());
 	pStateMachine->AddState(STATE_TYPE::IDLE, new PlayerIdleState);
 	pStateMachine->AddState(STATE_TYPE::MOVE, new PlayerMoveState);
 
@@ -78,24 +78,76 @@ void LevelMgr::Init()
 
 
 	// 2번 오브젝트
-	Ptr<Object> Child = new Object;
-	Child->SetName(L"SubPlayer");
-	Child->AddComponent(new CTransform);
-	Child->AddComponent(new CMeshRender);
+	Ptr<Object> pSubPlayer = new Object;
+	pSubPlayer->SetName(L"SubPlayer");
+	pSubPlayer->AddComponent(new CTransform);
+	pSubPlayer->AddComponent(new CMeshRender);
 
-	Child->Transform()->SetLocalPos(Vec3(5.f, 0.f, 0.f));
-	Child->Transform()->SetLocalScale(Vec3(2.f, 2.f, 1.f));
+	pSubPlayer->Transform()->SetLocalPos(Vec3(500.f, 0.f, 400.f));
+	pSubPlayer->Transform()->SetLocalScale(Vec3(200.f, 200.f, 1.f));
 
-	Child->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
-	Child->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
+	pSubPlayer->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
+	pSubPlayer->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
 
-	Parent->AddChild(Child);
-	m_CurLevel->AddObject(0, Parent);
+	m_CurLevel->AddObject(0, pPlayer);
+	m_CurLevel->AddObject(0, pSubPlayer);
 
 
 	// 레벨 플레이 시작
 	m_CurLevel->Begin();
 }
+
+static Ptr<Object> FindInHierarchy(const vector<Ptr<Object>>& _Objects,
+	const wstring& _Name, vector<Ptr<Object>>* _Result)
+{
+	for (size_t i = 0; i < _Objects.size(); ++i)
+	{
+		const Ptr<Object>& pObject = _Objects[i];
+		if (pObject->GetName() == _Name)
+		{
+			if (nullptr == _Result)
+				return pObject;
+
+			_Result->push_back(pObject);
+		}
+
+		Ptr<Object> pFound = FindInHierarchy(pObject->GetChild(), _Name, _Result);
+		if (nullptr != pFound.Get())
+			return pFound;
+	}
+
+	return nullptr;
+}
+
+Ptr<Object> LevelMgr::FindObject(const wstring& _Name) const
+{
+	if (nullptr == m_CurLevel.Get())
+		return nullptr;
+
+	for (UINT i = 0; i < MAX_LAYER; ++i)
+	{
+		Ptr<Layer> pLayer = m_CurLevel->GetLayer(i);
+		Ptr<Object> pFound = FindInHierarchy(pLayer->GetParentObjects(), _Name, nullptr);
+		if (nullptr != pFound.Get())
+			return pFound;
+	}
+
+	return nullptr;
+}
+
+void LevelMgr::FindObjects(const wstring& _Name, vector<Ptr<Object>>& _Result) const
+{
+	_Result.clear();
+	if (nullptr == m_CurLevel.Get())
+		return;
+
+	for (UINT i = 0; i < MAX_LAYER; ++i)
+	{
+		Ptr<Layer> pLayer = m_CurLevel->GetLayer(i);
+		FindInHierarchy(pLayer->GetParentObjects(), _Name, &_Result);
+	}
+}
+
 
 void LevelMgr::Progress()
 {

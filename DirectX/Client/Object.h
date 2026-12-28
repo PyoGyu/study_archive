@@ -30,6 +30,7 @@ class Object :
         void Render();
         void AddComponent(Ptr<Component> _Com);
 
+        const vector<Ptr<Component>>& GetComponents() const { return m_vecCom; }
         Ptr<Component> GetComponent(COMPONENT_TYPE _Type) const;
         Ptr<CTransform> Transform() const { return m_Trans; }
         Ptr<CRender> GetRender() const { return m_Render; }

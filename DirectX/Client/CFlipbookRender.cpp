@@ -11,6 +11,8 @@ CFlipbookRender::CFlipbookRender()
 	, m_Frame(0.f)
 	, m_Repeat(true)
 	, m_Playing(false)
+	, m_PlaySpeed(1.f)
+	, m_Paused(false)
 {
 	SetMesh(FIND(AMesh, L"RectMesh"));
 	SetMtrl(FIND(AMaterial, L"Sprite2DMtrl"));
@@ -62,14 +64,14 @@ void CFlipbookRender::Stop()
 
 void CFlipbookRender::FinalTick()
 {
-	if (!m_Playing || m_FPS <= 0.f)
+	if (!m_Playing || m_Paused || m_FPS <= 0.f)
 		return;
 
 	UINT SpriteCount = m_Flipbook->GetSpriteCount();
 	if (SpriteCount == 0)
 		return;
 
-	m_Frame += DT * m_FPS;
+	m_Frame += DT * m_FPS * m_PlaySpeed;
 
 	if (m_Frame < (float)SpriteCount)
 		return;

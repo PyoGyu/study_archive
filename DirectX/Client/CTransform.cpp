@@ -8,6 +8,7 @@
 CTransform::CTransform() 
 	: Component (COMPONENT_TYPE::TRNASFORM) 
 	, m_Scale(Vec3(1.f, 1.f, 1.f))
+	, m_IgnoreParentScale(false)
 	, m_Dir{}
 {
 	// 기본 방향값
@@ -55,6 +56,25 @@ void CTransform::FinalTick()
 	if (nullptr != GetOwner()->GetParent())
 	{
 		const Matrix& matParentWorld = GetOwner()->GetParent()->Transform()->GetWorldMat();
+
+		if (m_IgnoreParentScale)
+		{
+			// 부모 월드행렬에서 크기만 분해한다. 회전행렬의 각 행은 길이가 1 이므로, 행의 길이가 곧 크기이다
+			// 조상의 크기까지 누적된 값이다
+			float fX = Vec3(matParentWorld._11, matParentWorld._12, matParentWorld._13).Length();
+			float fY = Vec3(matParentWorld._21, matParentWorld._22, matParentWorld._23).Length();
+			float fZ = Vec3(matParentWorld._31, matParentWorld._32, matParentWorld._33).Length();
+
+			// 크기가 0 인 축은 역행렬을 만들 수 없으므로 상쇄하지 않는다
+			if (fX < 0.0001f) fX = 1.f;
+			if (fY < 0.0001f) fY = 1.f;
+			if (fZ < 0.0001f) fZ = 1.f;
+
+			// 크기의 역행렬을 부모 월드행렬 앞에 곱해서 부모의 크기를 상쇄시킨다
+			Matrix matParentScaleInv = XMMatrixInverse(nullptr, XMMatrixScaling(fX, fY, fZ));
+			m_matWorld *= matParentScaleInv;
+		}
+
 		m_matWorld *= matParentWorld;
 	}
 }

@@ -24,7 +24,7 @@ private:
 	// 현재 마우스 좌표에서 이전 마우스 좌표를 배면 방향을 알 수 있음
 
 public:
-	void Tick();
+	void Tick(bool _BlockKeyboard = false);
 	inline KEY_STATE GetKeyState(KEY _Key)	{ return m_vecKeyInfo[(int)_Key].State; }
 	Vec2 GetMousePos() { return m_MousePos; }
 	Vec2 GetMouseDir() { return m_MouseDir; }

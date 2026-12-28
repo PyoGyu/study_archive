@@ -76,12 +76,16 @@ KeyMgr::~KeyMgr()
 
 }
 
-void KeyMgr::Tick()
+void KeyMgr::Tick(bool _BlockKeyboard)
 {
 	for (int i = 0; i < (int)KEY::KEY_END; ++i)
 	{
 		// 키가 눌려있는지 검사
-		if (GetAsyncKeyState(KeyIndex[i]) & 0x8001)
+		bool bPressed = (GetAsyncKeyState(KeyIndex[i]) & 0x8001) != 0;
+		if (_BlockKeyboard && KeyIndex[i] != VK_LBUTTON && KeyIndex[i] != VK_RBUTTON)
+			bPressed = false;
+
+		if (bPressed)
 		{
 			// 이전에 눌린적이 있다
 			if (m_vecKeyInfo[i].bPressed)

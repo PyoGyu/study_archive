@@ -49,22 +49,7 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 		return E_FAIL;
 	} 	
 
-	// 렌더타겟, 깊이 타겟 출력 설정
-	// 렌더링 파이프라인 과정에서 마지막에 그림을 출력시킬 목적지 설정
-	m_Context->OMSetRenderTargets(1, m_RTV.GetAddressOf(), m_DSV.Get());
-
-	//Vec4 vColor = Vec4(1.f, 0.752941f, 0.796078f, 0.f);
-	//m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
-	//m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
-
-	// viewport 설정
-	m_Viewport.TopLeftX = 0;
-	m_Viewport.TopLeftY = 0;
-	m_Viewport.Width = m_Resolution.x;
-	m_Viewport.Height = m_Resolution.y;
-	m_Viewport.MinDepth = 0.f;
-	m_Viewport.MaxDepth = 1.f;
-	CONTEXT->RSSetViewports(1, &m_Viewport);
+	SetRenderTarget();
 
 	// 자주 사용할 레스터라이저 스테이트 4종류 생성
 	if (FAILED(CreateRasterizerState()))
@@ -88,6 +73,59 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 	{
 		return E_FAIL;
 	}
+
+	return S_OK;
+}
+
+void Device::SetRenderTarget()
+{
+	// 렌더타겟, 깊이 타겟 출력 설정
+	// 렌더링 파이프라인 과정에서 마지막에 그림을 출력시킬 목적지 설정
+	m_Context->OMSetRenderTargets(1, m_RTV.GetAddressOf(), m_DSV.Get());
+
+	//Vec4 vColor = Vec4(1.f, 0.752941f, 0.796078f, 0.f);
+	//m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
+	//m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
+
+	// viewport 설정
+	m_Viewport.TopLeftX = 0;
+	m_Viewport.TopLeftY = 0;
+	m_Viewport.Width = m_Resolution.x;
+	m_Viewport.Height = m_Resolution.y;
+	m_Viewport.MinDepth = 0.f;
+	m_Viewport.MaxDepth = 1.f;
+	CONTEXT->RSSetViewports(1, &m_Viewport);
+}
+
+int Device::Resize(UINT _Width, UINT _Height)
+{
+	// 초기화 전이거나, 최소화되어 크기가 없으면 무시
+	if (nullptr == m_SwapChain.Get() || 0 == _Width || 0 == _Height)
+		return S_OK;
+
+	if (_Width == (UINT)m_Resolution.x && _Height == (UINT)m_Resolution.y)
+		return S_OK;
+
+	// 백버퍼를 참조하는 곳이 남아있으면 ResizeBuffers 가 실패하므로 먼저 모두 해제한다
+	m_Context->OMSetRenderTargets(0, nullptr, nullptr);
+	m_RTV.Reset();
+	m_DSV.Reset();
+	m_RenderTarget.Reset();
+	m_DepthStencilTarget.Reset();
+
+	if (FAILED(m_SwapChain->ResizeBuffers(0, _Width, _Height, DXGI_FORMAT_UNKNOWN, 0)))
+	{
+		return E_FAIL;
+	}
+
+	m_Resolution = Vec2((float)_Width, (float)_Height);
+
+	if (FAILED(CreateBuffer()))
+	{
+		return E_FAIL;
+	}
+
+	SetRenderTarget();
 
 	return S_OK;
 }

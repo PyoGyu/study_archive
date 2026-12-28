@@ -8,6 +8,7 @@
 #include "LevelMgr.h"
 #include "RenderMgr.h"
 #include "PathMgr.h"
+#include "ImGuiMgr.h"
 #include "Entity.h"
 
 
@@ -41,6 +42,12 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 	LevelMgr::GetInst()->Init();
 	RenderMgr::GetInst()->Init();
 
+	if (FAILED(ImGuiMgr::GetInst()->Init()))
+	{
+		MessageBox(m_hWnd, L"ImGui 초기화 실패", L"엔진 초기화 실패", MB_OK);
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 
@@ -48,7 +55,8 @@ void Engine::Progress()
 {
 	// 관리자 동작 수행
 	// 키입력 이벤트 처리 -> KeyMgr
-	KeyMgr::GetInst()->Tick();
+	// ImGui 에 입력 중일 때는 게임이 키보드에 반응하지 않게 막는다
+	KeyMgr::GetInst()->Tick(ImGuiMgr::GetInst()->IsEditingText());
 
 	// 시간 동기화 -> TimeMgr
 	TimeMgr::GetInst()->Tick();

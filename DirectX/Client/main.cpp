@@ -5,6 +5,7 @@
 #include "framework.h"
 #include "Client.h"
 #include "Engine.h"
+#include "Device.h"
 #include "Entity.h"
 
 // 1. 미사일 스크립트 생성
@@ -23,6 +24,9 @@ HINSTANCE hInst;                                // 현재 인스턴스입니다.
 // 이 코드 모듈에 포함된 함수의 선언을 전달합니다:
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
+
+// ImGui Win32 백엔드의 메세지 처리 함수 (헤더에는 선언이 막혀있어서 직접 선언한다)
+extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 
 
@@ -136,6 +140,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE    hInstance,      // 프로세스 핸들
 //
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
+    // ImGui 가 메세지를 먼저 확인하고, 직접 처리한 메세지라면 여기서 종료한다
+    if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam))
+        return true;
+
     switch (message)
     {
     case WM_LBUTTONDOWN:
@@ -180,6 +188,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             default:
                 return DefWindowProc(hWnd, message, wParam, lParam);
             }
+        }
+        break;
+    case WM_SIZE:
+        // ImGui 와 게임이 창 전체에 그려지도록 렌더타겟을 창 크기에 맞춘다
+        if (FAILED(Device::GetInst()->Resize(LOWORD(lParam), HIWORD(lParam))))
+        {
+            MessageBox(hWnd, L"렌더타겟 크기 변경 실패", L"Device 오류", MB_OK);
+            DestroyWindow(hWnd);
         }
         break;
     case WM_PAINT:

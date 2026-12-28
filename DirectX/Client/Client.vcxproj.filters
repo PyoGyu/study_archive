@@ -37,6 +37,12 @@
     <Filter Include="7. Object">
       <UniqueIdentifier>{23d6b893-ded6-49ed-97b3-24a11bb4ceb3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="8. EditorUI">
+      <UniqueIdentifier>{a4e61d3b-27f8-4c05-b9d2-6e10c35f8a74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="8. EditorUI\1. ComponentUI">
+      <UniqueIdentifier>{c7d2f94e-5b13-4a86-9e70-3f81b6a2d05c}</UniqueIdentifier>
+    </Filter>
     <Filter Include="7. Object\Component">
       <UniqueIdentifier>{6117dc40-a94e-437a-a3e7-2bfd59adcbff}</UniqueIdentifier>
     </Filter>
@@ -97,6 +103,9 @@
     <Filter Include="4. Manager\6.PathMgr">
       <UniqueIdentifier>{95ddda5d-b9eb-4ea6-bc3f-268074b74f64}</UniqueIdentifier>
     </Filter>
+    <Filter Include="4. Manager\7.ImGuiMgr">
+      <UniqueIdentifier>{c7d2f0a4-6b1e-4d59-9e83-51fa08b7c26d}</UniqueIdentifier>
+    </Filter>
     <Filter Include="6. Asset\4.Texture">
       <UniqueIdentifier>{4369a2d9-20e5-4e39-9d0a-2b8a36bf0dbc}</UniqueIdentifier>
     </Filter>
@@ -114,6 +123,9 @@
     </Filter>
     <Filter Include="6. Asset\7.Flipbook">
       <UniqueIdentifier>{5d0c7c1e-3f0b-4a57-9a43-6e2b8f1d7c90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui">
+      <UniqueIdentifier>{e59ae7d0-c229-4a64-b011-a6c13b6d2061}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -238,6 +250,21 @@
     <ClInclude Include="PathMgr.h">
       <Filter>4. Manager\6.PathMgr</Filter>
     </ClInclude>
+    <ClInclude Include="ImGuiMgr.h">
+      <Filter>4. Manager\7.ImGuiMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="EditorUI.h">
+      <Filter>8. EditorUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Inspector.h">
+      <Filter>8. EditorUI</Filter>
+    </ClInclude>
+    <ClInclude Include="ComponentUI.h">
+      <Filter>8. EditorUI\1. ComponentUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Outliner.h">
+      <Filter>8. EditorUI</Filter>
+    </ClInclude>
     <ClInclude Include="CRocketScript.h">
       <Filter>Source</Filter>
     </ClInclude>
@@ -261,6 +288,30 @@
     </ClInclude>
     <ClInclude Include="CFlipbookRender.h">
       <Filter>7. Object\Component\Render\3. FilpbookRender</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imconfig.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_dx11.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_win32.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_internal.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_rectpack.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_textedit.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_truetype.h">
+      <Filter>ImGui</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -360,6 +411,21 @@
     <ClCompile Include="PathMgr.cpp">
       <Filter>4. Manager\6.PathMgr</Filter>
     </ClCompile>
+    <ClCompile Include="ImGuiMgr.cpp">
+      <Filter>4. Manager\7.ImGuiMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="EditorUI.cpp">
+      <Filter>8. EditorUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Inspector.cpp">
+      <Filter>8. EditorUI</Filter>
+    </ClCompile>
+    <ClCompile Include="ComponentUI.cpp">
+      <Filter>8. EditorUI\1. ComponentUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Outliner.cpp">
+      <Filter>8. EditorUI</Filter>
+    </ClCompile>
     <ClCompile Include="CCamMoveScript.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -383,6 +449,27 @@
     </ClCompile>
     <ClCompile Include="CFlipbookRender.cpp">
       <Filter>7. Object\Component\Render\3. FilpbookRender</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_demo.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_draw.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_dx11.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_win32.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_tables.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_widgets.cpp">
+      <Filter>ImGui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
