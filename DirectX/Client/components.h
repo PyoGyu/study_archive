@@ -5,3 +5,4 @@
 #include "CCamera.h"
 #include "CSpriteRender.h"
 #include "CFlipbookRender.h"
+#include "CCollider2D.h"

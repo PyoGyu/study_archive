@@ -7,6 +7,7 @@
 
 #include "TaskMgr.h"
 #include "AssetMgr.h"
+#include "CCollider2D.h"
 
 CPlayerScript::CPlayerScript()
 	: m_MoveDir(PLAYER_DIR::SOUTH)
@@ -16,6 +17,13 @@ CPlayerScript::CPlayerScript()
 
 CPlayerScript::~CPlayerScript()
 {
+}
+
+void CPlayerScript::Begin()
+{
+	Ptr<CCollider2D> pCollider = GetOwner()->GetComponent<CCollider2D>();
+	if (nullptr != pCollider.Get())
+		pCollider->OnBeginOverlap.AddDynamic(this, &CPlayerScript::BeginOverlap);
 }
 
 void CPlayerScript::Tick()
@@ -52,4 +60,7 @@ void CPlayerScript::Tick()
 	GetOwner()->Transform()->SetLocalRot(vRot);
 }
 
-
+void CPlayerScript::BeginOverlap(CCollider2D* _Other)
+{
+	int a = 0;
+}

@@ -28,6 +28,7 @@ private:
 	// Rendering Pipeline 의 특정 단계에 영향을 줌
 	ComPtr<ID3D11RasterizerState>	m_RS[(UINT)RS_TYPE::END];
 	ComPtr<ID3D11BlendState>		m_BS[(UINT)BS_TYPE::END];
+	ComPtr<ID3D11DepthStencilState>	m_DS[(UINT)DS_TYPE::END];
 	
 	// 상수버퍼
 	Ptr<ConstBuffer>					m_CB[(UINT)CB_TYPE::END];
@@ -52,12 +53,14 @@ private:
 	int CreateConstBuffer();
 	int CreateRasterizerState();
 	int CreateBlendState();
+	int CreateDepthStencilState();
 	int CreateSampler();
 
 public:
 	Ptr<ConstBuffer> GetConstBuffer(CB_TYPE _Type) { return m_CB[(UINT)_Type]; }
 	ComPtr<ID3D11RasterizerState> GetRSState(RS_TYPE _Type) { return m_RS[(UINT)_Type]; }
 	ComPtr<ID3D11BlendState> GetBSState(BS_TYPE _Type) { return m_BS[(UINT)_Type]; }
+	ComPtr<ID3D11DepthStencilState> GetDSState(DS_TYPE _Type) { return m_DS[(UINT)_Type]; }
 };
 
 #define DEVICE Device::GetInst()->GetDevice()

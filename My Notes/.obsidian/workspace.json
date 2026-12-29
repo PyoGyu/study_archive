@@ -242,8 +242,8 @@
           }
         ],
         "direction": "vertical",
-        "x": -852,
-        "y": 47,
+        "x": -1170,
+        "y": 28,
         "width": 821,
         "height": 969,
         "maximize": false,
@@ -251,10 +251,10 @@
       }
     ]
   },
-  "active": "7759a93d1403f8b8",
+  "active": "523d3b16617ee1f6",
   "lastOpenFiles": [
-    "수업.md",
     "문제 풀이/1227.md",
+    "수업.md",
     "문제 풀이/1217.md",
     "memo.md",
     "알고리즘 & 자료구조/시간 복잡도.md",

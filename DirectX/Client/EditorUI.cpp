@@ -1,11 +1,8 @@
 ﻿#include "pch.h"
 #include "EditorUI.h"
 
-ULONGLONG EditorUI::g_NextID = 0;
-
 EditorUI::EditorUI(const string& _Title)
-	: m_ID(g_NextID++)
-	, m_Active(true)
+	:  m_Active(true)
 	, m_Parent(nullptr)
 {
 	SetTitle(_Title);
@@ -28,7 +25,7 @@ void EditorUI::ClearChild()
 void EditorUI::SetTitle(const string& _Title)
 {
 	m_Title = _Title;
-	m_FullName = m_Title + "##" + to_string(m_ID);
+	m_FullName = m_Title + "##" + to_string(GetID());
 }
 
 void EditorUI::AddChild(Ptr<EditorUI> _Child)

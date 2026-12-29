@@ -4,6 +4,10 @@
 #include "ImGuiMgr.h"
 #include "Object.h"
 
+#include "TimeMgr.h"
+#include "AssetMgr.h"
+#include <algorithm>
+
 RenderMgr::RenderMgr()
 {
 }
@@ -14,6 +18,46 @@ RenderMgr::~RenderMgr()
 
 void RenderMgr::Init()
 {
+	m_DebugObject = new Object;
+	m_DebugObject->SetName(L"DebugObject");
+	m_DebugObject->AddComponent(new CTransform);
+	m_DebugObject->AddComponent(new CMeshRender);
+	m_DebugMesh[(UINT)DEBUG_SHAPE::RECT] = FIND(AMesh, L"DebugRectMesh");
+	m_DebugMesh[(UINT)DEBUG_SHAPE::CIRCLE] = FIND(AMesh, L"DebugCircleMesh");
+	m_DebugObject->GetRender()->SetMtrl(FIND(AMaterial, L"DebugRectMtrl"));
+}
+
+void RenderMgr::DrawDebugShape(DEBUG_SHAPE _Shape, const Matrix& _World, const Vec4& _Color, float _Duration)
+{
+	if ((UINT)_Shape >= (UINT)DEBUG_SHAPE::END || nullptr == m_DebugMesh[(UINT)_Shape].Get())
+		return;
+
+	m_vecDebugShape.push_back({ _Shape, _World, _Color, _Duration });
+}
+
+void RenderMgr::render_debug()
+{
+	if (!m_vecCam.empty() && nullptr != m_vecCam[0].Get())
+	{
+		for (size_t i = 0; i < m_vecDebugShape.size(); ++i)
+		{
+			tDebugShape& debug = m_vecDebugShape[i];
+			m_DebugObject->GetRender()->SetMesh(m_DebugMesh[(UINT)debug.Shape]);
+			m_DebugObject->Transform()->SetWorldMat(debug.matWorld);
+			m_DebugObject->GetRender()->GetMtrl()->SetScalarParam(SCALAR_PARAM::VEC4_0, &debug.vColor);
+			m_DebugObject->Render();
+		}
+	}
+
+	const float fDT = DT;
+	for (tDebugShape& debug : m_vecDebugShape)
+		debug.fRemainTime -= fDT;
+
+	m_vecDebugShape.erase(std::remove_if(m_vecDebugShape.begin(), m_vecDebugShape.end(),
+		[](const tDebugShape& _Debug)
+		{
+			return _Debug.fRemainTime <= 0.f;
+		}), m_vecDebugShape.end());
 }
 
 void RenderMgr::Progress()
@@ -24,6 +68,7 @@ void RenderMgr::Progress()
 	Device::GetInst()->ClearTarget();
 
 	render_player();
+	render_debug();
 
 	// 게임 장면 위에 ImGui 를 그린다
 	render_editor();

@@ -8,9 +8,6 @@ class EditorUI :
 	public Entity
 {
 private:
-	static ULONGLONG		g_NextID;	// 다음에 생성될 UI 의 ID
-
-	const ULONGLONG			m_ID;		// UI 마다 다른 고유 ID
 	string					m_Title;	// 화면에 표시되는 제목 (UTF-8)
 	string					m_FullName;	// 제목에 고유 ID 를 붙인 ImGui 의 ID
 	bool					m_Active;	// false 면 자식까지 표시하지 않는다
@@ -19,7 +16,6 @@ private:
 	vector<Ptr<EditorUI>>	m_vecChild;	// 자식 UI 들을 가리킴
 
 public:
-	GET(ULONGLONG, ID);
 	GET(string, Title);
 	void SetTitle(const string& _Title);
 

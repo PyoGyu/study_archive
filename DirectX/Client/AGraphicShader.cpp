@@ -8,6 +8,7 @@ AGraphicShader::AGraphicShader()
 	, m_Topology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST)
 	, m_RSType(RS_TYPE::CULL_BACK)
 	, m_BSType(BS_TYPE::DEFAULT)
+	, m_DSType(DS_TYPE::LESS)
 {
 }
 
@@ -115,6 +116,9 @@ void AGraphicShader::Binding()
 
 	// PixelShader 단계에서 사용할 함수를 설정
 	CONTEXT->PSSetShader(m_PS.Get(), nullptr, 0);
+
+	// DepthStencilState
+	CONTEXT->OMSetDepthStencilState(Device::GetInst()->GetDSState(m_DSType).Get(), 0);
 
 	// BlendState
 	CONTEXT->OMSetBlendState(Device::GetInst()->GetBSState(m_BSType).Get(), nullptr, 0xffffffff);

@@ -6,6 +6,7 @@
 #include "TimeMgr.h"
 #include "AssetMgr.h"
 #include "LevelMgr.h"
+#include "CollisionMgr.h"
 #include "TaskMgr.h"
 #include "RenderMgr.h"
 #include "PathMgr.h"
@@ -66,6 +67,7 @@ void Engine::Progress()
 	if (nullptr != LevelMgr::GetInst()->GetCurrentLevel())
 	{
 		LevelMgr::GetInst()->Progress();
+		CollisionMgr::GetInst()->Progress();
 
 		// 렌더링
 		RenderMgr::GetInst()->Progress();

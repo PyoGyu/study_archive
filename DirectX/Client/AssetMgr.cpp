@@ -88,6 +88,11 @@ void AssetMgr::CreateEnginMesh()
 	AddAsset(L"RectMesh", pMesh.Get());
 	}
 
+	UINT arrDebugIdx[] = { 0, 1, 2, 3, 0 };
+	pMesh = new AMesh;
+	pMesh->Create(vecVtx.data(), vecVtx.size(), arrDebugIdx, 5);
+	AddAsset(L"DebugRectMesh", pMesh.Get());
+
 	// circleMesh
 	vecVtx.clear();
 	vecIdx.clear();
@@ -130,6 +135,15 @@ void AssetMgr::CreateEnginMesh()
 
 	// 에셋매니저에 등록
 	AddAsset(L"CircleMesh", pMesh.Get());
+
+	vecIdx.clear();
+	for (UINT i = 1; i <= (UINT)PolyCount; ++i)
+		vecIdx.push_back(i);
+	vecIdx.push_back(1);
+
+	pMesh = new AMesh;
+	pMesh->Create(vecVtx.data(), vecVtx.size(), vecIdx.data(), vecIdx.size());
+	AddAsset(L"DebugCircleMesh", pMesh.Get());
 
 	// rocket
 	{
@@ -213,6 +227,16 @@ void AssetMgr::CreateEnginGraphicShader()
 	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_Std2D");
 	pShader->SetRSType(RS_TYPE::CULL_NONE);
 	AddAsset(L"Std2DShader", pShader.Get());
+
+	// DebugRendering Shader
+	pShader = new AGraphicShader;
+	pShader->CreateVertexShader(L"\\Shader\\std2d.fx", "VS_Std2D");
+	pShader->CreatePixelShader(L"\\Shader\\std2d.fx", "PS_DebugRect");
+	pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	pShader->SetBSType(BS_TYPE::ALPHABLEND);
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	pShader->SetDSType(DS_TYPE::NO_TEST_NO_WRITE);
+	AddAsset(L"DebugRectShader", pShader.Get());
 
 	// Test2Shader
 	pShader = new AGraphicShader;
@@ -312,6 +336,10 @@ void AssetMgr::CreateEnginMaterial()
 	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_MASK);
 	AddAsset(L"Std2DMtrl", pMtrl.Get());
 
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"DebugRectShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_OPAQUE);
+	AddAsset(L"DebugRectMtrl", pMtrl.Get());
 
 	// Test Material 생성
 	pMtrl = new AMaterial;

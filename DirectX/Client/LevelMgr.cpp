@@ -6,6 +6,7 @@
 #include "PlayerState.h"
 
 #include "AssetMgr.h"
+#include "CollisionMgr.h"
 
 LevelMgr::LevelMgr()
 {
@@ -34,7 +35,7 @@ void LevelMgr::Init()
 
 	// 카메라를 메인카메라로 지정
 	p_Object->GetComponent<CCamera>()->SetPriority(0);
-	p_Object->GetComponent<CCamera>()->SetProjType(PROJ_TYPE::PERSPECTIVE);
+	p_Object->GetComponent<CCamera>()->SetProjType(PROJ_TYPE::ORTHOGRAPHIC);
 	p_Object->GetComponent<CCamera>()->SetFar(10000.f);
 
 	m_CurLevel->AddObject(0, p_Object);
@@ -45,16 +46,22 @@ void LevelMgr::Init()
 
 
 	// 1번 오브젝트
-	Ptr<Object> pPlayer = new Object;
-	pPlayer->SetName(L"Player");
-	pPlayer->AddComponent(new CTransform);
-	pPlayer->AddComponent(new CFlipbookRender);
-	pPlayer->AddComponent(new CPlayerScript);
+	Ptr<Object> Parent = new Object;
+	Parent->SetName(L"Player");
+	Parent->AddComponent(new CTransform);
+	Parent->AddComponent(new CCollider2D);
+	Parent->AddComponent(new CFlipbookRender);
+	Parent->AddComponent(new CPlayerScript);
 
-	pPlayer->Transform()->SetLocalPos(Vec3(0.f, 0.f, 400.f));
-	pPlayer->Transform()->SetLocalScale(Vec3(100.f, 100.f, 1.f));
+	Ptr<CStateMachine> pStateMachine = new CStateMachine;
+	Parent->AddComponent(pStateMachine.Get());
+	pStateMachine->AddState(STATE_TYPE::IDLE, new Idle);
+	pStateMachine->AddState(STATE_TYPE::MOVE, new Move);
 
-	Ptr<CFlipbookRender> pFlipbookRender = pPlayer->GetComponent<CFlipbookRender>();
+	Parent->Transform()->SetLocalPos(Vec3(0.f, 0.f, 400.f));
+	Parent->Transform()->SetLocalScale(Vec3(100.f, 100.f, 1.f));
+
+	Ptr<CFlipbookRender> pFlipbookRender = Parent->GetComponent<CFlipbookRender>();
 
 	// 0 ~ 3번 : Idle, 4 ~ 7번 : Move (방향은 PLAYER_DIR 순서)
 	const wstring strMotion[] = { L"Idle", L"Move" };
@@ -65,43 +72,40 @@ void LevelMgr::Init()
 		{
 			pFlipbookRender->AddFlipbook(FIND(AFlipbook, L"\\Flipbook\\Link_" + Motion + L"_" + Dir + L".flipbook"));
 		}
-	}
-
-	Ptr<CStateMachine> pStateMachine = new CStateMachine;
-	pPlayer->AddComponent(pStateMachine.Get());
-	pStateMachine->AddState(STATE_TYPE::IDLE, new Idle);
-	pStateMachine->AddState(STATE_TYPE::MOVE, new Move);
+	}	
 
 	// 바로 Enter 가 실행되므로 컴포넌트와 플립북을 모두 연결한 뒤에 호출해야 한다
 	pStateMachine->ChangeState(STATE_TYPE::IDLE);
 
 
 	// 2번 오브젝트
-	Ptr<Object> pSubPlayer = new Object;
-	pSubPlayer->SetName(L"SubPlayer");
-	pSubPlayer->AddComponent(new CTransform);
-	pSubPlayer->AddComponent(new CMeshRender);
+	Ptr<Object> Child = new Object;
+	Child->SetName(L"SubPlayer");
+	Child->AddComponent(new CTransform);
+	Child->AddComponent(new CMeshRender);
 
-	pSubPlayer->Transform()->SetLocalPos(Vec3(500.f, 0.f, 400.f));
-	pSubPlayer->Transform()->SetLocalScale(Vec3(200.f, 200.f, 1.f));
+	Child->Transform()->SetLocalPos(Vec3(500.f, 0.f, 400.f));
+	Child->Transform()->SetLocalScale(Vec3(200.f, 200.f, 1.f));
 
-	pSubPlayer->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
-	pSubPlayer->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
+	Child->GetRender()->SetMesh(FIND(AMesh, L"RectMesh"));
+	Child->GetRender()->SetMtrl(FIND(AMaterial, L"Std2DMtrl"));
 
-	m_CurLevel->AddObject(0, pPlayer);
-	m_CurLevel->AddObject(0, pSubPlayer);
+	m_CurLevel->AddObject(0, Parent);
+	m_CurLevel->AddObject(0, Child);
 
 	Ptr<Object> pMonster = new Object;
 	pMonster->SetName(L"Monster");
 	pMonster->AddComponent(new CTransform);
+	pMonster->AddComponent(new CCollider2D);
 	pMonster->AddComponent(new CSpriteRender);
 	pMonster->AddComponent(new CMonsterScript);
 	pMonster->Transform()->SetLocalPos(Vec3(-250.f, 120.f, 400.f));
-	pMonster->Transform()->SetLocalScale(pPlayer->Transform()->GetLocalScale());
-	pMonster->GetRender()->SetMtrl(pPlayer->GetRender()->GetMtrl());
+	pMonster->Transform()->SetLocalScale(Parent->Transform()->GetLocalScale());
+	pMonster->GetRender()->SetMtrl(Parent->GetRender()->GetMtrl());
 	pMonster->GetComponent<CSpriteRender>()->SetSprite(FIND(ASprite, L"\\Sprite\\Link_Idle_E_0.sprite"));
 	m_CurLevel->AddObject(MONSTER_LAYER, pMonster);
 
+	CollisionMgr::GetInst()->SetLayerCollision(Parent->GetLayerIdx(), pMonster->GetLayerIdx());
 
 	// 레벨 플레이 시작
 	m_CurLevel->Begin();

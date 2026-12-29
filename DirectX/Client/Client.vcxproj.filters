@@ -310,9 +310,21 @@
     <ClInclude Include="ImGui\imstb_truetype.h">
       <Filter>ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="TaskMgr.h" />
-    <ClInclude Include="CEffectScript.h" />
-    <ClInclude Include="CMonsterScript.h" />
+    <ClInclude Include="CollisionMgr.h">
+      <Filter>4. Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="CCollider2D.h">
+      <Filter>7. Object\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CEffectScript.h">
+      <Filter>7. Object\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CMonsterScript.h">
+      <Filter>7. Object\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="TaskMgr.h">
+      <Filter>4. Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -468,9 +480,21 @@
     <ClCompile Include="ImGui\imgui_widgets.cpp">
       <Filter>ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="TaskMgr.cpp" />
-    <ClCompile Include="CEffectScript.cpp" />
-    <ClCompile Include="CMonsterScript.cpp" />
+    <ClCompile Include="CollisionMgr.cpp">
+      <Filter>4. Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CCollider2D.cpp">
+      <Filter>7. Object\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CEffectScript.cpp">
+      <Filter>7. Object\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CMonsterScript.cpp">
+      <Filter>7. Object\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="TaskMgr.cpp">
+      <Filter>4. Manager</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

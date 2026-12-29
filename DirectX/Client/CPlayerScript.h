@@ -24,7 +24,9 @@ public:
     GET_SET(float, MoveSpeed);
 
 public:
+    virtual void Begin() override;
     virtual void Tick() override;
+    virtual void BeginOverlap(CCollider2D* _Other) override;
 
 public:
     CPlayerScript();

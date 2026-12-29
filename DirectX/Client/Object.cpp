@@ -4,6 +4,7 @@
 #include "LevelMgr.h"
 #include "ALevel.h"
 #include "Layer.h"
+#include "CollisionMgr.h"
 
 Object::Object()
 	: m_Parent(nullptr)
@@ -73,8 +74,20 @@ void Object::Tick()
 
 void Object::FinalTick()
 {
-	if (m_Dead)
+	if (m_Dead) 
+	{
+		// Register dead colliders only to finish existing overlaps before collection.
+		for (size_t i = 0; i < m_vecCom.size(); ++i)
+		{
+			if (m_vecCom[i]->GetType() == COMPONENT_TYPE::COLLIDER2D)
+				CollisionMgr::GetInst()->RegisterCollider(m_LayerIdx, static_cast<CCollider2D*>(m_vecCom[i].Get()));
+		}
+
+		for (size_t i = 0; i < m_vecChild.size(); ++i)
+			m_vecChild[i]->FinalTick();
+
 		return;
+	}
 
 	for (size_t i = 0; i < m_vecCom.size(); ++i)
 	{

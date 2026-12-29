@@ -62,6 +62,12 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 		return E_FAIL;
 	}
 
+	// 자주 사용하는 DepthStencilState 6종류 만들기
+	if (FAILED(CreateDepthStencilState()))
+	{
+		return E_FAIL;
+	}
+
 	// 자주 사용할 샘플러 제작해두기
 	if (FAILED(CreateSampler()))
 	{
@@ -322,6 +328,40 @@ int Device::CreateBlendState()
 
 	return S_OK;
 }
+
+int Device::CreateDepthStencilState()
+{
+	// Direct3D default: LESS, depth writes enabled, stencil disabled.
+	m_DS[(UINT)DS_TYPE::LESS] = nullptr;
+
+	CD3D11_DEPTH_STENCIL_DESC Desc(D3D11_DEFAULT);
+
+	Desc.DepthFunc = D3D11_COMPARISON_GREATER;
+	if (FAILED(DEVICE->CreateDepthStencilState(&Desc, m_DS[(UINT)DS_TYPE::GREATER].GetAddressOf())))
+		return E_FAIL;
+
+	Desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+	if (FAILED(DEVICE->CreateDepthStencilState(&Desc, m_DS[(UINT)DS_TYPE::LESS_EQUAL].GetAddressOf())))
+		return E_FAIL;
+
+	// Keep depth enabled so that an unconditional pass still writes depth.
+	Desc.DepthFunc = D3D11_COMPARISON_ALWAYS;
+	if (FAILED(DEVICE->CreateDepthStencilState(&Desc, m_DS[(UINT)DS_TYPE::NO_TEST].GetAddressOf())))
+		return E_FAIL;
+
+	Desc.DepthFunc = D3D11_COMPARISON_LESS;
+	Desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
+	if (FAILED(DEVICE->CreateDepthStencilState(&Desc, m_DS[(UINT)DS_TYPE::NO_WRITE].GetAddressOf())))
+		return E_FAIL;
+
+	Desc.DepthEnable = FALSE;
+	Desc.DepthFunc = D3D11_COMPARISON_ALWAYS;
+	if (FAILED(DEVICE->CreateDepthStencilState(&Desc, m_DS[(UINT)DS_TYPE::NO_TEST_NO_WRITE].GetAddressOf())))
+		return E_FAIL;
+
+	return S_OK;
+}
+
 
 int Device::CreateSampler()
 {

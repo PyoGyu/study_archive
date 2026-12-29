@@ -5,6 +5,7 @@
 #include "CEffectScript.h"
 #include "AssetMgr.h"
 #include "LevelMgr.h"
+#include "RenderMgr.h"
 #include "TaskMgr.h"
 #include <cmath>
 
@@ -144,7 +145,13 @@ void CMissileScript::Tick()
 		}
 	}
 
-	Transform()->SetLocalPos(vPos + m_MoveDir * fStep);
+	vPos += m_MoveDir * fStep;
+	Transform()->SetLocalPos(vPos);
+
+	float fDiameter = m_DetectRange * 2.f;
+	Matrix matWorld = XMMatrixScaling(fDiameter, fDiameter, 1.f) * XMMatrixTranslationFromVector(vPos);
+	RenderMgr::GetInst()->DrawDebugShape(DEBUG_SHAPE::CIRCLE, matWorld, Vec4(0.f, 0.f, 1.f, 1.f));
+
 
 	// The missile sprite points along local +Y.
 	if (m_MoveDir.x != 0.f || m_MoveDir.y != 0.f)

@@ -30,6 +30,7 @@ public:
     Vec3 GetWorldDir(DIR _Type) const { return m_WorldDir[(UINT)_Type]; }
     Vec3 GetDir(DIR _Type) const { return GetLocalDir(_Type); }
 
+    void SetWorldMat(const Matrix& _World) { m_matWorld = _World; }
     const Matrix& GetWorldMat() { return m_matWorld; }
 
 public:
