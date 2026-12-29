@@ -20,6 +20,7 @@
 #define GET_SET(Type, MemName) GET(Type, MemName) SET(Type, MemName)
 
 #define MAX_LAYER 32
+#define MONSTER_LAYER 2
 
 typedef Vector2 Vec2;
 typedef Vector3 Vec3;

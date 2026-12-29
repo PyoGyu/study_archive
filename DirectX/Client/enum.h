@@ -95,7 +95,7 @@ enum class ASSET_TYPE
 	TEXTURE,
 	MATERIAL,
 	SPRITE,
-	FILPBOOK,
+	FLIPBOOK,
 	SOUND,
 	LEVEL,
 
@@ -105,13 +105,13 @@ enum class ASSET_TYPE
 
 enum class COMPONENT_TYPE
 {
-	TRNASFORM,
+	TRANSFORM,
 	CAMERA,
 	COLLIDER2D,
 
 	MESH_RENDER,
 	SPRITE_RENDER,
-	FILPBOOK_RENDER,
+	FLIPBOOK_RENDER,
 	TILE_RENDER,
 	PARTICLE_RENDER,
 
@@ -125,17 +125,6 @@ enum class STATE_TYPE
 {
 	IDLE,
 	MOVE,
-
-	END,
-};
-
-// 플레이어가 바라보는 방향, 플립북 등록 순서(S, W, N, E)와 같아야 한다
-enum class PLAYER_DIR
-{
-	DOWN,
-	LEFT,
-	UP,
-	RIGHT,
 
 	END,
 };
@@ -162,6 +151,28 @@ enum class BS_TYPE
 	DEFAULT,	// (Src x 1) + (Dest x 0)
 	ALPHABLEND, // (SrcRGB x SrcA) + DestRGB x (1 - SrcA)
 	ONE_ONE,    // (SrcRGB x 1) + (Dest x 1)
+
+	END,
+};
+
+enum class DEBUG_SHAPE
+{
+	CIRCLE,
+	RECT,
+	SPHERE,
+	CUBE,
+
+	END,
+};
+
+enum class DS_TYPE
+{
+	LESS,
+	GREATER,
+	LESS_EQUAL,
+	NO_TEST,
+	NO_WRITE,
+	NO_TEST_NO_WRITE,
 
 	END,
 };
@@ -206,6 +217,17 @@ enum class TEX_PARAM
 	TEX_7,
 
 	TEX_END,
+};
+
+enum class TASK_TYPE
+{
+	CREATE_OBJECT,
+	DELETE_OBJECT,
+	LEVEL_CHANGE,
+	ADD_CHILD,
+	DISCONNECT_CHILD,
+
+	END,
 };
 
 enum class RENDER_DOMAIN

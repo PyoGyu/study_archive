@@ -175,14 +175,16 @@ call ShaderCopy.bat</Command>
     <ClInclude Include="ATexture.h" />
     <ClInclude Include="CCamera.h" />
     <ClInclude Include="CCamMoveScript.h" />
+    <ClInclude Include="CEffectScript.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="CMeshRender.h" />
+    <ClInclude Include="CMonsterScript.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="components.h" />
     <ClInclude Include="ConstBuffer.h" />
     <ClInclude Include="CPlayerScript.h" />
     <ClInclude Include="CRender.h" />
-    <ClInclude Include="CRocketScript.h" />
+    <ClInclude Include="CMissileScript.h" />
     <ClInclude Include="CScript.h" />
     <ClInclude Include="CStateMachine.h" />
     <ClInclude Include="ImGui\imconfig.h" />
@@ -194,8 +196,7 @@ call ShaderCopy.bat</Command>
     <ClInclude Include="ImGui\imstb_textedit.h" />
     <ClInclude Include="ImGui\imstb_truetype.h" />
     <ClInclude Include="State.h" />
-    <ClInclude Include="PlayerIdleState.h" />
-    <ClInclude Include="PlayerMoveState.h" />
+    <ClInclude Include="PlayerState.h" />
     <ClInclude Include="CFlipbookRender.h" />
     <ClInclude Include="CSpriteRender.h" />
     <ClInclude Include="CTransform.h" />
@@ -224,6 +225,7 @@ call ShaderCopy.bat</Command>
     <ClInclude Include="SimpleMath.h" />
     <ClInclude Include="struct.h" />
     <ClInclude Include="targetver.h" />
+    <ClInclude Include="TaskMgr.h" />
     <ClInclude Include="TimeMgr.h" />
   </ItemGroup>
   <ItemGroup>
@@ -238,12 +240,14 @@ call ShaderCopy.bat</Command>
     <ClCompile Include="ATexture.cpp" />
     <ClCompile Include="CCamera.cpp" />
     <ClCompile Include="CCamMoveScript.cpp" />
+    <ClCompile Include="CEffectScript.cpp" />
     <ClCompile Include="CMeshRender.cpp" />
+    <ClCompile Include="CMonsterScript.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="ConstBuffer.cpp" />
     <ClCompile Include="CPlayerScript.cpp" />
     <ClCompile Include="CRender.cpp" />
-    <ClCompile Include="CRocketScript.cpp" />
+    <ClCompile Include="CMissileScript.cpp" />
     <ClCompile Include="CScript.cpp" />
     <ClCompile Include="CStateMachine.cpp" />
     <ClCompile Include="ImGui\imgui.cpp" />
@@ -254,8 +258,7 @@ call ShaderCopy.bat</Command>
     <ClCompile Include="ImGui\imgui_tables.cpp" />
     <ClCompile Include="ImGui\imgui_widgets.cpp" />
     <ClCompile Include="State.cpp" />
-    <ClCompile Include="PlayerIdleState.cpp" />
-    <ClCompile Include="PlayerMoveState.cpp" />
+    <ClCompile Include="PlayerState.cpp" />
     <ClCompile Include="CFlipbookRender.cpp" />
     <ClCompile Include="CSpriteRender.cpp" />
     <ClCompile Include="CTransform.cpp" />
@@ -278,6 +281,7 @@ call ShaderCopy.bat</Command>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="RenderMgr.cpp" />
+    <ClCompile Include="TaskMgr.cpp" />
     <ClCompile Include="TimeMgr.cpp" />
   </ItemGroup>
   <ItemGroup>

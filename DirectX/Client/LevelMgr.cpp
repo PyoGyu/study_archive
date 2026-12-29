@@ -3,8 +3,7 @@
 
 #include "components.h"
 #include "scripts.h"
-#include "PlayerIdleState.h"
-#include "PlayerMoveState.h"
+#include "PlayerState.h"
 
 #include "AssetMgr.h"
 
@@ -70,8 +69,8 @@ void LevelMgr::Init()
 
 	Ptr<CStateMachine> pStateMachine = new CStateMachine;
 	pPlayer->AddComponent(pStateMachine.Get());
-	pStateMachine->AddState(STATE_TYPE::IDLE, new PlayerIdleState);
-	pStateMachine->AddState(STATE_TYPE::MOVE, new PlayerMoveState);
+	pStateMachine->AddState(STATE_TYPE::IDLE, new Idle);
+	pStateMachine->AddState(STATE_TYPE::MOVE, new Move);
 
 	// 바로 Enter 가 실행되므로 컴포넌트와 플립북을 모두 연결한 뒤에 호출해야 한다
 	pStateMachine->ChangeState(STATE_TYPE::IDLE);
@@ -91,6 +90,17 @@ void LevelMgr::Init()
 
 	m_CurLevel->AddObject(0, pPlayer);
 	m_CurLevel->AddObject(0, pSubPlayer);
+
+	Ptr<Object> pMonster = new Object;
+	pMonster->SetName(L"Monster");
+	pMonster->AddComponent(new CTransform);
+	pMonster->AddComponent(new CSpriteRender);
+	pMonster->AddComponent(new CMonsterScript);
+	pMonster->Transform()->SetLocalPos(Vec3(-250.f, 120.f, 400.f));
+	pMonster->Transform()->SetLocalScale(pPlayer->Transform()->GetLocalScale());
+	pMonster->GetRender()->SetMtrl(pPlayer->GetRender()->GetMtrl());
+	pMonster->GetComponent<CSpriteRender>()->SetSprite(FIND(ASprite, L"\\Sprite\\Link_Idle_E_0.sprite"));
+	m_CurLevel->AddObject(MONSTER_LAYER, pMonster);
 
 
 	// 레벨 플레이 시작
@@ -148,6 +158,27 @@ void LevelMgr::FindObjects(const wstring& _Name, vector<Ptr<Object>>& _Result) c
 	}
 }
 
+static void CollectLayerObjects(const vector<Ptr<Object>>& _Objects, vector<Ptr<Object>>& _Result)
+{
+	for (size_t i = 0; i < _Objects.size(); ++i)
+	{
+		const Ptr<Object>& pObject = _Objects[i];
+		if (pObject->IsDead())
+			continue;
+
+		_Result.push_back(pObject);
+		CollectLayerObjects(pObject->GetChild(), _Result);
+	}
+}
+
+void LevelMgr::FindObjectsByLayer(UINT _LayerIdx, vector<Ptr<Object>>& _Result) const
+{
+	_Result.clear();
+	if (nullptr == m_CurLevel.Get() || _LayerIdx >= MAX_LAYER)
+		return;
+
+	CollectLayerObjects(m_CurLevel->GetLayer(_LayerIdx)->GetParentObjects(), _Result);
+}
 
 void LevelMgr::Progress()
 {

@@ -6,6 +6,7 @@
 #include "TimeMgr.h"
 #include "AssetMgr.h"
 #include "LevelMgr.h"
+#include "TaskMgr.h"
 #include "RenderMgr.h"
 #include "PathMgr.h"
 #include "ImGuiMgr.h"
@@ -69,6 +70,8 @@ void Engine::Progress()
 		// 렌더링
 		RenderMgr::GetInst()->Progress();
 	}	
+
+	TaskMgr::GetInst()->Progress();
 }
 
 void Engine::ChangWindowResolution(UINT _Width, UINT _Height)

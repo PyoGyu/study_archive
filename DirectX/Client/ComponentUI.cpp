@@ -115,7 +115,7 @@ static bool AssetCombo(const char* _Label, ASSET_TYPE _Type, Ptr<T>& _Asset)
 }
 
 TransformUI::TransformUI()
-	: ComponentUI("Transform", COMPONENT_TYPE::TRNASFORM)
+	: ComponentUI("Transform", COMPONENT_TYPE::TRANSFORM)
 {
 }
 
@@ -216,7 +216,7 @@ void SpriteRenderUI::DrawContent()
 }
 
 FlipbookRenderUI::FlipbookRenderUI()
-	: ComponentUI("Flipbook Render", COMPONENT_TYPE::FILPBOOK_RENDER)
+	: ComponentUI("Flipbook Render", COMPONENT_TYPE::FLIPBOOK_RENDER)
 {
 }
 

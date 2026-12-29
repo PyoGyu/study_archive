@@ -12,23 +12,23 @@ Inspector::~Inspector()
 void Inspector::SetObject(Ptr<Object> _Object)
 {
 	ClearChild();
-	m_Object = _Object;
+	m_Target = _Object;
 
-	if (nullptr == m_Object.Get())
+	if (nullptr == m_Target.Get())
 		return;
 
-	const wstring strName = m_Object->GetName();
+	const wstring strName = m_Target->GetName();
 	int iSize = WideCharToMultiByte(CP_UTF8, 0, strName.c_str(), -1, nullptr, 0, nullptr, nullptr);
 	m_NameBuffer.resize(iSize + 64);
 	WideCharToMultiByte(CP_UTF8, 0, strName.c_str(), -1, m_NameBuffer.data(), iSize, nullptr, nullptr);
 
-	const vector<Ptr<Component>>& vecCom = m_Object->GetComponents();
+	const vector<Ptr<Component>>& vecCom = m_Target->GetComponents();
 	for (size_t i = 0; i < vecCom.size(); ++i)
 	{
 		Ptr<ComponentUI> pUI = nullptr;
 		switch (vecCom[i]->GetType())
 		{
-			case COMPONENT_TYPE::TRNASFORM:
+			case COMPONENT_TYPE::TRANSFORM:
 			pUI = new TransformUI;
 			break;
 		case COMPONENT_TYPE::CAMERA:
@@ -40,7 +40,7 @@ void Inspector::SetObject(Ptr<Object> _Object)
 		case COMPONENT_TYPE::SPRITE_RENDER:
 			pUI = new SpriteRenderUI;
 			break;
-		case COMPONENT_TYPE::FILPBOOK_RENDER:
+		case COMPONENT_TYPE::FLIPBOOK_RENDER:
 			pUI = new FlipbookRenderUI;
 			break;
 		default:
@@ -63,12 +63,20 @@ static int ResizeNameBuffer(ImGuiInputTextCallbackData* _Data)
 	return 0;
 }
 
+void Inspector::Tick()
+{
+	if (nullptr != m_Target.Get() && !IsValid(m_Target))
+		SetObject(nullptr);
+
+	EditorUI::Tick();
+}
+
 void Inspector::Tick_UI()
 {
-	if (nullptr == m_Object.Get())
+	if (nullptr == m_Target.Get())
 		return;
 
-	ImGui::PushID(m_Object.Get());
+	ImGui::PushID(m_Target.Get());
 	ImGui::AlignTextToFramePadding();
 	ImGui::TextUnformatted("Name");
 	ImGui::SameLine();
@@ -85,7 +93,7 @@ void Inspector::Tick_UI()
 			wstring strName(iSize, L'\0');
 			MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, m_NameBuffer.data(), -1, &strName[0], iSize);
 			strName.pop_back();
-			m_Object->SetName(strName);
+			m_Target->SetName(strName);
 		}
 	}
 	ImGui::PopID();

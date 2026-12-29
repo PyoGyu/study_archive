@@ -1,7 +1,8 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "RenderMgr.h"
 #include "Device.h"
 #include "ImGuiMgr.h"
+#include "Object.h"
 
 RenderMgr::RenderMgr()
 {
@@ -33,6 +34,13 @@ void RenderMgr::Progress()
 
 void RenderMgr::render_player()
 {
+	for (size_t i = 0; i < m_vecCam.size(); ++i)
+	{
+		if (nullptr != m_vecCam[i].Get()
+			&& (nullptr == m_vecCam[i]->GetOwner() || m_vecCam[i]->GetOwner()->IsDead()))
+			m_vecCam[i] = nullptr;
+	}
+
 	if (m_vecCam.empty() || nullptr == m_vecCam[0])
 		return;
 

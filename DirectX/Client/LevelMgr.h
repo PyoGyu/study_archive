@@ -10,6 +10,8 @@ private:
 
 public:
 	Ptr<ALevel> GetCurrentLevel() { return m_CurLevel; }
+
+	void FindObjectsByLayer(UINT _LayerIdx, vector<Ptr<Object>>& _Result) const;
 	Ptr<Object> FindObject(const wstring& _Name) const;
 	void FindObjects(const wstring& _Name, vector<Ptr<Object>>& _Result) const;
 

@@ -19,6 +19,7 @@ class Object :
         Object*                 m_Parent;  // 부모 오브젝트를 가리킴
         vector<Ptr<Object>>     m_vecChild;  // 자식 오브젝트들을 가리킴
 
+        bool                    m_Dead;
         int                     m_LayerIdx;  // -1이면 아직 아무 layer에도 속하지 않았다는 뜻 ( 0 ~ 31 )
 
 
@@ -43,7 +44,12 @@ class Object :
         const vector<Ptr<Object>>& GetChild() { return m_vecChild; }
         bool IsRender();
 
+        GET(int, LayerIdx);
+
+        bool IsDead() const { return m_Dead; }
+
 private:
+    void MarkDead();
     void SetLayerIdx(int _Idx) { m_LayerIdx = _Idx; }
 
 public:
@@ -51,6 +57,7 @@ public:
     virtual ~Object();
 
     friend class Layer;
+    friend class TaskMgr;
 };
 
 template<typename T>
@@ -77,3 +84,4 @@ inline Ptr<T> Object::GetComponent()
 
     return nullptr;
 }
+bool IsValid(Ptr<Object>& _Object);

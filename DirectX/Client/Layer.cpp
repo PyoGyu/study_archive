@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Layer.h"
+#include <algorithm>
 
 Layer::Layer()
 	:  m_LayerIdx(-1)
@@ -8,6 +9,33 @@ Layer::Layer()
 
 Layer::~Layer()
 {
+}
+
+void Layer::CollectDead(vector<Ptr<Object>>& _Garbage)
+{
+	m_Objects.erase(remove_if(m_Objects.begin(), m_Objects.end(),
+		[](const Ptr<Object>& _Obj) { return _Obj->IsDead(); }), m_Objects.end());
+
+	CollectDeadObjects(m_ParentObjects, _Garbage);
+}
+
+void Layer::CollectDeadObjects(vector<Ptr<Object>>& _Objects, vector<Ptr<Object>>& _Garbage)
+{
+	auto iter = remove_if(_Objects.begin(), _Objects.end(), [&](const Ptr<Object>& _Obj)
+	{
+		if (!_Obj->m_vecChild.empty())
+			CollectDeadObjects(_Obj->m_vecChild, _Garbage);
+
+		if (!_Obj->IsDead())
+			return false;
+
+		_Obj->m_Parent = nullptr;
+		_Obj->SetLayerIdx(-1);
+		_Garbage.push_back(_Obj);
+		return true;
+	});
+
+	_Objects.erase(iter, _Objects.end());
 }
 
 void Layer::Begin()

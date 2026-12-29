@@ -6,12 +6,13 @@ class Inspector :
     public EditorUI
 {
 private:
-    Ptr<Object>     m_Object;
+    Ptr<Object>     m_Target;
     vector<char>    m_NameBuffer;
 
 public:
-    GET(Ptr<Object>, Object);
+    GET(Ptr<Object>, Target);
     void SetObject(Ptr<Object> _Object);
+    virtual void Tick() override;
     virtual void Tick_UI() override;
 
 public:

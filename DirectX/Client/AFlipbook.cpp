@@ -2,7 +2,7 @@
 #include "AFlipbook.h"
 
 AFlipbook::AFlipbook()
-	: Asset(ASSET_TYPE::FILPBOOK)
+	: Asset(ASSET_TYPE::FLIPBOOK)
 {
 }
 

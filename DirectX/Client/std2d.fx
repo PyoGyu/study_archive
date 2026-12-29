@@ -30,6 +30,11 @@ VS_OUT VS_Std2D(VS_IN _in)
     return output;
 }
 
+float4 PS_DebugRect(VS_OUT _in) : SV_Target
+{
+    return g_vec4_0;
+}
+
 float4 PS_Std2D(VS_OUT _in) : SV_Target
 {
     float4 vColor = (float4) 0.f;

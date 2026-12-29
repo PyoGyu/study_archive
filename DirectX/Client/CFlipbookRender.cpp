@@ -6,7 +6,7 @@
 #include "TimeMgr.h"
 
 CFlipbookRender::CFlipbookRender()
-	: CRender(COMPONENT_TYPE::FILPBOOK_RENDER)
+	: CRender(COMPONENT_TYPE::FLIPBOOK_RENDER)
 	, m_FPS(10.f)
 	, m_Frame(0.f)
 	, m_Repeat(true)

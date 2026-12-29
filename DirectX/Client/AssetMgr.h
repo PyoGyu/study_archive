@@ -50,7 +50,7 @@ Ptr<T> AssetMgr::Find(const wstring& _Key)
 	else if (info.hash_code() == typeid(ASprite).hash_code())
 		type = ASSET_TYPE::SPRITE;
 	else if (info.hash_code() == typeid(AFlipbook).hash_code())
-		type = ASSET_TYPE::FILPBOOK;
+		type = ASSET_TYPE::FLIPBOOK;
 
 	// T 타입이 알수없는 타입으로 요청된 경우
 	assert(type != ASSET_TYPE::END);

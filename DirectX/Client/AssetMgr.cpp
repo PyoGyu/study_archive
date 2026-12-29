@@ -232,6 +232,37 @@ void AssetMgr::CreateEnginGraphicShader()
 
 void AssetMgr::CreateEnginTexture()
 {
+	Ptr<ATexture> pMissileTex = Load<ATexture>(L"\\Texture\\missile.png");
+	Ptr<ASprite> pMissileSprite = new ASprite;
+	pMissileSprite->SetAtlas(pMissileTex);
+	pMissileSprite->SetLeftTop(Vec2(0.f, 0.f));
+	pMissileSprite->SetSlice(Vec2((float)pMissileTex->GetWidth(), (float)pMissileTex->GetHeight()));
+	AddAsset(L"\\Sprite\\Missile.sprite", pMissileSprite.Get());
+
+	// Missile Explosion
+	Ptr<ATexture> pExplosionTex = Load<ATexture>(L"\\Texture\\MissileExplosion.png");
+	Ptr<AFlipbook> pExplosion = new AFlipbook;
+	const Vec2 vExplosionSlice(300.f, 300.f);
+	const UINT iColCount = 6;
+	const UINT iRowCount = 5;
+
+	for (UINT i = 0; i < iRowCount * iColCount; ++i)
+	{
+		UINT iCol = i % iColCount;
+		UINT iRow = i / iColCount;
+
+		Ptr<ASprite> pSprite = new ASprite;
+		pSprite->SetAtlas(pExplosionTex);
+		pSprite->SetLeftTop(Vec2(iCol * vExplosionSlice.x, iRow * vExplosionSlice.y));
+		pSprite->SetSlice(vExplosionSlice);
+		pSprite->SetBackgroundSize(vExplosionSlice);
+
+		AddAsset(L"\\Sprite\\MissileExplosion_" + to_wstring(i) + L".sprite", pSprite.Get());
+		pExplosion->AddSprite(pSprite);
+	}
+
+	AddAsset(L"\\Flipbook\\MissileExplosion.flipbook", pExplosion.Get());
+
 	Ptr<ATexture> pAtlasTex = Load<ATexture>(L"\\Texture\\link.png");
 	const Vec2 vSliceSize(120.f, 130.f);
 

@@ -220,10 +220,7 @@
     <ClInclude Include="State.h">
       <Filter>7. Object\Component\Script\StateMachine</Filter>
     </ClInclude>
-    <ClInclude Include="PlayerIdleState.h">
-      <Filter>Source</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerMoveState.h">
+    <ClInclude Include="PlayerState.h">
       <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="CCamera.h">
@@ -265,7 +262,7 @@
     <ClInclude Include="Outliner.h">
       <Filter>8. EditorUI</Filter>
     </ClInclude>
-    <ClInclude Include="CRocketScript.h">
+    <ClInclude Include="CMissileScript.h">
       <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="CCamMoveScript.h">
@@ -313,6 +310,9 @@
     <ClInclude Include="ImGui\imstb_truetype.h">
       <Filter>ImGui</Filter>
     </ClInclude>
+    <ClInclude Include="TaskMgr.h" />
+    <ClInclude Include="CEffectScript.h" />
+    <ClInclude Include="CMonsterScript.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -387,10 +387,7 @@
     <ClCompile Include="State.cpp">
       <Filter>7. Object\Component\Script\StateMachine</Filter>
     </ClCompile>
-    <ClCompile Include="PlayerIdleState.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerMoveState.cpp">
+    <ClCompile Include="PlayerState.cpp">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="CCamera.cpp">
@@ -429,7 +426,7 @@
     <ClCompile Include="CCamMoveScript.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="CRocketScript.cpp">
+    <ClCompile Include="CMissileScript.cpp">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="ATexture.cpp">
@@ -471,6 +468,9 @@
     <ClCompile Include="ImGui\imgui_widgets.cpp">
       <Filter>ImGui</Filter>
     </ClCompile>
+    <ClCompile Include="TaskMgr.cpp" />
+    <ClCompile Include="CEffectScript.cpp" />
+    <ClCompile Include="CMonsterScript.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

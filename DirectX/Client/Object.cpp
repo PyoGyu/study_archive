@@ -7,12 +7,31 @@
 
 Object::Object()
 	: m_Parent(nullptr)
+	, m_Dead(false)
 	, m_LayerIdx(-1)
 {
 }
 
 Object::~Object()
 {
+	for (size_t i = 0; i < m_vecCom.size(); ++i)
+		m_vecCom[i]->m_Owner = nullptr;
+
+	for (size_t i = 0; i < m_vecScripts.size(); ++i)
+		m_vecScripts[i]->m_Owner = nullptr;
+
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+		m_vecChild[i]->m_Parent = nullptr;
+}
+
+void Object::MarkDead()
+{
+	if (m_Dead)
+		return;
+
+	m_Dead = true;
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+		m_vecChild[i]->MarkDead();
 }
 
 void Object::Begin()
@@ -36,6 +55,9 @@ void Object::Begin()
 
 void Object::Tick()
 {
+	if (m_Dead)
+		return;
+
 	// script tick
 	for (size_t i = 0; i < m_vecScripts.size(); ++i)
 	{
@@ -51,6 +73,9 @@ void Object::Tick()
 
 void Object::FinalTick()
 {
+	if (m_Dead)
+		return;
+
 	for (size_t i = 0; i < m_vecCom.size(); ++i)
 	{
 		m_vecCom[i]->FinalTick();
@@ -70,6 +95,9 @@ void Object::FinalTick()
 
 void Object::Render()
 {
+	if (m_Dead)
+		return;
+
 	// rederinf 기능이 없으면 바로 종료
 	if (nullptr == m_Render.Get())
 		return;
@@ -80,7 +108,7 @@ void Object::Render()
 
 void Object::AddComponent(Ptr<Component> _Com)
 {
-	if (_Com->GetType() == COMPONENT_TYPE::TRNASFORM)
+	if (_Com->GetType() == COMPONENT_TYPE::TRANSFORM)
 	{
 		// Transform 컴포넌트를 보유하고 있지 않아야 한다. (1개만 가질 수 있기 때문에)
 		assert(!m_Trans.Get());
@@ -124,6 +152,9 @@ Ptr<Component> Object::GetComponent(COMPONENT_TYPE _Type) const
 
 void Object::AddChild(Ptr<Object> _Object)
 {
+	if (m_Dead || nullptr == _Object.Get() || _Object->IsDead())
+		return;
+
 	for (size_t i = 0; i < m_vecChild.size(); ++i)
 	{
 		// 이미 자식으로 연결된 오브젝트라면 AddChild 취소
@@ -138,9 +169,23 @@ void Object::AddChild(Ptr<Object> _Object)
 
 bool Object::IsRender()
 {
-	if (nullptr == GetRender() || nullptr == GetRender()->GetMesh() ||
-		nullptr == GetRender()->GetMtrl() || nullptr == GetRender()->GetMtrl()->GetShader())
+	if (m_Dead || nullptr == GetRender() || nullptr == GetRender()->GetMesh()
+		|| nullptr == GetRender()->GetMtrl() || nullptr == GetRender()->GetMtrl()->GetShader())
 	{
+		return false;
+	}
+
+	return true;
+}
+
+bool IsValid(Ptr<Object>& _Object)
+{
+	if (nullptr == _Object.Get())
+		return false;
+
+	if (_Object->IsDead())
+	{
+		_Object = nullptr;
 		return false;
 	}
 

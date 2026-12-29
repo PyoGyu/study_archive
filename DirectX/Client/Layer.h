@@ -31,6 +31,11 @@ public:
     Layer();
     virtual ~Layer();
 
+private:
+    void CollectDead(vector<Ptr<Object>>& _Garbage);
+    void CollectDeadObjects(vector<Ptr<Object>>& _Objects, vector<Ptr<Object>>& _Garbage);
+
+    friend class TaskMgr;
     friend class ALevel;
 };
 
