@@ -37,30 +37,27 @@ VS_OUT VS_Sprite2D(VS_IN _in)
 float4 PS_Sprite2D(VS_OUT _in) : SV_Target
 {
     float4 vColor = (float4) 0.f;
-    
-    float2 spriteUV = (_in.vUV - 0.5f) * g_vec2_3 + 0.5f;
-    spriteUV += float2(-g_vec2_2.x, g_vec2_2.y);
+        
+    float2 UV = g_vec2_0 + g_vec2_1 * 0.5f;
+    UV += (_in.vUV - 0.5f) * g_vec2_3;
+    UV += float2(-g_vec2_2.x, g_vec2_2.y);
 
-    if (any(spriteUV < 0.f) || any(spriteUV >= 1.f))
+    if (any(UV < g_vec2_0) || any(UV >= g_vec2_0 + g_vec2_1))
         discard;
-    
+
     if (g_btex_0)
     {
-        uint width, height;
-        g_tex_0.GetDimensions(width, height);
-        float2 halfTexel = 0.5f / float2(width, height);
-        float2 UV = g_vec2_0 + spriteUV * g_vec2_1;
-        UV = clamp(UV, g_vec2_0 + halfTexel, g_vec2_0 + g_vec2_1 - halfTexel);
+        UV = clamp(UV, g_vec4_0.xy, g_vec4_0.zw);
         vColor = g_tex_0.SampleLevel(g_Sam_1, UV, 0.f);
     }
     else
         vColor = float4(1.f, 0.f, 1.f, 1.f);
-    
+  
     if (vColor.a <= 0.1f)
-        discard; // 파이프라인 중단
+        discard;
     
     return vColor;
-} 
+}
 
 
 

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Component.h"
 
 #include "AMesh.h"
@@ -17,6 +17,9 @@ public:
 
 public:
     virtual void Render() = 0;
+
+protected:
+    void RenderSprite(Ptr<class ASprite> _Sprite);
 
 public:
     CRender(COMPONENT_TYPE _Type);

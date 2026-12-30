@@ -93,37 +93,5 @@ void CFlipbookRender::Render()
 	if (nullptr == m_Flipbook.Get())
 		return;
 
-	Ptr<ASprite> pSprite = m_Flipbook->GetSprite((UINT)m_Frame);
-	if (nullptr == pSprite.Get())
-		return;
-
-	GetOwner()->Transform()->Binding();
-
-	Vec2 vAtlasResl = Vec2(pSprite->GetAtlas()->GetWidth(), pSprite->GetAtlas()->GetHeight());
-	Vec2 vLeftTop = pSprite->GetLeftTop();
-	Vec2 vSlice = pSprite->GetSlice();
-
-	if (vSlice.x <= 0.f || vSlice.y <= 0.f)
-		return;
-
-	Vec2 vBackgroundSize = pSprite->GetBackgroundSize();
-	if (vBackgroundSize.x <= 0.f || vBackgroundSize.y <= 0.f)
-		vBackgroundSize = vSlice;
-
-	Vec2 vCanvasRatio = vBackgroundSize / vSlice;
-	Vec2 vOffset = pSprite->GetOffset();
-	vOffset /= vSlice;
-
-	vLeftTop /= vAtlasResl;
-	vSlice /= vAtlasResl;
-
-	GetMtrl()->SetTexture(TEX_PARAM::TEX_0, pSprite->GetAtlas());
-	GetMtrl()->SetScalarParam(SCALAR_PARAM::VEC2_0, &vLeftTop);
-	GetMtrl()->SetScalarParam(SCALAR_PARAM::VEC2_1, &vSlice);
-	GetMtrl()->SetScalarParam(SCALAR_PARAM::VEC2_2, &vOffset);
-	GetMtrl()->SetScalarParam(SCALAR_PARAM::VEC2_3, &vCanvasRatio);
-
-	GetMtrl()->Binding();
-
-	GetMesh()->Render();
+	RenderSprite(m_Flipbook->GetSprite((UINT)m_Frame));
 }

@@ -397,9 +397,9 @@ int Device::CreateSampler()
 int Device::CreateConstBuffer()
 {
 	m_CB[(UINT)CB_TYPE::TRANSFORM] = new ConstBuffer(CB_TYPE::TRANSFORM);
-	m_CB[(UINT)CB_TYPE::MATERIAL] = new ConstBuffer(CB_TYPE::MATERIAL);
-
 	m_CB[(UINT)CB_TYPE::TRANSFORM]->Create(sizeof(tTransform));
+
+	m_CB[(UINT)CB_TYPE::MATERIAL] = new ConstBuffer(CB_TYPE::MATERIAL);	
 	m_CB[(UINT)CB_TYPE::MATERIAL]->Create(sizeof(tMtrlConst));
 
 	return 0;

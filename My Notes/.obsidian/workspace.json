@@ -8,12 +8,12 @@
         "type": "tabs",
         "children": [
           {
-            "id": "7759a93d1403f8b8",
+            "id": "60622c76a41e63a9",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "문제 풀이/1227.md",
+                "file": "Tilemap.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,24 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "1227"
-            }
-          },
-          {
-            "id": "6549c0a3fd09b8bb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "알고리즘 & 자료구조/시간 복잡도.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "시간 복잡도"
+              "title": "Tilemap"
             }
           }
         ]
@@ -103,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300.5
+    "width": 300.5,
+    "collapsed": true
   },
   "right": {
     "id": "d63c6c3bcbfaea36",
@@ -242,8 +226,8 @@
           }
         ],
         "direction": "vertical",
-        "x": -1170,
-        "y": 28,
+        "x": -867,
+        "y": 24,
         "width": 821,
         "height": 969,
         "maximize": false,
@@ -251,13 +235,14 @@
       }
     ]
   },
-  "active": "523d3b16617ee1f6",
+  "active": "60622c76a41e63a9",
   "lastOpenFiles": [
-    "문제 풀이/1227.md",
     "수업.md",
+    "Tilemap.md",
+    "알고리즘 & 자료구조/시간 복잡도.md",
+    "문제 풀이/1227.md",
     "문제 풀이/1217.md",
     "memo.md",
-    "알고리즘 & 자료구조/시간 복잡도.md",
     "문제 풀이/1219.md",
     "문제 풀이/1214.md",
     "문제 풀이",
@@ -281,7 +266,6 @@
     "C++ 학습자료/동적할당.md",
     "C++ 학습자료/문법.md",
     "오답노트",
-    "C++ 학습자료/클래스.md",
     "Image/LinkedList_.svg",
     "Image",
     "알고리즘 & 자료구조",

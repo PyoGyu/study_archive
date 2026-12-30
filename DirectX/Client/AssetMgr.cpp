@@ -252,10 +252,40 @@ void AssetMgr::CreateEnginGraphicShader()
 	pShader->CreatePixelShader(L"\\Shader\\sprite2d.fx", "PS_Sprite2D");
 	pShader->SetRSType(RS_TYPE::CULL_NONE);
 	AddAsset(L"Sprite2DShader", pShader.Get());
+
+	// TileMapShader
+	pShader = new AGraphicShader;
+	pShader->CreateVertexShader(L"\\Shader\\tilemap.fx", "VS_TileMap");
+	pShader->CreatePixelShader(L"\\Shader\\tilemap.fx", "PS_TileMap");
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	AddAsset(L"TileMapShader", pShader.Get());
 }
 
 void AssetMgr::CreateEnginTexture()
 {
+	// Tile Atlas
+	Ptr<ATexture> pTileTex = Load<ATexture>(L"\\Texture\\TILE.bmp");
+	const UINT iTileSize = 64;
+	const UINT iTileCols = (UINT)pTileTex->GetWidth() / iTileSize;
+	const UINT iTileRows = (UINT)pTileTex->GetHeight() / iTileSize;
+	const Vec2 vTileSlice((float)iTileSize, (float)iTileSize);
+
+	for (UINT i = 0; i < iTileRows * iTileCols; ++i)
+	{
+		UINT iCol = i % iTileCols;
+		UINT iRow = i / iTileCols;
+		wstring strName = L"TileSprite_" + to_wstring(i);
+
+		Ptr<ASprite> pSprite = new ASprite;
+		pSprite->SetName(strName);
+		pSprite->SetAtlas(pTileTex);
+		pSprite->SetLeftTop(Vec2(iCol * vTileSlice.x, iRow * vTileSlice.y));
+		pSprite->SetSlice(vTileSlice);
+		pSprite->SetBackgroundSize(vTileSlice);
+
+		AddAsset(L"\\Sprite\\" + strName + L".sprite", pSprite.Get());
+	}
+
 	Ptr<ATexture> pMissileTex = Load<ATexture>(L"\\Texture\\missile.png");
 	Ptr<ASprite> pMissileSprite = new ASprite;
 	pMissileSprite->SetAtlas(pMissileTex);
@@ -353,4 +383,10 @@ void AssetMgr::CreateEnginMaterial()
 	pMtrl->SetShader(FIND(AGraphicShader, L"Sprite2DShader"));
 	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_MASK);
 	AddAsset(L"Sprite2DMtrl", pMtrl.Get());
+
+	// TileRender 전용 재질
+	pMtrl = new AMaterial;
+	pMtrl->SetShader(FIND(AGraphicShader, L"TileMapShader"));
+	pMtrl->SetDomain(RENDER_DOMAIN::DOMAIN_MASK);
+	AddAsset(L"TileMapMtrl", pMtrl.Get());
 }

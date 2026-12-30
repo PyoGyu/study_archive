@@ -217,9 +217,6 @@
     <ClInclude Include="CStateMachine.h">
       <Filter>7. Object\Component\Script\StateMachine</Filter>
     </ClInclude>
-    <ClInclude Include="State.h">
-      <Filter>7. Object\Component\Script\StateMachine</Filter>
-    </ClInclude>
     <ClInclude Include="PlayerState.h">
       <Filter>Source</Filter>
     </ClInclude>
@@ -325,6 +322,11 @@
     <ClInclude Include="TaskMgr.h">
       <Filter>4. Manager</Filter>
     </ClInclude>
+    <ClInclude Include="State.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="CTileRender.h" />
+    <ClInclude Include="StructuredBuffer.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -394,9 +396,6 @@
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="CStateMachine.cpp">
-      <Filter>7. Object\Component\Script\StateMachine</Filter>
-    </ClCompile>
-    <ClCompile Include="State.cpp">
       <Filter>7. Object\Component\Script\StateMachine</Filter>
     </ClCompile>
     <ClCompile Include="PlayerState.cpp">
@@ -495,6 +494,11 @@
     <ClCompile Include="TaskMgr.cpp">
       <Filter>4. Manager</Filter>
     </ClCompile>
+    <ClCompile Include="State.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="CTileRender.cpp" />
+    <ClCompile Include="StructuredBuffer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -512,6 +516,9 @@
       <Filter>HLSL\2D</Filter>
     </FxCompile>
     <FxCompile Include="sprite2d.fx">
+      <Filter>HLSL\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="tilemap.fx">
       <Filter>HLSL\2D</Filter>
     </FxCompile>
   </ItemGroup>

@@ -93,6 +93,25 @@ void LevelMgr::Init()
 	m_CurLevel->AddObject(0, Parent);
 	m_CurLevel->AddObject(0, Child);
 
+	// tilemap object
+	Ptr<Object> pTileMap = new Object;
+	pTileMap->SetName(L"TileMap");
+	pTileMap->AddComponent(new CTransform);
+	pTileMap->AddComponent(new CTileRender);
+
+	pTileMap->Transform()->SetLocalPos(Vec3(0.f, -150.f, 500.f));
+	Ptr<CTileRender> pTileRender = pTileMap->GetComponent<CTileRender>();
+	pTileRender->SetTileCount(4, 4);
+	pTileRender->SetTileSize(Vec2(64.f, 64.f));
+	Ptr<ASprite> pTileSprite = FIND(ASprite, L"\\Sprite\\TileSprite_0.sprite");
+
+	for (UINT i = 0; i < pTileRender->GetRowCount(); ++i)
+	{
+		for (UINT j = 0; j < pTileRender->GetColCount(); ++j)
+			pTileRender->SetTileSprite(j, i, pTileSprite);
+	}
+	m_CurLevel->AddObject(0, pTileMap);
+
 	Ptr<Object> pMonster = new Object;
 	pMonster->SetName(L"Monster");
 	pMonster->AddComponent(new CTransform);
