@@ -64,13 +64,16 @@ void RenderMgr::Progress()
 {
 	//Rendering
 	
-	// 백버퍼 클리어
+	// 렌더타겟 클리어
 	Device::GetInst()->ClearTarget();
 
+	// 게임 장면은 GameRenderTarget 에 그린다
+	Device::GetInst()->SetGameRenderTarget();
 	render_player();
 	render_debug();
 
-	// 게임 장면 위에 ImGui 를 그린다
+	// SwapChain 렌더타겟으로 변경해서 UI 를 그린다 (게임 장면은 ViewPortUI 에 출력된다)
+	Device::GetInst()->SetRenderTarget();
 	render_editor();
 
 	// 백버퍼를 프론트 버퍼랑 교체 -> 프론트 버퍼를 화면에 출력

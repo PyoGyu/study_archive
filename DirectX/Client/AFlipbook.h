@@ -16,6 +16,8 @@ public:
 
 public:
     void AddSprite(Ptr<ASprite> _Sprite);
+    void SetSprites(const vector<Ptr<ASprite>>& _vecSprite) { m_vecSprite = _vecSprite; }
+    const vector<Ptr<ASprite>>& GetSprites() const { return m_vecSprite; }
     Ptr<ASprite> GetSprite(UINT _Idx) const;
     UINT GetSpriteCount() const { return (UINT)m_vecSprite.size(); }
 

@@ -259,6 +259,18 @@
     <ClInclude Include="Outliner.h">
       <Filter>8. EditorUI</Filter>
     </ClInclude>
+    <ClInclude Include="MenuUI.h">
+      <Filter>8. EditorUI</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewPortUI.h">
+      <Filter>8. EditorUI</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteEditorUI.h">
+      <Filter>8. EditorUI</Filter>
+    </ClInclude>
+    <ClInclude Include="FlipbookEditorUI.h">
+      <Filter>8. EditorUI</Filter>
+    </ClInclude>
     <ClInclude Include="CMissileScript.h">
       <Filter>Source</Filter>
     </ClInclude>
@@ -435,6 +447,18 @@
       <Filter>8. EditorUI\1. ComponentUI</Filter>
     </ClCompile>
     <ClCompile Include="Outliner.cpp">
+      <Filter>8. EditorUI</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuUI.cpp">
+      <Filter>8. EditorUI</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewPortUI.cpp">
+      <Filter>8. EditorUI</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteEditorUI.cpp">
+      <Filter>8. EditorUI</Filter>
+    </ClCompile>
+    <ClCompile Include="FlipbookEditorUI.cpp">
       <Filter>8. EditorUI</Filter>
     </ClCompile>
     <ClCompile Include="CCamMoveScript.cpp">

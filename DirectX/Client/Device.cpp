@@ -2,8 +2,12 @@
 #include "Device.h"
 
 #include "ConstBuffer.h"
+#include "AssetMgr.h"
 
 Device::Device()
+	: m_ReqResolution(0.f, 0.f)
+	, m_ReqGameResolution(0.f, 0.f)
+	, m_Viewport{}
 {
 }
 
@@ -83,64 +87,96 @@ int Device::Init(HWND _wnd, UINT _width, UINT _Height, bool _WindowMode)
 	return S_OK;
 }
 
-void Device::SetRenderTarget()
+void Device::SetViewport(const Vec2& _Resolution)
+{
+	m_Viewport.TopLeftX = 0;
+	m_Viewport.TopLeftY = 0;
+	m_Viewport.Width = _Resolution.x;
+	m_Viewport.Height = _Resolution.y;
+	m_Viewport.MinDepth = 0.f;
+	m_Viewport.MaxDepth = 1.f;
+	m_Context->RSSetViewports(1, &m_Viewport);
+}
+
+void Device::SetGameRenderTarget()
 {
 	// 렌더타겟, 깊이 타겟 출력 설정
 	// 렌더링 파이프라인 과정에서 마지막에 그림을 출력시킬 목적지 설정
-	m_Context->OMSetRenderTargets(1, m_RTV.GetAddressOf(), m_DSV.Get());
+	ComPtr<ID3D11RenderTargetView> pRTV = m_GameRenderTarget->GetRTV();
+	m_Context->OMSetRenderTargets(1, pRTV.GetAddressOf(), m_DepthStencilTarget->GetDSV().Get());
 
-	//Vec4 vColor = Vec4(1.f, 0.752941f, 0.796078f, 0.f);
-	//m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
-	//m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
-
-	// viewport 설정
-	m_Viewport.TopLeftX = 0;
-	m_Viewport.TopLeftY = 0;
-	m_Viewport.Width = m_Resolution.x;
-	m_Viewport.Height = m_Resolution.y;
-	m_Viewport.MinDepth = 0.f;
-	m_Viewport.MaxDepth = 1.f;
-	CONTEXT->RSSetViewports(1, &m_Viewport);
+	SetViewport(GetGameResolution());
 }
 
-int Device::Resize(UINT _Width, UINT _Height)
+void Device::SetRenderTarget()
 {
-	// 초기화 전이거나, 최소화되어 크기가 없으면 무시
-	if (nullptr == m_SwapChain.Get() || 0 == _Width || 0 == _Height)
-		return S_OK;
+	// UI 는 깊이 판정을 하지 않으므로 깊이 타겟은 필요 없다
+	ComPtr<ID3D11RenderTargetView> pRTV = m_RenderTarget->GetRTV();
+	m_Context->OMSetRenderTargets(1, pRTV.GetAddressOf(), nullptr);
 
-	if (_Width == (UINT)m_Resolution.x && _Height == (UINT)m_Resolution.y)
-		return S_OK;
+	SetViewport(m_Resolution);
+}
 
-	// 백버퍼를 참조하는 곳이 남아있으면 ResizeBuffers 가 실패하므로 먼저 모두 해제한다
-	m_Context->OMSetRenderTargets(0, nullptr, nullptr);
-	m_RTV.Reset();
-	m_DSV.Reset();
-	m_RenderTarget.Reset();
-	m_DepthStencilTarget.Reset();
+void Device::RequestResize(UINT _Width, UINT _Height)
+{
+	// 최소화되어 크기가 없으면 무시
+	if (0 == _Width || 0 == _Height)
+		return;
 
-	if (FAILED(m_SwapChain->ResizeBuffers(0, _Width, _Height, DXGI_FORMAT_UNKNOWN, 0)))
+	m_ReqResolution = Vec2((float)_Width, (float)_Height);
+}
+
+void Device::RequestGameResize(UINT _Width, UINT _Height)
+{
+	if (0 == _Width || 0 == _Height)
+		return;
+
+	m_ReqGameResolution = Vec2((float)_Width, (float)_Height);
+}
+
+int Device::ApplyResize()
+{
+	const Vec2 vResolution = m_ReqResolution;
+	const Vec2 vGameResolution = m_ReqGameResolution;
+	m_ReqResolution = Vec2(0.f, 0.f);
+	m_ReqGameResolution = Vec2(0.f, 0.f);
+
+	if (0.f != vResolution.x && vResolution != m_Resolution)
 	{
-		return E_FAIL;
+		// 백버퍼를 참조하는 곳이 남아있으면 ResizeBuffers 가 실패하므로 먼저 모두 해제한다
+		m_Context->OMSetRenderTargets(0, nullptr, nullptr);
+		m_RenderTarget->ReleaseTexture();
+
+		if (FAILED(m_SwapChain->ResizeBuffers(0, (UINT)vResolution.x, (UINT)vResolution.y, DXGI_FORMAT_UNKNOWN, 0)))
+		{
+			return E_FAIL;
+		}
+
+		m_Resolution = vResolution;
+
+		if (FAILED(CreateSwapChainTarget()))
+		{
+			return E_FAIL;
+		}
 	}
 
-	m_Resolution = Vec2((float)_Width, (float)_Height);
-
-	if (FAILED(CreateBuffer()))
+	if (0.f != vGameResolution.x && vGameResolution != GetGameResolution())
 	{
-		return E_FAIL;
+		if (FAILED(CreateGameTarget((UINT)vGameResolution.x, (UINT)vGameResolution.y)))
+		{
+			return E_FAIL;
+		}
 	}
-
-	SetRenderTarget();
 
 	return S_OK;
 }
 
 void Device::ClearTarget()
 {
-	Vec4 vColor = Vec4(0.3f, 0.3f, 0.3f, 0.f);
-	m_Context->ClearRenderTargetView(m_RTV.Get(), vColor);
-	m_Context->ClearDepthStencilView(m_DSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
+	Vec4 vColor = Vec4(0.3f, 0.3f, 0.3f, 1.f);
+	m_Context->ClearRenderTargetView(m_RenderTarget->GetRTV().Get(), vColor);
+	m_Context->ClearRenderTargetView(m_GameRenderTarget->GetRTV().Get(), vColor);
+	m_Context->ClearDepthStencilView(m_DepthStencilTarget->GetDSV().Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
 }
 
 
@@ -199,53 +235,55 @@ int Device::CreateSwapChain()
 
 int Device::CreateBuffer()
 {
+	m_RenderTarget = new ATexture;
+	m_GameRenderTarget = new ATexture;
+	m_DepthStencilTarget = new ATexture;
+
+	if (FAILED(CreateSwapChainTarget()))
+	{
+		return E_FAIL;
+	}
+
+	if (FAILED(CreateGameTarget((UINT)m_Resolution.x, (UINT)m_Resolution.y)))
+	{
+		return E_FAIL;
+	}
+
+	// 다른 곳에서도 이름으로 찾아 쓸 수 있게 에셋으로 등록한다
+	AssetMgr::GetInst()->AddAsset(L"RenderTarget", m_RenderTarget.Get());
+	AssetMgr::GetInst()->AddAsset(L"GameRenderTarget", m_GameRenderTarget.Get());
+	AssetMgr::GetInst()->AddAsset(L"DepthStencilTarget", m_DepthStencilTarget.Get());
+
+	return S_OK;
+}
+
+int Device::CreateSwapChainTarget()
+{
 	// 렌더 타겟의 스왚체인과 함께 이미 만들어져있는 상태이다. 
 	// 따라서 SwapChain 으로부터 가져와야한다.
 	// GetBuffer 함수를 사용하면 SwapChain 이 들고있는 RenderTarget 텍스쳐의 Refcount가 1증가한다. 
-	m_SwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)m_RenderTarget.GetAddressOf());
-
-	// DepthStencilTarget 은 직접 제작해야 함
-	// m_DepthStencilTarget 제작하기
-	D3D11_TEXTURE2D_DESC Desc = {};
-
-	// 텍스처 1장
-	Desc.ArraySize			= 1;
-
-	// 해상도 - 깊이 타겟도 렌더타겟과 해상도가 동일해야 한다. 
-	Desc.Width				= (UINT)m_Resolution.x;
-	Desc.Height				= (UINT)m_Resolution.y;
-	Desc.Format				= DXGI_FORMAT_D24_UNORM_S8_UINT;
-
-	// CPU메모리 접근 옵션 - CPU 접근 불가 
-	Desc.CPUAccessFlags		= 0;
-	Desc.Usage				= D3D11_USAGE_DEFAULT;
-
-	// 용도
-	Desc.BindFlags			= D3D11_BIND_DEPTH_STENCIL;
-
-	Desc.MipLevels			= 1; // 민맵, 저화질 버전 텍스쳐 추가 생성, 1 == 원본
-	Desc.MiscFlags			= 0;
-	Desc.SampleDesc.Count	= 1;
-	Desc.SampleDesc.Quality = 0;
-
-	if (FAILED(m_Device->CreateTexture2D(&Desc, nullptr, m_DepthStencilTarget.GetAddressOf())))
+	ComPtr<ID3D11Texture2D> pBackBuffer;
+	if (FAILED(m_SwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)pBackBuffer.GetAddressOf())))
 	{
 		return E_FAIL;
 	}
 
-	// RenderTargetView
-	if (FAILED(m_Device->CreateRenderTargetView(m_RenderTarget.Get(), nullptr, m_RTV.GetAddressOf())))
+	return m_RenderTarget->Create(pBackBuffer);
+}
+
+int Device::CreateGameTarget(UINT _Width, UINT _Height)
+{
+	// 게임 장면을 그린 뒤(RTV) ViewPortUI 에서 읽어야(SRV) 하므로 두 용도를 모두 지정한다
+	// 알파가 없는 포맷을 사용해서, UI 에 출력할 때 게임 화면이 반투명해지지 않게 한다
+	if (FAILED(m_GameRenderTarget->Create(_Width, _Height, DXGI_FORMAT_B8G8R8X8_UNORM
+		, D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE, D3D11_USAGE_DEFAULT)))
 	{
 		return E_FAIL;
 	}
 
-	// DepthStencilView
-	if (FAILED(m_Device->CreateDepthStencilView(m_DepthStencilTarget.Get(), nullptr, m_DSV.GetAddressOf())))
-	{
-		return E_FAIL;
-	}	
-
-	return S_OK;
+	// 깊이 타겟은 함께 사용하는 렌더타겟과 해상도가 같아야 한다
+	return m_DepthStencilTarget->Create(_Width, _Height, DXGI_FORMAT_D24_UNORM_S8_UINT
+		, D3D11_BIND_DEPTH_STENCIL, D3D11_USAGE_DEFAULT);
 }
 
 int Device::CreateRasterizerState()

@@ -2,6 +2,7 @@
 #include "ComponentUI.h"
 
 #include "components.h"
+#include "AssetMgr.h"
 
 ComponentUI::ComponentUI(const string& _Title, COMPONENT_TYPE _Type)
 	: EditorUI(_Title)
@@ -148,6 +149,84 @@ static void ShowAssetKey(const char* _Label, Asset* _Asset)
 	ImGui::Text("%s: %ls", _Label, _Asset ? _Asset->GetKey().c_str() : L"None");
 }
 
+// 에셋 키에서 맨 앞 폴더와 확장자를 뺀 이름 (UTF-8)
+string AssetLabel(Asset* _Asset)
+{
+	if (nullptr == _Asset)
+		return "None";
+
+	wstring name = _Asset->GetKey();
+	const size_t folder = name.find(L'\\', 1);
+	if (wstring::npos != folder)
+		name = name.substr(folder + 1);
+	const size_t ext = name.find_last_of(L'.');
+	if (wstring::npos != ext)
+		name = name.substr(0, ext);
+
+	const int iSize = WideCharToMultiByte(CP_UTF8, 0, name.data(), (int)name.size(), nullptr, 0, nullptr, nullptr);
+	string label(iSize, '\0');
+	if (0 < iSize)
+		WideCharToMultiByte(CP_UTF8, 0, name.data(), (int)name.size(), &label[0], iSize, nullptr, nullptr);
+	return label;
+}
+
+// 검색칸이 있는 에셋 드롭다운, 새로 고르면 _Selected 에 넣고 true 를 반환한다
+bool AssetCombo(const char* _ID, ASSET_TYPE _Type, Asset* _Current, bool _AllowNone, Ptr<Asset>& _Selected)
+{
+	// 드롭다운은 한 번에 하나만 열리므로 검색어를 함께 사용한다
+	static ImGuiTextFilter filter;
+
+	if (!ImGui::BeginCombo(_ID, AssetLabel(_Current).c_str(), ImGuiComboFlags_HeightLargest))
+		return false;
+
+	const float fWidth = max(ImGui::GetContentRegionAvail().x, ImGui::GetFontSize() * 18.f);
+
+	if (ImGui::IsWindowAppearing())
+	{
+		filter.Clear();
+		ImGui::SetKeyboardFocusHere();
+	}
+
+	ImGui::SetNextItemWidth(fWidth);
+	if (ImGui::InputTextWithHint("##Search", "Search", filter.InputBuf, sizeof(filter.InputBuf)))
+		filter.Build();
+
+	bool bChanged = false;
+
+	// 검색칸은 고정하고 목록만 스크롤한다
+	if (ImGui::BeginChild("##List", ImVec2(fWidth, ImGui::GetTextLineHeightWithSpacing() * 12.f)))
+	{
+		if (_AllowNone && !filter.IsActive() && ImGui::Selectable("None", nullptr == _Current))
+		{
+			_Selected = nullptr;
+			bChanged = true;
+		}
+
+		for (auto& pair : AssetMgr::GetInst()->m_Asset[(UINT)_Type])
+		{
+			Asset* pAsset = pair.second.Get();
+			const string label = AssetLabel(pAsset);
+			if (!filter.PassFilter(label.c_str()))
+				continue;
+
+			ImGui::PushID(pAsset);
+			if (ImGui::Selectable(label.c_str(), pAsset == _Current))
+			{
+				_Selected = pAsset;
+				bChanged = true;
+			}
+			ImGui::PopID();
+		}
+	}
+	ImGui::EndChild();
+
+	if (bChanged)
+		ImGui::CloseCurrentPopup();
+
+	ImGui::EndCombo();
+	return bChanged;
+}
+
 MeshRenderUI::MeshRenderUI()
 	: ComponentUI("Mesh Render", COMPONENT_TYPE::MESH_RENDER)
 {}
@@ -166,7 +245,15 @@ SpriteRenderUI::SpriteRenderUI()
 void SpriteRenderUI::DrawContent()
 {
 	CSpriteRender* pRender = static_cast<CSpriteRender*>(GetTarget().Get());
-	ShowAssetKey("Sprite", pRender->GetSprite().Get());
+
+	ImGui::AlignTextToFramePadding();
+	ImGui::TextUnformatted("Sprite");
+	ImGui::SameLine();
+	ImGui::SetNextItemWidth(-FLT_MIN);
+
+	Ptr<Asset> pSelected = nullptr;
+	if (AssetCombo("##Sprite", ASSET_TYPE::SPRITE, pRender->GetSprite().Get(), true, pSelected))
+		pRender->SetSprite(static_cast<ASprite*>(pSelected.Get()));
 }
 
 FlipbookRenderUI::FlipbookRenderUI()
@@ -179,4 +266,26 @@ void FlipbookRenderUI::DrawContent()
 	ShowAssetKey("Flipbook", pRender->GetFlipbook().Get());
 	ImGui::Text("Count: %u", pRender->GetFlipbookCount());
 	ImGui::Text("Playing: %s", pRender->GetPlaying() ? "Yes" : "No");
+
+	// Play 에 넘기는 번호별로 플립북을 교체한다
+	for (UINT i = 0; i < pRender->GetFlipbookCount(); ++i)
+	{
+		ImGui::PushID((int)i);
+		ImGui::AlignTextToFramePadding();
+
+		// 현재 플립북의 번호는 색으로 구분한다
+		if (pRender->IsCurrent(i))
+			ImGui::TextColored(ImVec4(0.4f, 0.9f, 0.5f, 1.f), "[%u]", i);
+		else
+			ImGui::Text("[%u]", i);
+
+		ImGui::SameLine();
+		ImGui::SetNextItemWidth(-FLT_MIN);
+
+		Ptr<Asset> pSelected = nullptr;
+		if (AssetCombo("##Flipbook", ASSET_TYPE::FLIPBOOK, pRender->GetFlipbook(i).Get(), false, pSelected))
+			pRender->SetFlipbook(i, static_cast<AFlipbook*>(pSelected.Get()));
+
+		ImGui::PopID();
+	}
 }

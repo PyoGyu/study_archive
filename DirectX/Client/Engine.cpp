@@ -56,6 +56,14 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 
 void Engine::Progress()
 {
+	// 창이나 ViewPortUI 의 크기가 바뀌었으면, 렌더타겟을 사용하기 전에 다시 만든다
+	if (FAILED(Device::GetInst()->ApplyResize()))
+	{
+		MessageBox(m_hWnd, L"렌더타겟 크기 변경 실패", L"Device 오류", MB_OK);
+		DestroyWindow(m_hWnd);
+		return;
+	}
+
 	// 관리자 동작 수행
 	// 키입력 이벤트 처리 -> KeyMgr
 	// ImGui 에 입력 중일 때는 게임이 키보드에 반응하지 않게 막는다
@@ -79,14 +87,8 @@ void Engine::Progress()
 
 void Engine::ChangWindowResolution(UINT _Width, UINT _Height)
 {
-	// 해상도를 조작하려면 메뉴바 유무를 알아야 됨
-	bool bMenu = GetMenu(m_hWnd);
-
-	// 실제 렌더링 공간 해상도를 가지기 위한 윈도우의 크기를 알려주는 함수
-	RECT rt = { 0, 0, _Width, _Height };
-	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, bMenu);
-
+	// Borderless 윈도우는 테두리와 타이틀바가 없으므로, 윈도우 크기가 곧 렌더링 공간 해상도이다
 	// 윈도우 해상도 설정
 	// 윈도우 좌상단 기준으로 위치를 설정하고, 가로세로 해상도를 설정할 수 있는 함수
-	SetWindowPos(m_hWnd, nullptr, 10, 10, rt.right - rt.left, rt.bottom - rt.top, 0);
+	SetWindowPos(m_hWnd, nullptr, 10, 10, _Width, _Height, 0);
 }

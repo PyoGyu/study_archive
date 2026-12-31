@@ -58,20 +58,20 @@ void CCamera::FinalTick()
 	// 뷰행렬 == 카메라 원점 이동 -> 카메라 전방방향을 z축으로 돌리는 회전
 	m_matView = matTrans * matRot;
 
+	// 게임 화면(ViewPortUI) 크기가 바뀌어도 화면이 찌그러지지 않게, 현재 비율을 사용한다
+	Vec2 vResolution = Device::GetInst()->GetGameResolution();
+	const float fAspectRatio = vResolution.x / vResolution.y;
+
 	// 투영행렬 계산
 	if (PROJ_TYPE::ORTHOGRAPHIC == m_ProjType)
 	{
-		m_matProj = XMMatrixOrthographicLH(m_Width, m_Height, 1.f, m_Far);
+		// 세로 범위는 유지하고, 비율이 달라진 만큼 가로 범위를 조절한다
+		m_matProj = XMMatrixOrthographicLH(m_Width * (fAspectRatio / m_AspectRatio), m_Height, 1.f, m_Far);
 	}
 	// Perspective
 	else
 	{
-		// 창 크기가 바뀌어도 화면이 찌그러지지 않게 한다
-		Vec2 vResolution = Device::GetInst()->GetResolution();
-		m_AspectRatio = vResolution.x / vResolution.y;
-
-		m_matProj = XMMatrixPerspectiveFovLH(m_FOV, m_AspectRatio, 1.f, m_Far);
-
+		m_matProj = XMMatrixPerspectiveFovLH(m_FOV, fAspectRatio, 1.f, m_Far);
 	}	
 }
 

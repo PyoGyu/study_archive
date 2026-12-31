@@ -2,6 +2,11 @@
 #include "EditorUI.h"
 #include "Object.h"
 
+// 에셋 키에서 맨 앞 폴더와 확장자를 뺀 이름 (UTF-8)
+string AssetLabel(Asset* _Asset);
+// 검색칸이 있는 에셋 드롭다운, 새로 고르면 _Selected 에 넣고 true 를 반환한다
+bool AssetCombo(const char* _ID, ASSET_TYPE _Type, Asset* _Current, bool _AllowNone, Ptr<Asset>& _Selected);
+
 // 컴포넌트 하나의 정보를 보여주는 UI 들의 부모
 class ComponentUI :
 	public EditorUI

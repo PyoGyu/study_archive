@@ -7,6 +7,7 @@
 #include "Engine.h"
 #include "Device.h"
 #include "Entity.h"
+#include "ImGuiMgr.h"
 
 // 1. 미사일 스크립트 생성
 // - 오브젝트를 y 축 + 방향으로 일정 속도로 이동시키는 스크립트
@@ -63,8 +64,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE    hInstance,      // 프로세스 핸들
     // 윈도우 생성
     // 문자열로 윈도우 구성정보 탐색 및 사용, 윈도우 생성
     //                      (윈도우 정보 키값, 창 이름
-    HWND hWnd = CreateWindowW(L"Test", L"Game", WS_OVERLAPPEDWINDOW,
-        CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, hInstance, nullptr);
+    // Borderless : 타이틀바(WS_CAPTION) 없이, 크기 조절과 최소화/최대화 기능만 남긴다
+    HWND hWnd = CreateWindowW(L"Test", L"Game",
+        WS_POPUP | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,
+        0, 0, 0, 0, nullptr, nullptr, hInstance, nullptr);
 
     // 윈도우가 안 만들어졌으면, 바로 프로세스 종료
     if (!hWnd)
@@ -146,6 +149,57 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     switch (message)
     {
+    case WM_NCCALCSIZE:
+        // 윈도우 전체를 클라이언트 영역으로 사용해서 기본 테두리를 없앤다
+        return 0;
+    case WM_GETMINMAXINFO:
+    {
+        // 최대화했을 때 작업표시줄을 가리지 않게, 모니터의 작업 영역만큼만 커지게 한다
+        MONITORINFO info = {};
+        info.cbSize = sizeof(MONITORINFO);
+        if (!GetMonitorInfo(MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST), &info))
+            return DefWindowProc(hWnd, message, wParam, lParam);
+
+        MINMAXINFO* pInfo = (MINMAXINFO*)lParam;
+        pInfo->ptMaxPosition.x = info.rcWork.left - info.rcMonitor.left;
+        pInfo->ptMaxPosition.y = info.rcWork.top - info.rcMonitor.top;
+        pInfo->ptMaxSize.x = info.rcWork.right - info.rcWork.left;
+        pInfo->ptMaxSize.y = info.rcWork.bottom - info.rcWork.top;
+    }
+        break;
+    case WM_NCHITTEST:
+    {
+        // 기본 테두리와 타이틀바가 없으므로, 마우스 위치가 어떤 역할인지 직접 알려준다
+        POINT pt = { (short)LOWORD(lParam), (short)HIWORD(lParam) };
+        ScreenToClient(hWnd, &pt);
+
+        RECT rt = {};
+        GetClientRect(hWnd, &rt);
+
+        // 가장자리 : 크기 조절
+        if (!IsZoomed(hWnd))
+        {
+            const int Border = 5;
+            const bool bLeft = pt.x < Border;
+            const bool bRight = pt.x >= rt.right - Border;
+
+            if (pt.y < Border)
+                return bLeft ? HTTOPLEFT : (bRight ? HTTOPRIGHT : HTTOP);
+            if (pt.y >= rt.bottom - Border)
+                return bLeft ? HTBOTTOMLEFT : (bRight ? HTBOTTOMRIGHT : HTBOTTOM);
+            if (bLeft)
+                return HTLEFT;
+            if (bRight)
+                return HTRIGHT;
+        }
+
+        // ImGui 타이틀바 : 윈도우 이동, 더블클릭 최대화 (오른쪽 끝의 닫기 버튼은 ImGui 가 처리한다)
+        const int Height = ImGuiMgr::GetInst()->GetTitleBarHeight();
+        if (pt.y < Height && pt.x < rt.right - Height && ImGuiMgr::GetInst()->IsTitleBarHovered())
+            return HTCAPTION;
+
+        return HTCLIENT;
+    }
     case WM_LBUTTONDOWN:
     {
         int a = 1;
@@ -191,12 +245,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         }
         break;
     case WM_SIZE:
-        // ImGui 와 게임이 창 전체에 그려지도록 렌더타겟을 창 크기에 맞춘다
-        if (FAILED(Device::GetInst()->Resize(LOWORD(lParam), HIWORD(lParam))))
-        {
-            MessageBox(hWnd, L"렌더타겟 크기 변경 실패", L"Device 오류", MB_OK);
-            DestroyWindow(hWnd);
-        }
+        // SwapChain 렌더타겟을 창 크기에 맞추도록 요청한다 (다음 프레임에 적용)
+        if (SIZE_MINIMIZED != wParam)
+            Device::GetInst()->RequestResize(LOWORD(lParam), HIWORD(lParam));
         break;
     case WM_PAINT:
         {

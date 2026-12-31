@@ -3,6 +3,8 @@
 
 EditorUI::EditorUI(const string& _Title)
 	:  m_Active(true)
+	, m_OpenCenter(false)
+	, m_OpenSize(480.f, 400.f)
 	, m_Parent(nullptr)
 {
 	SetTitle(_Title);
@@ -45,6 +47,24 @@ void EditorUI::AddChild(Ptr<EditorUI> _Child)
 	_Child->m_Parent = this;
 }
 
+void EditorUI::Focus()
+{
+	if (m_Active)
+		ImGui::SetWindowFocus(m_FullName.c_str());
+}
+
+void EditorUI::ShowCenter()
+{
+	if (m_Active)
+	{
+		Focus();
+		return;
+	}
+
+	m_Active = true;
+	m_OpenCenter = true;
+}
+
 void EditorUI::Tick()
 {
 	if (!m_Active)
@@ -58,6 +78,17 @@ void EditorUI::Tick()
 	{
 		// 저장된 크기가 없는 첫 실행에만 적용된다
 		ImGui::SetNextWindowSize(ImVec2(320.f, 200.f), ImGuiCond_FirstUseEver);
+
+		if (m_OpenCenter)
+		{
+			// 닫히기 전의 도킹 위치 대신, 메인 윈도우 가운데에 떠 있는 창으로 연다
+			const ImGuiViewport* pViewport = ImGui::GetMainViewport();
+			ImGui::SetNextWindowDockID(0, ImGuiCond_Always);
+			ImGui::SetNextWindowViewport(pViewport->ID);
+			ImGui::SetNextWindowSize(m_OpenSize, ImGuiCond_Always);
+			ImGui::SetNextWindowPos(pViewport->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+			m_OpenCenter = false;
+		}
 
 		// 창의 닫기 버튼을 누르면 m_Active 가 false 가 된다
 		bVisible = ImGui::Begin(m_FullName.c_str(), &m_Active);
