@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "CRender.h"
-#include "ASprite.h"
+#include "ATileMap.h"
 #include "StructuredBuffer.h"
 
 class CTileRender :
@@ -13,24 +13,15 @@ private:
         Vec2 vSliceUV;
     };
 
+    Ptr<ATileMap>           m_TileMap;
     Ptr<StructuredBuffer>   m_TileBuffer;
-    vector<Ptr<ASprite>>    m_vecTileSprite;
     vector<tTileData>       m_vecTileData;
-    UINT                    m_ColCount;
-    UINT                    m_RowCount;
-    Vec2                    m_TileSize;
 
-    void UpdateScale();
+    bool UpdateScale();
 
 public:
-    GET(UINT, ColCount);
-    GET(UINT, RowCount);
-    GET(Vec2, TileSize);
-
-    void SetTileCount(UINT _ColCount, UINT _RowCount);
-    void SetTileSize(Vec2 _TileSize);
-    void SetTileSprite(UINT _Col, UINT _Row, Ptr<ASprite> _Sprite);
-    Ptr<ASprite> GetTileSprite(UINT _Col, UINT _Row) const;
+    GET(Ptr<ATileMap>, TileMap);
+    void SetTileMap(Ptr<ATileMap> _TileMap);
 
 public:
     virtual void Begin() override;

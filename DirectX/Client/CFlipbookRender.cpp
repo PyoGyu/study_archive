@@ -2,37 +2,32 @@
 #include "CFlipbookRender.h"
 
 #include "AssetMgr.h"
-#include "CTransform.h"
 #include "TimeMgr.h"
+#include <cmath>
 
 CFlipbookRender::CFlipbookRender()
 	: CRender(COMPONENT_TYPE::FLIPBOOK_RENDER)
-	, m_FPS(10.f)
+	, m_FPS(0.f)
 	, m_Frame(0.f)
-	, m_Repeat(true)
+	, m_Repeat(false)
 	, m_Playing(false)
-	, m_PlaySpeed(1.f)
-	, m_Paused(false)
 {
 	SetMesh(FIND(AMesh, L"RectMesh"));
 	SetMtrl(FIND(AMaterial, L"Sprite2DMtrl"));
 }
 
 CFlipbookRender::~CFlipbookRender()
-{
-}
+{}
 
 void CFlipbookRender::AddFlipbook(Ptr<AFlipbook> _Flipbook)
 {
-	// FIND 실패로 들어온 nullptr을 여기서 잡는다
-	assert(_Flipbook.Get());
-
-	m_vecFlipbook.push_back(_Flipbook);
+	if (nullptr != _Flipbook.Get())
+		m_vecFlipbook.push_back(_Flipbook);
 }
 
 Ptr<AFlipbook> CFlipbookRender::GetFlipbook(UINT _Idx) const
 {
-	if (_Idx >= m_vecFlipbook.size())
+	if (_Idx >= GetFlipbookCount())
 		return nullptr;
 
 	return m_vecFlipbook[_Idx];
@@ -41,50 +36,38 @@ Ptr<AFlipbook> CFlipbookRender::GetFlipbook(UINT _Idx) const
 void CFlipbookRender::Play(UINT _Idx, float _FPS, bool _Repeat)
 {
 	Ptr<AFlipbook> pFlipbook = GetFlipbook(_Idx);
-	if (nullptr == pFlipbook.Get())
-		return;
-
-	m_FPS = _FPS;
-	m_Repeat = _Repeat;
-
-	// 이미 재생 중인 플립북이면 처음으로 되돌리지 않는다
-	if (m_Playing && m_Flipbook.Get() == pFlipbook.Get())
+	if (nullptr == pFlipbook.Get() || 0 == pFlipbook->GetSpriteCount() || _FPS <= 0.f)
 		return;
 
 	m_Flipbook = pFlipbook;
+	m_FPS = _FPS;
 	m_Frame = 0.f;
+	m_Repeat = _Repeat;
 	m_Playing = true;
 }
 
 void CFlipbookRender::Stop()
 {
-	// 현재 프레임은 화면에 유지된다
 	m_Playing = false;
 }
 
 void CFlipbookRender::FinalTick()
 {
-	if (!m_Playing || m_Paused || m_FPS <= 0.f)
+	if (!m_Playing)
 		return;
 
-	UINT SpriteCount = m_Flipbook->GetSpriteCount();
-	if (SpriteCount == 0)
-		return;
+	UINT iCount = m_Flipbook->GetSpriteCount();
+	m_Frame += DT * m_FPS;
 
-	m_Frame += DT * m_FPS * m_PlaySpeed;
-
-	if (m_Frame < (float)SpriteCount)
-		return;
-
-	if (m_Repeat)
+	if (m_Frame >= iCount)
 	{
-		m_Frame = fmodf(m_Frame, (float)SpriteCount);
-	}
-	else
-	{
-		// 마지막 프레임에서 멈춘다
-		m_Frame = (float)(SpriteCount - 1);
-		m_Playing = false;
+		if (m_Repeat)
+			m_Frame = fmodf(m_Frame, (float)iCount);
+		else
+		{
+			m_Frame = (float)(iCount - 1);
+			Stop();
+		}
 	}
 }
 

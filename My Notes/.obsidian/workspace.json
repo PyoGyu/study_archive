@@ -23,8 +23,26 @@
               "icon": "lucide-file",
               "title": "Tilemap"
             }
+          },
+          {
+            "id": "8f29106928593df0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "guid.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "guid"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -226,8 +244,8 @@
           }
         ],
         "direction": "vertical",
-        "x": -867,
-        "y": 24,
+        "x": -937,
+        "y": 14,
         "width": 821,
         "height": 969,
         "maximize": false,
@@ -235,9 +253,10 @@
       }
     ]
   },
-  "active": "60622c76a41e63a9",
+  "active": "8f29106928593df0",
   "lastOpenFiles": [
     "수업.md",
+    "guid.md",
     "Tilemap.md",
     "알고리즘 & 자료구조/시간 복잡도.md",
     "문제 풀이/1227.md",
@@ -264,7 +283,6 @@
     "list.md",
     "가상함수.md",
     "C++ 학습자료/동적할당.md",
-    "C++ 학습자료/문법.md",
     "오답노트",
     "Image/LinkedList_.svg",
     "Image",

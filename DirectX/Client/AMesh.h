@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Asset.h"
 
 class AMesh : public Asset
@@ -14,8 +14,12 @@ private:
 	UINT					m_VtxCount;
 	UINT					m_IdxCount;
 
-	void*					m_VtxSysMem;
-	void*					m_IdxSysMem;
+	vector<Vtx>             m_VtxSysMem;
+	vector<UINT>            m_IdxSysMem;
+
+public:
+	virtual int Save(const wstring& _RelativePath) override;
+	virtual int Load(const wstring& _RelativePath) override;
 
 public:
 	int Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCount);

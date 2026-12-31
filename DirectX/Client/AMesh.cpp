@@ -1,58 +1,66 @@
 ﻿#include "pch.h"
+#include "AssetFile.h"
 #include "AMesh.h"
 
 #include "Device.h"
 
 AMesh::AMesh()
 	: Asset(ASSET_TYPE::MESH)
-{
-}
+	, m_VBDesc{}
+	, m_IBDesc{}
+	, m_VtxCount(0)
+	, m_IdxCount(0)
+{}
 
 AMesh::~AMesh()
-{
-}
+{}
 
 int AMesh::Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCount)
 {
-	m_VtxCount = _VtxCount;
-	m_IdxCount = _IdxCount;
+	if (nullptr == _VtxSysMem || nullptr == _IdxSysMem || !_VtxCount || !_IdxCount
+		|| _VtxCount > UINT_MAX / sizeof(Vtx) || _IdxCount > UINT_MAX / sizeof(UINT))
+		return E_INVALIDARG;
 
-	m_VBDesc.ByteWidth = sizeof(Vtx) * _VtxCount; // 버퍼 크기	
-	m_VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	m_VBDesc.Usage = D3D11_USAGE_DEFAULT;
-	m_VBDesc.CPUAccessFlags = 0;
-	m_VBDesc.StructureByteStride = 0;
+	for (UINT i = 0; i < _IdxCount; ++i)
+		if (_IdxSysMem[i] >= _VtxCount)
+			return E_INVALIDARG;
 
+	D3D11_BUFFER_DESC VBDesc = {};
+	VBDesc.ByteWidth = sizeof(Vtx) * _VtxCount;
+	VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	VBDesc.Usage = D3D11_USAGE_DEFAULT;
+
+	D3D11_BUFFER_DESC IBDesc = {};
+	IBDesc.ByteWidth = sizeof(UINT) * _IdxCount;
+	IBDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+	IBDesc.Usage = D3D11_USAGE_DEFAULT;
+
+	ComPtr<ID3D11Buffer> pVB, pIB;
 	D3D11_SUBRESOURCE_DATA SubRes = {};
 	SubRes.pSysMem = _VtxSysMem;
-
-	if (FAILED(DEVICE->CreateBuffer(&m_VBDesc, &SubRes, m_VB.GetAddressOf())))
-	{
+	if (FAILED(DEVICE->CreateBuffer(&VBDesc, &SubRes, pVB.GetAddressOf())))
 		return E_FAIL;
-	}
-
-	// 인덱스 정보가 저장되는 버퍼 생성
-	m_IBDesc.ByteWidth = sizeof(UINT) * _IdxCount; // 버퍼 크기	
-	m_IBDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
-	m_IBDesc.Usage = D3D11_USAGE_DEFAULT;
-	m_IBDesc.CPUAccessFlags = 0;
-	m_IBDesc.StructureByteStride = 0;
 
 	SubRes.pSysMem = _IdxSysMem;
-
-	if (FAILED(DEVICE->CreateBuffer(&m_IBDesc, &SubRes, m_IB.GetAddressOf())))
-	{
+	if (FAILED(DEVICE->CreateBuffer(&IBDesc, &SubRes, pIB.GetAddressOf())))
 		return E_FAIL;
-	}
 
+	m_VtxSysMem.assign(_VtxSysMem, _VtxSysMem + _VtxCount);
+	m_IdxSysMem.assign(_IdxSysMem, _IdxSysMem + _IdxCount);
+	m_VtxCount = _VtxCount;
+	m_IdxCount = _IdxCount;
+	m_VBDesc = VBDesc;
+	m_IBDesc = IBDesc;
+	m_VB = pVB;
+	m_IB = pIB;
 	return S_OK;
 }
 
 void AMesh::Binding()
 {
-	// 렌더링에 사용할 버텍스 버퍼와 인덱스 버퍼 전달 
 	UINT Stride = sizeof(Vtx);
 	UINT Offset = 0;
+
 	CONTEXT->IASetVertexBuffers(0, 1, m_VB.GetAddressOf(), &Stride, &Offset);
 	CONTEXT->IASetIndexBuffer(m_IB.Get(), DXGI_FORMAT_R32_UINT, 0);
 }
@@ -61,9 +69,43 @@ void AMesh::Render()
 {
 	Binding();
 
-	// 렌더링 파이프라인 시작
-	//CONTEXT->Draw(6, 0);
 	CONTEXT->DrawIndexed(m_IdxCount, 0, 0);
 }
 
+int AMesh::Save(const wstring& _RelativePath)
+{
+	AssetFile file(_RelativePath, true);
+	wstring name = GetName();
+	if (!m_VtxCount || !m_IdxCount || !file.Header(*this, name)
+		|| !file.Value(m_VtxCount) || !file.Value(m_IdxCount)
+		|| !file.Bytes(m_VtxSysMem.data(), m_VBDesc.ByteWidth)
+		|| !file.Bytes(m_IdxSysMem.data(), m_IBDesc.ByteWidth) || !file.FinishAsset(*this, _RelativePath))
+		return E_FAIL;
+
+	SetPath(_RelativePath);
+	return S_OK;
+}
+
+int AMesh::Load(const wstring& _RelativePath)
+{
+	AssetFile file(_RelativePath, false);
+	wstring name;
+	UINT vtxCount, idxCount;
+	if (!file.Header(*this, name) || !file.Value(vtxCount) || !file.Value(idxCount)
+		|| !vtxCount || !idxCount || vtxCount > UINT_MAX / sizeof(Vtx) || idxCount > UINT_MAX / sizeof(UINT)
+		|| file.Remaining() != (UINT64)vtxCount * sizeof(Vtx) + (UINT64)idxCount * sizeof(UINT))
+		return E_FAIL;
+
+	vector<Vtx> vertices(vtxCount);
+	vector<UINT> indices(idxCount);
+	if (!file.Bytes(vertices.data(), vtxCount * sizeof(Vtx))
+		|| !file.Bytes(indices.data(), idxCount * sizeof(UINT)) || !file.Finish()
+		|| FAILED(Create(vertices.data(), vtxCount, indices.data(), idxCount)))
+		return E_FAIL;
+
+	file.RestoreGUID(*this);
+	SetName(name);
+	SetPath(_RelativePath);
+	return S_OK;
+}
 

@@ -98,6 +98,7 @@ enum class ASSET_TYPE
 	FLIPBOOK,
 	SOUND,
 	LEVEL,
+	TILEMAP,
 
 	END,
 };

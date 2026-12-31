@@ -54,5 +54,7 @@ public:
 public:
     CCamera();
     virtual ~CCamera();
+
+    friend class LevelFile;
 };
 

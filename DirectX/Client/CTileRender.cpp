@@ -7,80 +7,35 @@
 CTileRender::CTileRender()
 	: CRender(COMPONENT_TYPE::TILE_RENDER)
 	, m_TileBuffer(new StructuredBuffer)
-	, m_ColCount(0)
-	, m_RowCount(0)
-	, m_TileSize(64.f, 64.f)
 {
 	SetMesh(FIND(AMesh, L"RectMesh"));
 	SetMtrl(FIND(AMaterial, L"TileMapMtrl"));
-	SetTileCount(1, 1);
 }
 
 CTileRender::~CTileRender()
 {}
 
-void CTileRender::SetTileCount(UINT _ColCount, UINT _RowCount)
+void CTileRender::SetTileMap(Ptr<ATileMap> _TileMap)
 {
-	if (0 == _ColCount || 0 == _RowCount || _ColCount > UINT_MAX / _RowCount)
-		return;
-
-	UINT iTileCount = _ColCount * _RowCount;
-	if (_ColCount == m_ColCount && _RowCount == m_RowCount)
-		return;
-
-	if (iTileCount != m_ColCount * m_RowCount)
-	{
-		if (FAILED(m_TileBuffer->Create(sizeof(tTileData), iTileCount)))
-			return;
-	}
-
-	vector<Ptr<ASprite>> vecTileSprite(iTileCount);
-	for (UINT i = 0; i < m_RowCount && i < _RowCount; ++i)
-	{
-		for (UINT j = 0; j < m_ColCount && j < _ColCount; ++j)
-			vecTileSprite[i * _ColCount + j] = m_vecTileSprite[i * m_ColCount + j];
-	}
-
-	m_vecTileSprite.swap(vecTileSprite);
-	m_vecTileData.resize(iTileCount);
-	m_ColCount = _ColCount;
-	m_RowCount = _RowCount;
-
+	m_TileMap = _TileMap;
 	UpdateScale();
 }
 
-void CTileRender::SetTileSize(Vec2 _TileSize)
+bool CTileRender::UpdateScale()
 {
-	m_TileSize = _TileSize;
-	UpdateScale();
-}
-
-void CTileRender::SetTileSprite(UINT _Col, UINT _Row, Ptr<ASprite> _Sprite)
-{
-	if (_Col >= m_ColCount || _Row >= m_RowCount)
-		return;
-
-	m_vecTileSprite[_Row * m_ColCount + _Col] = _Sprite;
-}
-
-Ptr<ASprite> CTileRender::GetTileSprite(UINT _Col, UINT _Row) const
-{
-	if (_Col >= m_ColCount || _Row >= m_RowCount)
-		return nullptr;
-
-	return m_vecTileSprite[_Row * m_ColCount + _Col];
-}
-
-void CTileRender::UpdateScale()
-{
-	if (nullptr == GetOwner() || nullptr == GetOwner()->Transform().Get())
-		return;
+	if (nullptr == m_TileMap.Get() || nullptr == GetOwner() || nullptr == GetOwner()->Transform().Get())
+		return false;
 
 	Ptr<CTransform> pTransform = GetOwner()->Transform();
 	Vec3 vScale = pTransform->GetLocalScale();
-	vScale.x = m_ColCount * m_TileSize.x;
-	vScale.y = m_RowCount * m_TileSize.y;
-	pTransform->SetLocalScale(vScale);
+	Vec2 vTileSize = m_TileMap->GetTileSize();
+	float fWidth = m_TileMap->GetColCount() * vTileSize.x;
+	float fHeight = m_TileMap->GetRowCount() * vTileSize.y;
+	if (vScale.x == fWidth && vScale.y == fHeight)
+		return false;
+
+	pTransform->SetLocalScale(Vec3(fWidth, fHeight, vScale.z));
+	return true;
 }
 
 void CTileRender::Begin()
@@ -89,49 +44,58 @@ void CTileRender::Begin()
 }
 
 void CTileRender::FinalTick()
-{}
+{
+	if (UpdateScale())
+		GetOwner()->Transform()->FinalTick();
+}
 
 void CTileRender::Render()
 {
-	Ptr<ASprite> pAtlasSprite = nullptr;
-	Vec2 vTexel(0.f, 0.f);
+	if (nullptr == m_TileMap.Get())
+		return;
 
-	for (size_t i = 0; i < m_vecTileSprite.size(); ++i)
+	Ptr<ATexture> pAtlas = m_TileMap->GetAtlas();
+	if (nullptr == pAtlas.Get() || pAtlas->GetWidth() <= 0.f || pAtlas->GetHeight() <= 0.f)
+		return;
+
+	const vector<Ptr<ASprite>>& vecSprite = m_TileMap->GetTileSprites();
+	UINT iTileCount = (UINT)vecSprite.size();
+	if (m_vecTileData.size() != iTileCount)
 	{
-		const Ptr<ASprite>& pSprite = m_vecTileSprite[i];
+		if (FAILED(m_TileBuffer->Create(sizeof(tTileData), iTileCount)))
+			return;
+
+		m_vecTileData.resize(iTileCount);
+	}
+
+	Vec2 vTexel(1.f / pAtlas->GetWidth(), 1.f / pAtlas->GetHeight());
+	for (UINT i = 0; i < iTileCount; ++i)
+	{
+		const Ptr<ASprite>& pSprite = vecSprite[i];
 		tTileData& data = m_vecTileData[i];
-		if (nullptr == pSprite.Get() || nullptr == pSprite->GetAtlas().Get())
+		if (nullptr == pSprite.Get())
 		{
 			data = {};
 			continue;
-		}
-
-		if (nullptr == pAtlasSprite.Get())
-		{
-			pAtlasSprite = pSprite;
-			Ptr<ATexture> pAtlas = pSprite->GetAtlas();
-			if (pAtlas->GetWidth() <= 0.f || pAtlas->GetHeight() <= 0.f)
-				return;
-
-			vTexel = Vec2(1.f / pAtlas->GetWidth(), 1.f / pAtlas->GetHeight());
 		}
 
 		data.vLeftTopUV = pSprite->GetLeftTop() * vTexel;
 		data.vSliceUV = pSprite->GetSlice() * vTexel;
 	}
 
-	if (nullptr == pAtlasSprite.Get())
+	if (FAILED(m_TileBuffer->SetData(m_vecTileData.data(), iTileCount)))
 		return;
 
-	int iColCount = (int)m_ColCount;
-	int iRowCount = (int)m_RowCount;
+	GetOwner()->Transform()->Binding();
+
+	int iColCount = (int)m_TileMap->GetColCount();
+	int iRowCount = (int)m_TileMap->GetRowCount();
 	GetMtrl()->SetScalarParam(SCALAR_PARAM::INT_0, &iColCount);
 	GetMtrl()->SetScalarParam(SCALAR_PARAM::INT_1, &iRowCount);
-
-	if (FAILED(m_TileBuffer->SetData(m_vecTileData.data(), (UINT)m_vecTileData.size())))
-		return;
+	GetMtrl()->SetTexture(TEX_PARAM::TEX_0, pAtlas);
+	GetMtrl()->Binding();
 
 	m_TileBuffer->Binding(8);
-	RenderSprite(pAtlasSprite);
+	GetMesh()->Render();
 	m_TileBuffer->Clear(8);
 }

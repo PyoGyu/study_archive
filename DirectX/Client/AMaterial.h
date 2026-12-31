@@ -15,6 +15,9 @@ private:
 
     RENDER_DOMAIN       m_Domain;
 
+public:
+    virtual int Save(const wstring& _RelativePath) override;
+    virtual int Load(const wstring& _RelativePath) override;
 
 public:
     GET_SET(Ptr<AGraphicShader>, Shader);

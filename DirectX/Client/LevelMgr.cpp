@@ -41,8 +41,9 @@ void LevelMgr::Init()
 	m_CurLevel->AddObject(0, p_Object);
 
 
-	Ptr<AMaterial> pMtrl = FIND(AMaterial, L"Std2DMtrl");
-	pMtrl->SetTexture(TEX_PARAM::TEX_0, LOAD(ATexture, L"\\Texture\\Link.png"));
+	/*Ptr<AMaterial> pMtrl = FIND(AMaterial, L"Std2DMtrl");
+	pMtrl->SetTexture(TEX_PARAM::TEX_0, LOAD(ATexture, L"\\Texture\\link.png"));
+	pMtrl->Save(L"\\Material\\Std2DMtrl.mtrl");*/
 
 
 	// 1번 오브젝트
@@ -101,7 +102,8 @@ void LevelMgr::Init()
 
 	pTileMap->Transform()->SetLocalPos(Vec3(0.f, -150.f, 500.f));
 	Ptr<CTileRender> pTileRender = pTileMap->GetComponent<CTileRender>();
-	pTileRender->SetTileCount(4, 4);
+	pTileRender->SetTileMap(FIND(ATileMap, L"\\TileMap\\Stage01.tilemap"));
+	/*pTileRender->SetTileCount(4, 4);
 	pTileRender->SetTileSize(Vec2(64.f, 64.f));
 	Ptr<ASprite> pTileSprite = FIND(ASprite, L"\\Sprite\\TileSprite_0.sprite");
 
@@ -109,7 +111,7 @@ void LevelMgr::Init()
 	{
 		for (UINT j = 0; j < pTileRender->GetColCount(); ++j)
 			pTileRender->SetTileSprite(j, i, pTileSprite);
-	}
+	}*/
 	m_CurLevel->AddObject(0, pTileMap);
 
 	Ptr<Object> pMonster = new Object;

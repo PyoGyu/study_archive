@@ -10,14 +10,14 @@ private:
     ComPtr<ID3D11ShaderResourceView>    m_SRV;     // texture id 정보
     D3D11_TEXTURE2D_DESC                m_Desc;   
     
+public:
+    virtual int Save(const wstring& _RelativePath) override;
+    virtual int Load(const wstring& _RelativePath) override;
 
 public:
     int Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, D3D11_BIND_FLAG _Flag, D3D11_USAGE _Usage);  // 원본이미지 없이 바로 생성
     float GetWidth() const { return m_Desc.Width; }
     float GetHeight() const { return m_Desc.Height; }
-
-private:
-        virtual int Load(const wstring& _RelativePath) override;
 
 public:
     void Binding(UINT _ReigsterNum);

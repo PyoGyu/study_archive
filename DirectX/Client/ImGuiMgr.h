@@ -1,5 +1,4 @@
 ﻿#pragma once
-
 #include "EditorUI.h"
 
 // ImGui 를 관리
@@ -11,6 +10,7 @@ private:
 	bool					m_Initialized;	// 초기화 성공 여부
 
 public:
+	void CreateContent();
 	int Init();
 	void Progress(); // 1프레임 진행
 	bool IsEditingText() const;

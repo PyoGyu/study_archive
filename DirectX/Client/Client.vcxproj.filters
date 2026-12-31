@@ -327,6 +327,9 @@
     </ClInclude>
     <ClInclude Include="CTileRender.h" />
     <ClInclude Include="StructuredBuffer.h" />
+    <ClInclude Include="AssetFile.h" />
+    <ClInclude Include="ATileMap.h" />
+    <ClInclude Include="Content.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -499,6 +502,8 @@
     </ClCompile>
     <ClCompile Include="CTileRender.cpp" />
     <ClCompile Include="StructuredBuffer.cpp" />
+    <ClCompile Include="ATileMap.cpp" />
+    <ClCompile Include="Content.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

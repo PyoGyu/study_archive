@@ -41,6 +41,7 @@ int Engine::Init(HWND _hWnd, UINT _Width, UINT _Height)
 	// Manager 초기화
 	PathMgr::GetInst()->Init();
 	AssetMgr::GetInst()->Init();
+	ImGuiMgr::GetInst()->CreateContent();
 	LevelMgr::GetInst()->Init();
 	RenderMgr::GetInst()->Init();
 

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Asset.h"
 
 class AGraphicShader : public Asset
@@ -17,6 +17,10 @@ private:
 	RS_TYPE						m_RSType;	// 레스터라이저 옵션
 	BS_TYPE						m_BSType;
 	DS_TYPE                     m_DSType;
+
+public:
+	virtual int Save(const wstring& _RelativePath) override { return S_OK; }
+	virtual int Load(const wstring& _RelativePath) override { return S_OK; }
 
 public:
 	GET_SET(D3D11_PRIMITIVE_TOPOLOGY, Topology);

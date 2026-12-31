@@ -2,6 +2,7 @@
 #include "ImGuiMgr.h"
 #include "Inspector.h"
 #include "Outliner.h"
+#include "Content.h"
 
 #include "Engine.h"
 #include "Device.h"
@@ -58,6 +59,11 @@ int ImGuiMgr::Init()
 
 	m_Initialized = true;
 	return S_OK;
+}
+
+void ImGuiMgr::CreateContent()
+{
+	m_vecUI.push_back(new Content);
 }
 
 void ImGuiMgr::CreateEditorUI()

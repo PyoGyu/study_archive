@@ -11,7 +11,11 @@ private:
     vector<Ptr<ASprite>>    m_vecSprite;
 
 public:
-    void AddSprite(Ptr<ASprite> _Sprite) { m_vecSprite.push_back(_Sprite); }
+    virtual int Save(const wstring& _RelativePath) override;
+    virtual int Load(const wstring& _RelativePath) override;
+
+public:
+    void AddSprite(Ptr<ASprite> _Sprite);
     Ptr<ASprite> GetSprite(UINT _Idx) const;
     UINT GetSpriteCount() const { return (UINT)m_vecSprite.size(); }
 

@@ -14,6 +14,10 @@ private:
     Vec2            m_BackgroundSize;
     
 public:
+    virtual int Save(const wstring& _RelativePath) override;
+    virtual int Load(const wstring& _RelativePath) override;
+
+public:
     GET_SET(Ptr<ATexture>, Atlas);
     GET_SET(Vec2, LeftTop);
     GET_SET(Vec2, Slice);

@@ -9,6 +9,10 @@ private:
     Ptr<Layer> m_Layer[MAX_LAYER];
 
 public:
+    virtual int Save(const wstring& _RelativePath) override;
+    virtual int Load(const wstring& _RelativePath) override;
+
+public:
     void Begin();
     void Tick();
     void FinalTick();

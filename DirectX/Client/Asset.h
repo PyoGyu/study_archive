@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Entity.h"
 
 class Asset :
@@ -10,17 +10,21 @@ private:
     const ASSET_TYPE      m_Type; //에셋의 타입
 
 public:
+    int SaveMeta(const wstring& _RelativePath) const;
+    static int ReadMeta(const wstring& _RelativePath, GUID& _GUID);
+
     GET(wstring, Key);
     GET(wstring, Path);
     GET(ASSET_TYPE, Type);
 
 private:
     void SetKey(const wstring& _Key) { m_Key = _Key; }
+protected:
     void SetPath(const wstring& _Path) { m_Path = _Path; }
 
 public:
-    virtual int Load(const wstring& _RelativePath) { return S_OK; }
-    virtual int Save(const wstring& _RelativePath) { return S_OK; }
+    virtual int Load(const wstring& _RelativePath) = 0;
+    virtual int Save(const wstring& _RelativePath) = 0;
 
 public:
     Asset(ASSET_TYPE _Type);

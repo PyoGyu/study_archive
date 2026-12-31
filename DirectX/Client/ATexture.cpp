@@ -1,7 +1,9 @@
-#include "pch.h"
+﻿#include "pch.h"
+#include "AssetFile.h"
 #include "ATexture.h"
 
 #include "Device.h"
+#include <cwctype>
 
 ATexture::ATexture()
 	: Asset(ASSET_TYPE::TEXTURE)
@@ -63,52 +65,97 @@ int ATexture::Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, D3D11_BIND_
 	return S_OK;
 }
 
-int ATexture::Load(const wstring& _RelativePath)
+static wstring TextureExtension(const wstring& _Path)
 {
-	wstring filePath = CONTENT_PATH;
-	filePath += _RelativePath;
+	size_t pos = _Path.find_last_of(L'.');
+	wstring ext = pos == wstring::npos ? L"" : _Path.substr(pos);
+	for (auto& ch : ext)
+		ch = (wchar_t)towlower(ch);
+	return ext;
+}
 
-	// 문자열을 경로 정보로 보고, 쪼개주는 함수
-	wchar_t szExt[20] = {};
-	_wsplitpath_s(_RelativePath.c_str(), nullptr, 0, nullptr, 0, nullptr, 0, szExt, 20);
+int ATexture::Save(const wstring& _RelativePath)
+{
+	if (!m_Tex2D.Get())
+		return E_FAIL;
 
-	HRESULT hr = S_OK;
+	ScratchImage image;
+	if (FAILED(CaptureTexture(DEVICE.Get(), CONTEXT.Get(), m_Tex2D.Get(), image)))
+		return E_FAIL;
 
-	// DDS 포맷 파일을 로딩
-	if (!wcscmp(szExt, L".dds") || !wcscmp(szExt, L".DDS"))
-	{
-		hr = LoadFromDDSFile(filePath.c_str(), DDS_FLAGS::DDS_FLAGS_NONE, nullptr, m_Image);
-	}
-	// TGA 포맷 파일 로딩
-	else if (!wcscmp(szExt, L".tga") || !wcscmp(szExt, L".TGA"))
-	{
-		hr = LoadFromTGAFile(filePath.c_str(), nullptr, m_Image);
-	}
-	// WindowImageComponent(png, jpg, jpeg, bmp)
+	wstring ext = TextureExtension(_RelativePath);
+	Blob blob;
+	HRESULT hr = E_FAIL;
+	if (ext == L".dds")
+		hr = SaveToDDSMemory(image.GetImages(), image.GetImageCount(), image.GetMetadata(), DDS_FLAGS_NONE, blob);
+	else if (ext == L".tga")
+		hr = SaveToTGAMemory(*image.GetImage(0, 0, 0), blob);
 	else
 	{
-		hr = LoadFromWICFile(filePath.c_str(), WIC_FLAGS::WIC_FLAGS_NONE, nullptr, m_Image);
+		WICCodecs codec;
+		if (ext == L".png")
+			codec = WIC_CODEC_PNG;
+		else if (ext == L".bmp")
+			codec = WIC_CODEC_BMP;
+		else if (ext == L".jpg" || ext == L".jpeg")
+			codec = WIC_CODEC_JPEG;
+		else if (ext == L".tif" || ext == L".tiff")
+			codec = WIC_CODEC_TIFF;
+		else
+			return E_INVALIDARG;
+		hr = SaveToWICMemory(*image.GetImage(0, 0, 0), WIC_FLAGS_NONE, GetWICCodec(codec), blob);
 	}
-	
+
 	if (FAILED(hr))
-	{
+		return hr;
+
+	AssetFile file(_RelativePath, true);
+	if (!file.Bytes(blob.GetBufferPointer(), blob.GetBufferSize()) || !file.FinishAsset(*this, _RelativePath))
 		return E_FAIL;
-	}
-
-	// Desc 채워서 Tex2D 생성 -> view 생성
-	CreateShaderResourceView(DEVICE.Get(), m_Image.GetImages()
-		, m_Image.GetImageCount()
-		, m_Image.GetMetadata()
-		, m_SRV.GetAddressOf());
-
-	// view 를 이용해서 원본 tex2d 주소값 알아냄
-	m_SRV->GetResource((ID3D11Resource**)m_Tex2D.GetAddressOf());
-	assert(m_Tex2D.Get());
-
-	// tex2d 제작옵션 다시 확인
-	m_Tex2D->GetDesc(&m_Desc);
-
+	SetPath(_RelativePath);
 	return S_OK;
 }
 
+int ATexture::Load(const wstring& _RelativePath)
+{
+	AssetFile file(_RelativePath, false);
+	if (!file.Remaining() || file.Remaining() > UINT_MAX)
+		return E_FAIL;
+
+	vector<BYTE> bytes((size_t)file.Remaining());
+	if (!file.Bytes(bytes.data(), bytes.size()) || !file.Finish())
+		return E_FAIL;
+
+	ScratchImage image;
+	wstring ext = TextureExtension(_RelativePath);
+	HRESULT hr;
+	if (ext == L".dds")
+		hr = LoadFromDDSMemory(bytes.data(), bytes.size(), DDS_FLAGS_NONE, nullptr, image);
+	else if (ext == L".tga")
+		hr = LoadFromTGAMemory(bytes.data(), bytes.size(), nullptr, image);
+	else
+		hr = LoadFromWICMemory(bytes.data(), bytes.size(), WIC_FLAGS_NONE, nullptr, image);
+
+	if (FAILED(hr))
+		return hr;
+
+	ComPtr<ID3D11ShaderResourceView> pSRV;
+	hr = CreateShaderResourceView(DEVICE.Get(), image.GetImages(), image.GetImageCount(),
+		image.GetMetadata(), pSRV.GetAddressOf());
+	if (FAILED(hr))
+		return hr;
+
+	ComPtr<ID3D11Resource> pResource;
+	ComPtr<ID3D11Texture2D> pTex;
+	pSRV->GetResource(pResource.GetAddressOf());
+	if (FAILED(pResource.As(&pTex)))
+		return E_FAIL;
+
+	m_Image = std::move(image);
+	m_SRV = pSRV;
+	m_Tex2D = pTex;
+	m_Tex2D->GetDesc(&m_Desc);
+	SetPath(_RelativePath);
+	return S_OK;
+}
 

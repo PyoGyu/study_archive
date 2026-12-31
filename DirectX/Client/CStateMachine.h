@@ -21,4 +21,6 @@ public:
 public:
     CStateMachine();
     virtual ~CStateMachine();
+    
+    friend class LevelFile;
 };

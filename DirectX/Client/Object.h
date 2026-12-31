@@ -58,6 +58,7 @@ public:
 
     friend class Layer;
     friend class TaskMgr;
+    friend class LevelFile;
 };
 
 template<typename T>
